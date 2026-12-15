@@ -58,11 +58,11 @@ def EntropyInt : Type := EntropyNat × Bool
 
 /-- Helper equivalence between `ℤ` and `ℕ × Bool`, built from `Equiv.intEquivNatSumNat`
 and `Equiv.boolProdEquivSum`. -/
-noncomputable def intEquivNatProdBool : ℤ ≃ ℕ × Bool :=
+def intEquivNatProdBool : ℤ ≃ ℕ × Bool :=
   Equiv.intEquivNatSumNat.trans ((Equiv.boolProdEquivSum ℕ).symm.trans (Equiv.prodComm Bool ℕ))
 
 /-- The canonical equivalence `EntropyInt ≃ ℤ`. -/
-noncomputable def entropyIntEquivInt : EntropyInt ≃ ℤ :=
+def entropyIntEquivInt : EntropyInt ≃ ℤ :=
   (Equiv.prodCongr entropyNatEquivNat (Equiv.refl Bool)).trans intEquivNatProdBool.symm
 
 end InformationTheory

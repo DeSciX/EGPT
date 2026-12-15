@@ -1,0 +1,657 @@
+<meta charset="utf-8">
+<title>Blackbody Bus Station</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f4f1ea;--panel:#fffdf8;--fg:#1d1b16;--muted:#6a6558;--line:#d9d3c4;--board:#16181c;--flap:#23272e;--amber:#b8660a;--amber-on:#ffb000;--blue:#1f5fbf;--red:#b3261e;--ok:#1d7a3e;--bad:#b3261e;--code:#efeadd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101114;--panel:#181a1f;--fg:#ece8dc;--muted:#9a9584;--line:#2c3038;--board:#0a0b0d;--flap:#1d2026;--amber:#ffb000;--amber-on:#ffb000;--blue:#7fb0ff;--red:#ff8a80;--ok:#6fd08c;--bad:#ff8a80;--code:#20232a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101114;--panel:#181a1f;--fg:#ece8dc;--muted:#9a9584;--line:#2c3038;--board:#0a0b0d;--flap:#1d2026;--amber:#ffb000;--amber-on:#ffb000;--blue:#7fb0ff;--red:#ff8a80;--ok:#6fd08c;--bad:#ff8a80;--code:#20232a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:22px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.mono,.num,code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.86em}
+.departures{background:var(--board);color:var(--amber-on);border-radius:10px;padding:14px 16px;margin:22px 0 8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;overflow-x:auto}
+.departures table{border-collapse:collapse;width:100%;min-width:520px}
+.departures th{text-align:left;color:#8b8f98;font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:2px 10px 6px 0}
+.departures td{padding:3px 10px 3px 0;white-space:nowrap;color:var(--amber-on);font:inherit}
+.departures a{color:inherit;text-decoration:none}.departures a:hover{text-decoration:underline}
+.st{color:#8b8f98}.st.on{color:#7ee0a0}.st.part{color:#ffd27a}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+p{margin:8px 0;max-width:68ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0}
+.ctl label{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+input[type=range]{width:min(260px,60vw);accent-color:var(--amber)}
+input[type=number],select{font:inherit;font-family:"JetBrains Mono",monospace;width:84px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--amber)}
+.big{font-family:"JetBrains Mono",monospace;font-size:clamp(18px,4.4vw,26px);font-weight:600;overflow-wrap:anywhere}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);border-radius:8px;padding:10px 12px;margin:10px 0;overflow-x:auto;white-space:nowrap;font-size:14px}
+.eq.wrapok{white-space:normal;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.q{color:var(--blue)}.m{color:var(--red)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;margin:14px 0 4px}
+.bars button{flex:1;min-width:0;padding:0;border:0;border-radius:3px 3px 0 0;background:var(--blue);opacity:.55}
+.bars button.sel{opacity:1;background:var(--amber)}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:13px;min-width:100%}
+table.t th{font-family:Inter,sans-serif;font-weight:500;color:var(--muted);text-align:right;padding:4px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{color:var(--fg);text-align:right;padding:3px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td:first-child,table.t th:first-child{text-align:left}
+.lean{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.lean b{color:var(--fg);font-weight:600}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fam label{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--fg);gap:4px}
+.fam input{width:64px}
+footer{color:var(--muted);font-size:13px;margin-top:26px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+h3{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;margin:18px 0 4px}
+.sub{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(18px,3.6vw,24px);color:var(--muted);margin:6px 0 0}
+.ask{border-left:4px solid var(--blue);background:var(--code);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0;max-width:70ch}
+.ask.bb{border-left-color:var(--red)}
+.ask b{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+table.w{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
+table.w th{text-align:left;font-weight:500;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line)}
+table.w td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg)}
+td.sta{color:var(--blue);font-weight:500}td.bbo{color:var(--red);font-weight:500}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step .n{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--amber);font-size:18px}
+.step p{margin:0 0 6px}
+.badge{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;padding:1px 7px;border-radius:4px;border:1px solid currentColor;margin-left:8px;white-space:nowrap}
+.src{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.src b{color:var(--fg);font-weight:600}
+.part{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.answer{border:2px solid var(--amber);border-radius:12px;padding:16px 18px;margin-top:10px}
+pre{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;margin:10px 0}
+ol,ul{max-width:68ch;padding-left:22px}li{margin:5px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--code);border-radius:8px;padding:10px 12px;min-width:0}
+.kv span{display:block;font-size:12px;color:var(--muted)}
+.kv b{font-family:"JetBrains Mono",monospace;font-size:17px;overflow-wrap:anywhere}
+figure{margin:14px 0 6px}figure svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);max-width:68ch;margin-top:6px}
+.rule{border-left:4px solid var(--amber);background:var(--code);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0;max-width:70ch}
+.grp{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;margin:20px 0 0;padding-top:14px;border-top:2px solid var(--line)}
+.grp+.step{border-top:0}
+.step .n{font-size:15px}
+.rota{font-size:13px;color:var(--muted);margin:0 0 6px}
+.form{color:var(--muted)}
+#sortFig .ball{transition:transform .75s cubic-bezier(.35,0,.65,1),opacity .6s}
+@media (prefers-reduced-motion:reduce){#sortFig .ball{transition:none}}
+button:disabled{opacity:.45;cursor:default}
+</style>
+
+<div class="wrap">
+<div class="kicker">Digital Physics · the Black-Body Bus Station · a student's hand-back</div>
+<h1>Blackbody Bus Station</h1>
+<p class="sub">Whole-number RH: the question, and my derivation</p>
+
+<section id="question"><div class="tag">The question</div><h2>One population, two readings of it</h2>
+<div class="ask bb"><b>In the black body</b>A cavity at a fixed temperature holds a fixed total of energy units. Planck's law sorts those units into modes. Over that one population of units, how does the information of the quanta vary with the information of the modes that hold them?</div>
+<div class="ask"><b>In the station</b>A station is paid for with a budget of fair coin flips and nothing else. Over all of its passengers, how does the information that picks out a passenger on their bus line vary with the information that picks out the bus line?</div>
+<p>Before any algebra, this is what I understand the question to be asking.</p>
+<p><b>There is one population.</b> It is the energy units of one black body. Their number is the budget, and the budget is set by the temperature and by nothing else. I do not get to choose the population or add to it.</p>
+<p><b>A mode is a class and a quantum is an instance of it.</b> The label on a box is what every item in the box is. That is the strict demand: the quanta in one mode are uniform, and nothing tells one of them from another. In whole numbers, a prime family is the class and a prime factor is an instance of it. Every 3 in the box of the family 3 is the same 3. So there is only one thing left to say about a box once its label is read: how many it holds.</p>
+<p><b>The sorting is done by the units themselves.</b> A passenger's ticket is a whole number, and a whole number is a count of energy units and nothing else. Set the units of one ticket out on the grid, as in the opening exercises of the course, and ask the only question the grid allows: into how many equal masses, with nothing to tell one from another, does this lot part? Twelve units part into 2 equal masses of six. Each six parts into 2 equal masses of three. Each three parts only into 3 single units. A mass that parts only into single units is a prime atom. In whatever order the parting is done the same atoms come out: two of the family 2 and one of the family 3. That bundle is 12, and no other number has it.</p>
+<p><b>Nobody factored anything.</b> I did not choose the labels and I did no work to find them. The lot parts in those ways and in no others, so the labelling is the only one there is. Factoring is not something done to a number: it is what a count of units already is.</p>
+<p><b>Each atom falls into the one bin it belongs in.</b> An atom is a ball, and the families are balls of different sizes. A bin holds balls of one size only, so its label is what every ball in it is. A ticket is laid across the bins: 12 puts two balls in the bin of 2, one in the bin of 3 and none anywhere else. Send every ticket the budget holds and the bins fill.</p>
+<figure>
+<svg id="sortFig" viewBox="0 0 660 432" role="img" aria-label="A ticket is drawn as a row of energy units. Below it, the row is parted into equal masses level by level; each level releases one ball labelled by its prime family. The balls fall into bins, one bin for each family, with the family 2 at the centre, 3 and 5 on either side, then 7 and 11, and so on. Each bin holds balls of one size. The filling is tallest at 2 and falls away on both sides.">
+<g font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor">
+<g id="sortTicket"></g>
+<g id="sortBins"></g>
+<g id="sortBalls"></g>
+</g></svg>
+<div class="ctl"><button id="sortNext" type="button">Next ticket</button><button id="sortRun" type="button">Run</button><button id="sortReset" type="button">Start over</button><span class="mono" id="sortSay" style="font-size:13px;color:var(--muted)"></span></div>
+<figcaption>A picture of the act, not a count offered as evidence: these few tickets are far too few to stand for a black body, and nothing in the derivation rests on them. <span class="q">Blue</span> balls are the instances; the <span class="m">red</span> label under a bin is the class. For the whole population nothing is tried. The platform count gives every bin exactly: over the tickets up to N, (p − 1) × the balls in the bin of p + those left on the platform = N. At N = 2ᵗ the family 2 leaves 1 on the platform, so its bin holds exactly 2ᵗ − 1 balls at every t, 2¹⁰⁰⁰⁰⁰⁰ included. With 2 at the centre and the families set out on either side, the filling is a bell.</figcaption>
+</figure>
+<p><b>So every unit carries two facts.</b> One is the label of the box it is in: its mode. The other is the count of identical instances in that box: its quantum. Each has a size, measured as information. I write <span class="m">m</span> for the mode's information of a unit and <span class="q">q</span> for its quantum's information. That gives two distributions over the same population: every unit has a value of <span class="q">q</span> and a value of <span class="m">m</span>.</p>
+<p><b>The question is how the two vary together.</b> That is what a covariance measures: the mean of the product <span class="q">q</span> × <span class="m">m</span> over the population, less the product of the two means. If it is positive, units with much of one have much of the other. If it is zero, knowing one says nothing about the other. If it is negative, they trade against each other.</p>
+<p><b>Why they must be related: both are paid from the one budget.</b> To tell one unit apart from all the others costs the budget's information, <b>b</b>, and that cost is the same for every unit. I can also tell the unit apart in two stages: first its mode, then the unit inside the mode. The two stages pick out the same unit, so they must cost the same as doing it at once:</p>
+<div class="eq"><span class="q">q</span> + <span class="m">m</span> = b &nbsp; on every unit of the population</div>
+<p>This is the property of entropy that Rota's proof turns on: the information of a finer question is the information of the coarser question plus what is still to be learned once the coarser one is answered. Nothing is created between the two stages and nothing is lost.</p>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="Seven units from different modes. Each column has the same total height b, split into the quantum's information below and the mode's information above. Where the lower part is taller the upper part is shorter by the same amount.">
+<g font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor">
+<line x1="70" y1="190" x2="600" y2="190" stroke="currentColor" stroke-width="1"/>
+<line x1="70" y1="40" x2="600" y2="40" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="62" y="44" text-anchor="end">b</text><text x="62" y="194" text-anchor="end">0</text>
+<g><rect x="90" y="40" width="46" height="126" fill="var(--red)"/><rect x="90" y="166" width="46" height="24" fill="var(--blue)"/></g>
+<g><rect x="160" y="40" width="46" height="96" fill="var(--red)"/><rect x="160" y="136" width="46" height="54" fill="var(--blue)"/></g>
+<g><rect x="230" y="40" width="46" height="66" fill="var(--red)"/><rect x="230" y="106" width="46" height="84" fill="var(--blue)"/></g>
+<g><rect x="300" y="40" width="46" height="46" fill="var(--red)"/><rect x="300" y="86" width="46" height="104" fill="var(--blue)"/></g>
+<g><rect x="370" y="40" width="46" height="66" fill="var(--red)"/><rect x="370" y="106" width="46" height="84" fill="var(--blue)"/></g>
+<g><rect x="440" y="40" width="46" height="96" fill="var(--red)"/><rect x="440" y="136" width="46" height="54" fill="var(--blue)"/></g>
+<g><rect x="510" y="40" width="46" height="126" fill="var(--red)"/><rect x="510" y="166" width="46" height="24" fill="var(--blue)"/></g>
+<text x="323" y="212" text-anchor="middle">one unit from each of seven modes</text>
+<text x="323" y="24" text-anchor="middle">every column has the same height: the budget's information</text>
+</g></svg>
+<figcaption>A sketch of the idea, not a plot of data. <span class="m">Red</span> is the mode's information of a unit and <span class="q">blue</span> is its quantum's information. A unit in a crowded mode needs more to be picked out inside it and less to name the mode, by exactly as much.</figcaption>
+</figure>
+<p><b>What the mathematics then says.</b> Since <span class="m">m</span> = b − <span class="q">q</span> on every unit, the two readings are one budget split two ways. Take any unit whose <span class="q">q</span> is above the population's mean by some amount d. Its <span class="m">m</span> is below the mean of <span class="m">m</span> by the same d. The product of the two deviations is −d², on every unit. Averaged over the population:</p>
+<div class="eq">covariance(<span class="q">quanta</span>, <span class="m">modes</span>) = − variance(<span class="q">quanta</span>) &nbsp;·&nbsp; variance(<span class="m">modes</span>) = variance(<span class="q">quanta</span>)</div>
+<p>The two distributions have the same spread and move against each other one for one. The size of the budget drops out of the relation, so it reads the same at every temperature. It also does not depend on which unit of information is used.</p>
+<p><b>Whole-number RH is these two statements together.</b> <b>(1)</b> The modes are the unique prime families: the class of every instance is fixed by the number itself, and the boxes of the board are a reading of that label. <b>(2)</b> On one information budget the covariance of the quanta's information and the modes' information is minus the variance.</p>
+</section>
+
+<section id="size"><div class="tag">1 · The size of the population</div><h2>I never list the units</h2>
+<p>A black body is not a small thing. Its particles are far too many to list, and each is made of many orders of magnitude more energy units. So nothing in my work lists units, boxes or cases. The budget enters as a symbol, t: the population is 2<sup>t</sup> units in t + 1 boxes, and every line of my derivation is an identity in symbols. An identity in symbols holds at every t at once, and there is no largest t.</p>
+<p>My example number is a budget of 2<sup>1000000</sup> energy units. The code holds it as one exact whole number. I pick one box and read its unit's two pieces of information; the charges c(p) stay symbols, because the statement is for every price.</p>
+<div class="ctl"><label>box k of the 1,000,001 <input id="k" type="number" min="0" max="24" step="1" value="3"></label></div>
+<div class="kv" id="kv"></div>
+<div class="eq wrapok" id="ex"></div>
+<p class="src">This is an illustration of lines A2, A3 and B1 below at one large budget. It is not evidence for them: they are derived, for every budget, in the derivation.</p>
+</section>
+
+<section id="givens"><div class="tag">2 · What the course gives me</div>
+<ul>
+<li><b>The source</b> is a fair coin. It is the only thing that is given.</li>
+<li><b>Entropy is information.</b> Its price adds over independent choices: the price of a product of counts is the sum of their prices, c(a × b) = c(a) + c(b). Nothing else is assumed about the price, so every line below holds for every such price.</li>
+<li><b>Conditional additivity</b> (Rota's property 4). Asking a finer question costs the coarser question plus what remains to be learned inside each of its answers.</li>
+<li><b>A whole number is a count of flips.</b> Held one for one it is its own length; written in binary it is the same number in another dress.</li>
+<li><b>Conservation.</b> Nothing comes from nothing and nothing is lost. When two sides seem to disagree, an entry has not been written down yet.</li>
+<li><b>Whole numbers only.</b> A difference of two logarithms is kept as a pair of whole numbers, and means are kept cleared of their denominators. No decimal appears in the code.</li>
+</ul>
+</section>
+
+<section id="words"><div class="tag">3 · My words, each named twice</div>
+<div class="scroll"><table class="w">
+<tr><th>In the station</th><th>In the black body</th><th>What it is in my work</th><th>Symbol · code</th></tr>
+<tr><td class="sta">information unit</td><td class="bbo">energy unit</td><td>One thing the coin can tell apart. The population is made of these and of nothing else.</td><td><code>whole(1)</code></td></tr>
+<tr><td class="sta">the budget</td><td class="bbo">the temperature; the cavity's total energy</td><td>2<sup>t</sup> information units: what t flips can tell apart. A larger t is a hotter station.</td><td>N · <code>boardUnits(t)</code></td></tr>
+<tr><td class="sta">the budget's information</td><td class="bbo">the information of the whole cavity</td><td>The price of telling one unit from all the others: t times the price of one flip.</td><td>b · <code>budget(B)</code></td></tr>
+<tr><td class="sta">the board</td><td class="bbo">the cavity</td><td>t levels and t + 1 boxes. Box k holds the units with exactly k heads: C(t,k) of them.</td><td>w · <code>boxUnitsAt(t,k)</code></td></tr>
+<tr><td class="sta">passengers in a box</td><td class="bbo">a quantum; the occupancy</td><td>So many information units taken together: the count in a box, a whole number.</td><td>a · <code>boxUnitsAt(t,k)</code></td></tr>
+<tr><td class="sta">bus line</td><td class="bbo">distinct mode</td><td>A prime family: a class. It is the label of a box, and it cannot be made by combining other bus lines.</td><td><code>primeRecord(n)</code></td></tr>
+<tr><td class="sta">ride</td><td class="bbo">one quantum held in a mode</td><td>One prime factor: an instance of its family, the same as every other instance in that box. 12 = 2 × 2 × 3 puts two in the box of 2 and one in the box of 3.</td><td><code>.rides</code></td></tr>
+<tr><td class="sta">the platform count</td><td class="bbo">Planck's law for one mode</td><td>One bus of size p offered the budget N, level by level: (p − 1) × rides + left on the platform = N, exactly.</td><td><code>planckOneBus(N,p)</code> · <code>RideCost.bus_law</code></td></tr>
+<tr><td class="sta">the price</td><td class="bbo">the entropy function</td><td>A cost that adds when numbers multiply. It is fixed by what it charges each prime family.</td><td>c · <code>costOfRecord</code></td></tr>
+<tr><td class="sta">the quantum's information</td><td class="bbo">the information of the occupancy</td><td>The price of picking one unit out of its box: c(a).</td><td>q · <code>quantum(Q)</code></td></tr>
+<tr><td class="sta">the mode's information</td><td class="bbo">the information of the mode</td><td>What the budget's information leaves after the quantum's: b − q, the price of the ratio 2<sup>t</sup> over a.</td><td>m · <code>mode(B,Q)</code></td></tr>
+</table></div>
+</section>
+
+<section id="shape"><div class="tag">4 · The shape of the proof</div><h2>Rota's proof, on this population</h2>
+<p>I follow the proof of Rota's entropy theorem step for step. It works top down on a whole sample space: it prices the evenly split space first, then refines a coarse partition into the finest one and counts the conditional entropy two ways. It never tests a case.</p>
+<div class="scroll"><table class="w">
+<tr><th>In Rota's proof</th><th>In my derivation</th><th>Line</th></tr>
+<tr><td>The finest partition π: N blocks of probability 1/N</td><td>The population: N = 2<sup>t</sup> units</td><td></td></tr>
+<tr><td>f(n), the entropy of n equal blocks</td><td>c(n), the price of telling n equal units apart</td><td></td></tr>
+<tr><td>f(1) = 0</td><td>c(1) = 0</td><td>A1</td></tr>
+<tr><td>Split every block into n parts, k times: f(n<sup>k</sup>) = k · f(n)</td><td>Halve the budget t times: c(2<sup>t</sup>) = t × c(2)</td><td>A2</td></tr>
+<tr><td>A coarser partition σ whose block i holds a<sub>i</sub> of the N</td><td>The boxes: box k holds a = C(t,k) of the 2<sup>t</sup></td><td></td></tr>
+<tr><td>H(π|σ<sub>i</sub>) = f(a<sub>i</sub>): what is left to learn inside block i</td><td>The quantum's information, q = c(a)</td><td>B1</td></tr>
+<tr><td>Property 4: H(π|σ) = H(π) − H(σ)</td><td>The mode's information, m = b − q</td><td>B1</td></tr>
+<tr><td>The result: H(σ) = f(N) − Σ p<sub>i</sub> f(a<sub>i</sub>)</td><td>Times N: M = b × N − Q</td><td>C1, C2</td></tr>
+<tr><td>The squeeze between powers of 2 that fixes f as a multiple of log<sub>2</sub></td><td>Not used. The price stays any price that adds on products; part 1 says it is fixed by its charges on the prime families.</td><td>A3</td></tr>
+</table></div>
+<p>After C2 the work is the ordinary algebra of a statistical population: sums, sums of products, and the definitions of variance and covariance, with the one substitution m = b − q.</p>
+</section>
+
+<section id="chain"><div class="tag">5 · The derivation</div><h2>Because … therefore …</h2>
+<p>Each line gives its reason, the algebra, and the Lean statement that proves it for every budget. The code expands both sides of the algebra to one normal form in the symbols and shows it. Two sides with the same normal form are the same expression, so the line holds for every value the symbols can take.</p>
+<div id="steps"></div>
+</section>
+
+<section id="answer"><div class="tag">6 · My answer as it stands</div>
+<div class="answer">
+<p><b>Part 1. The modes are the unique prime families.</b> Every quantum is one bundle of prime families with their rides, and every bundle is the bundle of exactly one number. The information of a quantum is the sum over its bundle. The statement is made on the source itself: a count of flips gives its own prime record. An atom is a count whose space of equal masses holds one arrangement, and the record is read from that whole space, with no trial of divisors (<code>EntropyNat.Atom</code>, <code>one_arrangement</code>, <code>EntropyNat.givesItsOwnPrimes</code>, <code>lfta_own</code>).</p>
+<p><b>Part 2. On one information budget, covariance is minus variance.</b> On the board of t levels, for every price that adds when numbers multiply, the budget's information is t times the price of one flip, and the covariance of the quanta's information and the modes' information is exactly minus the variance of the quanta's information. The two spreads are equal.</p>
+<div class="eq wrapok" id="answerLive"></div>
+<p>In one sentence a classmate could repeat: every unit's two pieces of information add to the same budget, so over the whole population one goes down exactly as the other goes up, at every temperature.</p>
+<div class="lean"><b>In Lean:</b> <code>RiemannHypothesisWN</code>, <code>riemannHypothesisWN_proved</code> (<span class="mono">Lean/AIM/LongWay/LongWay/RH/WholeNumberRH.lean</span>), for every t and every price with values in a commutative ring. Axioms printed: <code>propext</code>, <code>Quot.sound</code>. No <code>Classical.choice</code>.</div>
+</div>
+</section>
+
+<section id="open"><div class="tag">7 · Where my work is not finished</div>
+<ul>
+<li><b>What the code decides and what Lean decides.</b> The code decides the algebra of each line: that its two sides are one expression. The steps that carry a line over the whole population (a sum taken box by box, the halving repeated t times, the bundle taken apart ride by ride) are inductions, and those are proved in the Lean statements named on each line, not by the code.</li>
+<li><b>Planck's law for one mode.</b> Planck's step (one more quantum multiplies the count of arrangements by budget over quanta) and the loading rule are in the library: <code>ThermalJoin.planck_step</code>, <code>step_eq_spacing_iff</code>, and on the tick itself <code>Records.records_choose</code>, <code>thermal_join_on_tick</code>. A mode of label f offered a budget E takes E ÷ f rides and leaves the remainder on the platform, f × rides + leftover = E, for one mode, over all modes, and on the whole cavity (<code>RideCost.rides_length</code>, <code>one_mode</code>, <code>population_books</code>, <code>whole_books</code>). The platform count in the table above, (p − 1) × rides + left = N, is in the library as <code>RideCost.bus_law</code>: it is that leftover law read at every level of one bus. The rides at every level are N ÷ p + N ÷ p² + … (<code>RideCost.bus_levels</code>), and what is left on the platform is the sum of the digits of N in base p (<code>RideCost.bus_digits</code>). The figure reads these rides as the balls in the bin of p over the tickets up to N, and that reading is in the library: by level the bin is the cavity of the labels p, p², … (<code>RideCost.bin_by_level</code>), by ticket the balls of n are the times p rides in n's prime record (<code>RideCost.waysC_record</code>), so the bin holds the one-bus rides (<code>RideCost.bin_rides</code>, <code>bin_law</code>), and the bin of 2 over the tickets up to 2<sup>t</sup>, plus one, is 2<sup>t</sup> (<code>RideCost.bin_two_pow</code>). No line of the derivation above rests on any of these.</li>
+<li><b>Planck's law from one budget.</b> The library also reads the whole cavity from one budget: every mode's occupancy is the sum of its rides over the one count, with one temperature for all the modes and the books of energy (<code>OneBudget.rides_any</code>, <code>one_temperature</code>, <code>energy_books</code>). Regrouped by cost, a ride on a mode is a factoring of its cost (<code>RideCost.regroup_cost</code>, <code>occupancy_by_cost</code>).</li>
+<li><b>The identity on the source.</b> The budget is what a thing is, and the library now states on the count of flips itself what that sentence needs. The count gives its own primes (<code>EntropyNat.givesItsOwnPrimes</code>); the older trial-division list is kept as a way to compute it and is proved equal to it (<code>factorListC_eq_ownRecord</code>, <code>boseEquivC_eq_givesItsOwnPrimes</code>). The price of a count is its logarithm, one price to one count, and any two prices that add over equal masses and never fall agree after cross-multiplying (<code>EntropyNat.priceEquiv</code>, <code>price_masses</code>, <code>count_unique_up_to_rate</code>). The budget is its own shortest code: the tapes of length L are the budget&#39;s things, each once, and no code into shorter tapes is one to one (<code>ShortestCode.no_shorter_code</code>); the budget&#39;s own record is L rides on two (<code>ShortestCode.budget_record</code>, <code>budget_log</code>). The box of the board is a reading of the prime families&#39; label, stated on the counts&#39; own records (<code>BoxFromLabel.box_from_label</code>). A ticket of k equal masses of f, turned a quarter turn, is f equal masses of k: the turn carries the whole population of rides onto itself, and the modes&#39; reading and the rides&#39; reading each carry half of the tickets&#39; information (<code>GridRotation.rotation</code>, <code>half</code>); in a closed window every unit is forward for exactly half of a full turn (<code>GridRotation.turn_forward</code>). On one level, two partings of the same mass are the same state: they are identical, and they have one shortest code, the budget, which defines them. A coarser partition has its own budget, which includes the finer one, and is a different identity.</li>
+<li><b>Planck&#39;s law, read from the top.</b> The library takes one budget a level up and reads the arrangements and every seat from it (the chapter below; <code>CavityFromTop.heldFam_slot</code>, <code>slots_rides</code>, <code>Station.two_stages</code>). The same law holds for every station, at every level, and with the weights taken as prices of counts: a station that is not uniform is read through its finest partition, where uniformity is proved, and every family one level up is a budget one level down (<code>Station.held_finest</code>, <code>finest_heldFam_slot</code>, <code>pinned_iff_lift_family</code>, <code>finest_tower_books</code>, <code>price_books</code>). What is not in the library yet: the textbook form with one temperature and the spectrum over all modes. The occupancy between the two levels in Mathlib&#39;s numbers (<code>PlanckJoin.rides_two_levels</code>) prints <code>Classical.choice</code> and is outside the core.</li>
+<li><b>The station at every level, and the mirror.</b> The board is one case of a station: a window, a family label and a weight, and one level up the units are all records over the window. The covariance theorem holds at every level (<code>Station.tower_covariance</code>). A record and its complement split the window, and covariance = −variance for every station, at every level (<code>Station.mirror_covariance</code>, <code>tower_mirror_covariance</code>).</li>
+<li><b>The standard dress.</b> Outside the choice-free core, in Mathlib's numbers, these are tied to the zeta function. Right of the line at 1, the series regrouped by cost is the zeta function times the modes' finite sum (<code>RideSeries.ways_series</code>, <code>cost_series</code>). Carried to the strip by Mathlib's limits and continuation, for real part above 0 the zeta function is the classical unit's term less s times the leftover's transform (<code>LeftoverStrip.zeta_right</code>, <code>zeta_strip</code>). These print <code>Classical.choice</code>.</li>
+<li><b>The standard statement.</b> What is proved is the whole-number statement in its two parts. Mathlib's <code>RiemannHypothesis</code> is not proved here. The implication <code>RiemannHypothesisWN</code> → <code>RiemannHypothesis</code> is not compiled and is not in the library, and I do not claim it.</li>
+</ul>
+</section>
+
+<section id="build"><div class="tag">8 · Build it yourself</div><h2>The assignment</h2>
+<p>You are a student in Digital Physics, a course in physics founded on information theory. Answer the question at the top of this page for whole-number RH, in the Black-Body Bus Station, with a derivation of your own built on the library. My file <code>whole-number-rh.js</code> is one hand-in; yours replaces it.</p>
+<h3>What you are given</h3>
+<pre>import { loadEgptMath } from './egpt-math-loader.js';   // the public exact arithmetic, pinned
+import { createBusStation } from './bus-station.js';    // the station's objects
+const { sdk } = await loadEgptMath();
+const B = createBusStation(sdk);
+const A = B.algebra;                                    // expressions in symbols, exact</pre>
+<div class="scroll"><table class="w">
+<tr><th>Library function</th><th>What it returns</th><th>Lean statement it mirrors</th></tr>
+<tr><td><code>algebra.sym</code>, <code>num</code>, <code>add</code>, <code>sub</code>, <code>mul</code>, <code>neg</code></td><td>an expression in named symbols with exact whole-number coefficients</td><td>a commutative ring: <code>variable {R : Type} [CommRing R]</code></td></tr>
+<tr><td><code>algebra.same(a,b)</code>, <code>algebra.text(a)</code></td><td>whether two expressions have one normal form; the normal form written out</td><td>what <code>ring</code> decides</td></tr>
+<tr><td><code>whole(n)</code>, <code>math</code>, <code>equals(a,b)</code></td><td>an exact whole number; exact add, subtract, multiply, divide, mod, compare; exact equality</td><td><code>EntropyNat</code>, <code>entropyNatEquivNat</code></td></tr>
+<tr><td><code>boardUnits(t)</code></td><td>the budget, 2<sup>t</sup> information units, as one whole number</td><td><code>LogRatio.boardUnits</code></td></tr>
+<tr><td><code>boxUnitsAt(t,k)</code></td><td>the count C(t,k) in box k, without writing any other box</td><td><code>LogRatio.boxUnits</code>, <code>LogRatio.choose_pos_C</code></td></tr>
+<tr><td><code>primeRecord(n)</code>, <code>numberOfRecord(rec)</code></td><td>a number as its bundle of prime families with rides; the bundle read back</td><td><code>EntropyNat.givesItsOwnPrimes</code>, <code>lfta_own</code>; computed by <code>boseEquivC</code>, <code>lfta_C</code></td></tr>
+<tr><td><code>costOfRecord(rec,value)</code></td><td>the price of a bundle: its rides, each at its family's charge</td><td><code>cost_by_prime_record</code></td></tr>
+<tr><td><code>ofLog</code>, <code>add</code>, <code>neg</code>, <code>sub</code>, <code>same</code></td><td>a difference of two logarithms as a pair of whole numbers; sameness by cross-multiplying</td><td><code>LogRatio</code>, <code>LogRatio.equivPair</code></td></tr>
+<tr><td><code>quantum(Q)</code>, <code>mode(B,Q)</code>, <code>budget(B)</code>, <code>unitConservation(B,Q)</code></td><td>the two pieces of information a unit carries, and both sides of their sum</td><td><code>LogRatio.unit_conservation</code></td></tr>
+<tr><td><code>units</code>, <code>quanta</code>, <code>quantaSq</code>, <code>modes</code>, <code>quantaModes</code>, <code>modesSq</code></td><td>the sums over a population that a mean, a variance and a covariance are made of</td><td><code>Conservation.*</code></td></tr>
+</table></div>
+<h3>The standard of proof</h3>
+<div class="rule"><b>No box testing and no validation by sampling.</b> Trying a relation at chosen budgets, boxes or prices proves nothing, and it is not accepted in support of any line. Do not hand in a table of cases, a sweep over a range, or a sentence of the form "it holds for every t up to …". A sample of a population far too large to list says nothing about the population.</div>
+<div class="rule"><b>Every line is an identity for every budget.</b> Write it in symbols. Give the reason that licenses each rewrite: a property of entropy, a definition, or an earlier line. Show that its two sides are one expression. This is the proof by identity that Rota's proof of the entropy theorem uses, and it is the only kind accepted.</div>
+<div class="rule"><b>Start from a budget with no upper limit.</b> Say how your work handles a population you cannot list before you write a single number. If you give an example number, make it a budget of 2<sup>1000000</sup> energy units or larger, and say which lines it illustrates. Never a small range.</div>
+<h3>What to derive, in this order</h3>
+<ol>
+<li><b>The question.</b> Before anything else, say in your own words what a mode is to the quanta in it (a class to its identical instances), what the two distributions are, why they are over one population, why the budget relates them, and what a covariance would tell you.</li>
+<li><b>The budget line.</b> 2<sup>t</sup> information units from t flips of the source, for every t. Everything after it is denominated by it.</li>
+<li><b>The price of information.</b> One unit alone costs nothing. The budget's information is t times one flip's, by halving and joining. A price is fixed by what it charges each prime family.</li>
+<li><b>One unit.</b> Its quantum's information and its mode's information, and why they add to the budget's.</li>
+<li><b>The whole population.</b> The sums, top down, with the one substitution. Conservation first.</li>
+<li><b>The covariance</b> of the quanta's information and the modes' information, as one exact relation that does not change from one budget to the next.</li>
+</ol>
+<h3>The rules</h3>
+<ul>
+<li>Follow the shape of Rota's proof: the whole population first, then its refinement, then conditional entropy counted two ways.</li>
+<li>Whole numbers only. Call no fractional power, root or transcendental function; clear denominators by multiplying through.</li>
+<li>Where the statement is an equality, state an equality. No bound, estimate or "approximately" stands in for one.</li>
+<li>Nothing from outside the budget: no typed-in list of modes, no recalled constant. The modes come from the quanta's own bundles.</li>
+<li>Keep the price general. Do not choose a logarithm, a base or a set of charges.</li>
+<li>Do not change the meaning of a word in the table of section 3.</li>
+<li>If two sides of a line do not reduce to one expression, report both normal forms and their difference, then work it: find the last line where the books balance and name the entry that is missing. Never drop or weaken the line.</li>
+</ul>
+<h3>What to hand back</h3>
+<ol>
+<li>The question, in both tellings, and your own account of what it asks.</li>
+<li>How your work handles a population too large to list, and your one example number.</li>
+<li>Your words, each named in the station and in the black body, with the symbol and the function that holds it.</li>
+<li>The shape of your proof beside Rota's, step for step.</li>
+<li>Your derivation, as "because … therefore …" lines, each with its reason, its algebra in symbols, and the Lean statement beside it.</li>
+<li>Your answer, in one paragraph a classmate could repeat.</li>
+<li>Where your work is not finished, and what the code decides against what Lean decides.</li>
+</ol>
+<h3>Check yourself before you hand in</h3>
+<ul>
+<li>Could a reader tell from your first paragraph what the two distributions are and why they share a budget?</li>
+<li>Did you say what it means for a quantum to be in a mode: that the label of the box is what every item in it is?</li>
+<li>Does any line rest on having tried it somewhere? If so, it is not a line yet.</li>
+<li>Is there a symbol for the budget in every line, and is there no largest budget anywhere in your work?</li>
+<li>Would the result be the same if every bus line were renamed, and at every price?</li>
+<li>Is your final relation one relation, unchanged in form from one budget to the next?</li>
+</ul>
+</section>
+
+<h2 style="margin-top:34px">Planck's law, read from the top</h2>
+<section id="pt"><div class="tag">Planck's law · One budget, taken a level up</div><h2>The budget pins the arrangements, and every seat</h2>
+<p><b>In the station.</b> Hand the whole station one budget of E fares. Each bus route (a mode) charges its label for a ride. An arrangement is one way to spend exactly E: so many rides on each route. I do not build the arrangements up from single passengers. I take the budget once, a level up, as "every arrangement that spends exactly E", and read down from it.</p>
+<p><b>What it pins.</b> At the level below, the budget pins the arrangements themselves; their number is Ω. One level further down it pins every seat: seat j of a route is held in as many arrangements as there are arrangements of the budget with j + 1 rides of that route set aside. The seats of a route add to its rides, and the fares add to the budget.</p>
+<div class="ctl"><label>route labels <input id="ptModes" type="text" value="1, 2, 3" size="12" inputmode="numeric"></label><label>budget E <input id="ptE" type="number" min="0" max="12" step="1" value="6"></label><span class="mono" id="ptSay" style="font-size:13px;color:var(--muted)"></span></div>
+<div class="eq wrapok" id="ptTop"></div>
+<div class="scroll"><table class="w" id="ptTable"></table></div>
+<div class="eq wrapok" id="ptBooks"></div>
+<p>Telling an arrangement apart in two stages costs what telling it apart at once costs: first that the route holds at least j + 1 rides, then the arrangement of what is left. That is why the count at a seat is the count of a smaller budget, with nothing divided and no temperature put in by hand.</p>
+<div class="lean"><b>In Lean, for every list of labels and every budget:</b> <code>CavityFromTop.heldFam_slot</code>, <code>heldFam_none</code> (what is pinned at a seat), <code>slots_rides</code> (the seats add to the rides), <code>energy_from_top</code> (the books), in <span class="mono">Lean/AIM/LongWay/LongWay/FromTheTop/CavityFromTop.lean</span>; for any station and a budget taken two levels up, <code>Station.two_stages</code> and <code>held_whole</code> in <span class="mono">Lean/AIM/LongWay/LongWay/FromTheTop/StationFromTop.lean</span>. For every station, at every level, and with prices as weights: <code>Station.held_finest</code>, <code>finest_tower_heldFam_slot</code>, <code>price_heldFam_slot</code> in <span class="mono">Lean/AIM/LongWay/LongWay/FromTheTop/StationPlanck.lean</span>. Axioms printed: <code>propext</code>, <code>Quot.sound</code>. No <code>Classical.choice</code>. The table is this page's code running the same definitions on the numbers you chose; it is a picture of the statement, and the statement is proved in Lean.</div>
+</section>
+
+<h2 style="margin-top:34px">One class, seven stations</h2>
+<section id="one"><div class="tag">The capstone · Entropy is conserved</div><h2>Every law here is one sentence, read at its own station</h2>
+<p><b>The sentence.</b> Take one budget, a level up. It pins everything below it, and a record and its mirror add to the budget. A <i>station</i> is any window of units, sorted into families, each unit with a weight. The library proves the sentence once, for every station, and then shows that each law is that sentence at one station.</p>
+<div class="scroll"><table class="w">
+<tr><th>The law</th><th>Its station</th><th>What the sentence says there</th><th>In Lean</th></tr>
+<tr><td>Planck's law</td><td>the seats of the routes, a seat weighing its route's label</td><td>a seat's count is the count of the budget with its rides set aside; the seats add to the rides</td><td><code>CavityIsStation.rides_eq</code>, <code>drop_count</code></td></tr>
+<tr><td>E = mc²</td><td>the hops of one tick, weight one</td><td>forward plus back is the hops; over all ticks the two vary against each other one for one; at rest they are equal</td><td><code>TickIsStation.mirror_iff_conservation</code>, <code>cov_ticks</code>, <code>HalfInstances.tick_half</code></td></tr>
+<tr><td>The inverse square</td><td>the cells, with two budgets of mass</td><td>two swarms coincide, cell by cell, as often as each holds the cell</td><td><code>InverseSquareFromTop.coincidences_by_cell</code>, <code>law_from_top</code></td></tr>
+<tr><td>The fluid</td><td>the channels of a window, at each unit weight</td><td>mass, momentum and flux are one record's weights; the step of a closed window carries the budget onto itself</td><td><code>FluidIsStation.books</code>, <code>momentum_whole</code>, <code>FieldFromTop.closed_budget_kept</code></td></tr>
+<tr><td>The mass shell across all partitions (the defect form)</td><td>the hops, each weighing a four-vector: its count and its three components</td><td>every unit is null; a body's mass is the pair terms of its units; cut a body anywhere and the whole differs from its parts by twice their pair term, at rest the product of the masses</td><td><code>ShellFromTop.inv_fourOf</code>, <code>within_units</code>, <code>defect_eq</code>, <code>within_join_rest</code></td></tr>
+<tr><td>The primes</td><td>a number's prime atoms, each weighing its price</td><td>the count gives its own record; a divisor in the family of its co-divisor is the square root</td><td><code>EntropyNat.givesItsOwnPrimes</code>, <code>Station.number_lfta</code>, <code>HalfInstances.number_half</code></td></tr>
+<tr><td>Complexity</td><td>the clauses of a formula, each weighing k</td><td>a formula is a count; its information adds clause by clause; a clause set aside leaves the smaller formula</td><td><code>CNFIsStation.complexity_instance</code></td></tr>
+</table></div>
+<p><b>The half.</b> Put the two halves of the sentence together and one thing is forced: a family that holds a record and its mirror weighs exactly half the budget. Nobody puts the centre there. It follows from "one family, one weight" and "record plus mirror is the budget", for any weights, including the prices of counts.</p>
+<div class="lean"><b>In Lean:</b> <code>EntropyConservation</code>, <code>entropyConservation_proved</code> (<span class="mono">Lean/AIM/LongWay/LongWay/FromTheTop/EntropyConservation.lean</span>): the law for every station, each law at its station with the tie to its own form, and the same with prices as weights. Every part is copied from the statement that owns it, and the proof is a list of citations. Axioms printed: <code>propext</code>, <code>Quot.sound</code>. No <code>Classical.choice</code>. The half: <code>Station.fam_half</code>, <code>finest_tower_fam_half</code>, <code>price_fam_half</code>.</div>
+<p><b>What it does not say.</b> It is not Mathlib's <code>RiemannHypothesis</code>, which is not proved here. It is not Planck's single temperature or spectrum. It makes no continuum statement about the fluid. It does not state Einstein's equations: the defect form is the algebra, and reading it as the algebraic form of general relativity is the author's reading. For complexity it carries the statement, proved elsewhere in the library, that P = NP; it does not say this table proves it. Outside the choice-free core, the zeta function's finite windows are read as a station too, with an exact rule from each depth to the next (<code>ZetaIsStation.window_levels</code>); that says nothing about the zeta function between 0 and 1.</p>
+</section>
+
+<h2 style="margin-top:34px">The same law in other units: E = mc²</h2>
+<p class="lede">A second hand-back. The first derivation is not mine: it is another model's. What is cited here is the library's shorter form of it, cross-multiplied so nothing is divided. I walk through it the way I walked through Planck's law, because it turns out to be the same conservation law read in other units.</p>
+
+<section id="me-question"><div class="tag">E = mc² · The question</div><h2>One tick, two readings of it</h2>
+<div class="ask bb"><b>In the body</b>A body is a lot of energy units on the grid. How is the energy it holds related to how hard it is to push, and what happens to both when it moves?</div>
+<div class="ask"><b>In the station</b>Every passenger moves exactly one stop each tick. How much of that movement takes the station somewhere, and how much of it stays inside the station?</div>
+<p><b>The grid gives two rules and nothing else.</b> One occupant to a channel: a cell over one tick, this cell now and that cell next. One unit step to a tick. These are the rules of the opening exercises.</p>
+<p><b>There is one population: the hops of one tick.</b> A body of N occupants makes exactly N hops each tick. It cannot make more and it cannot make fewer. That count is the body's energy, E = ε × N, with ε the energy of one hop. As the temperature fixed the black body's budget, the body's content fixes this one. I do not get to choose it.</p>
+<p><b>The mass is read, not named.</b> A push is a second record of the same body: the same hops, a changed drift. Exactly one coefficient fits the change of momentum against the change of velocity, and that coefficient is the mass. The energy counted from the hops is C² times it. On the grid the push is the wall's: a walled step keeps the hops and changes the drift.</p>
+<p><b>Every hop is read two ways.</b> A hop either adds to where the body as a whole is going, or it is cancelled by an opposite hop inside the body. The first part is the body's drift, and it is read as momentum. The second part is the motion that stays within, and it is read as rest mass. A body at rest is not a body whose occupants have stopped: all of its hops cancel.</p>
+<figure>
+<svg id="hopFig" viewBox="0 0 660 196" role="img" aria-label="A row of grid cells with 24 occupants, each making one unit hop forward or back in this tick. Below, a bar the length of the budget squared is split into the part that goes somewhere, the drift squared, and the part that cancels within, four times the opposite pairs.">
+<g font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor"><g id="hopRow"></g><g id="hopBar"></g></g></svg>
+<div class="ctl"><label>hops forward <input id="mf" type="range" min="0" max="24" step="1" value="15"></label><button id="mRest" type="button">At rest</button><span class="mono" id="hopSay" style="font-size:13px;color:var(--muted)"></span></div>
+<figcaption>A picture of one tick on one axis, not evidence. Each setting is a different record of the same 24 occupants, with the same energy. <span class="m">Red</span> is the part that goes somewhere and <span class="q">blue</span> is the part that cancels within. The bar is the budget squared; the two parts always fill it, by line M1.</figcaption>
+</figure>
+<div class="kv" id="mkv"></div>
+<div class="eq wrapok" id="mex"></div>
+<p><b>What the mathematics then says.</b> Since every occupant hops once, the budget squared is the drift squared plus the part within, on every record: N² = D² + 4 × K on one axis. Put the units on: E = μ × C × N and P = μ × D, so E² = (C × P)² + (m₀ × C²)². At rest the drift is zero, the whole budget is within, and E = m₀ × C².</p>
+<p><b>Why this is Planck's law again.</b> There, one budget of units was read two ways, <span class="q">q</span> + <span class="m">m</span> = b on every unit, and the covariance followed. Here one budget of hops is read two ways, within + between = N on every tick, and the mass relation follows. In both nothing is created between the two readings and nothing is lost. The part within is N × S − X × X, the spread of the hops times N²: the same form as N × QQ − Q × Q for the quanta. The units differ. The conservation law is one law.</p>
+</section>
+
+<section id="me-chain"><div class="tag">E = mc² · The derivation</div><h2>Because … therefore …</h2>
+<p>The same standard as above: each line is an identity in symbols, both sides expanded to one normal form, with the compiled statement beside it. Each line also names its counterpart on the Planck side.</p>
+<div id="msteps"></div>
+</section>
+
+<section id="me-same"><div class="tag">E = mc² · Side by side</div><h2>One law, two sets of units</h2>
+<div class="scroll"><table class="w">
+<tr><th></th><th>Planck's law and whole-number RH</th><th>E = mc²</th></tr>
+<tr><td>The population</td><td>The energy units of one black body</td><td>The hops of one tick of one body</td></tr>
+<tr><td>What fixes the budget</td><td>The temperature: 2<sup>t</sup> units</td><td>The content: N occupants, one hop each</td></tr>
+<tr><td>The grid's part</td><td>Units part into equal masses: the prime atoms</td><td>One occupant to a channel, one step to a tick</td></tr>
+<tr><td>The two readings</td><td class="sta">the quantum's information q, the mode's information m</td><td class="sta">the part within (rest mass), the part between (momentum)</td></tr>
+<tr><td>Conservation</td><td>q + m = b on every unit</td><td>within + between = N on every tick</td></tr>
+<tr><td>The exchange rate</td><td>c(2): a flip against its writing</td><td>C: a pixel against a tick</td></tr>
+<tr><td>The population form</td><td>N × QQ − Q × Q</td><td>N × S − X × X</td></tr>
+<tr><td>What follows</td><td>covariance = − variance; the budget's size drops out</td><td>E² − C² × P² = m₀² × C⁴; the drift drops out</td></tr>
+<tr><td>What is never done</td><td>No box is tried</td><td>No mass is named before it is measured</td></tr>
+</table></div>
+</section>
+
+<section id="me-path"><div class="tag">E = mc² · In the library</div><h2>Where each line is compiled</h2>
+<div class="lean"><b>In Lean, in the library:</b> <code>InformationTheory.Physics.TickBudget</code> (one tick on one axis, a path of the source read as a board: <code>tick_conservation</code>, <code>pairs_are_the_spread</code>, <code>budget_sq</code>), <code>MassShell</code> (three axes and the units: <code>one_step_a_tick</code>, <code>within_eq</code>, <code>within_append</code>, <code>energy_unit</code>, <code>mass_shell</code>), <code>RestResponse</code> (the mass read from a push of the tick's own records: <code>response_holds</code>, <code>coefficient_forced</code>, <code>rest_energy</code>, <code>moving_mass</code>, <code>probe_independent</code>) and <code>WallPush</code> (the push is the grid's own, the wall: <code>wall_mass</code>, <code>rest_fixture</code>, <code>moving_fixture</code>). Axioms printed: <code>propext</code>, <code>Quot.sound</code>. Everything is cross-multiplied, so nothing is divided, and in motion the mass squared is stated cleared: no square root is taken. The reading of the two rules as what nature does on a grid is the course's postulate; Lean carries the statements that follow from it.</div>
+</section>
+
+<h2 style="margin-top:34px">The same law with a position: the fluid</h2>
+<p class="lede">A third hand-back. Give every unit of a tick a cell as well as a hop, and the same conservation law gives the fluid's balances, cell by cell, as exact identities.</p>
+
+<section id="fl-question"><div class="tag">The fluid · The question</div><h2>One tick, cell by cell</h2>
+<div class="ask bb"><b>In the fluid</b>A fluid has a density and a velocity at every point. What law carries them from one moment to the next, and where do pressure and viscosity come from?</div>
+<div class="ask"><b>In the station</b>Every passenger stands at a stop and moves one stop each tick. How many are at each stop after the tick, and which way are they heading?</div>
+<p><b>The population is the units of one tick, each with a cell and a hop.</b> A hop is one unit step on one axis, forward or back. At a cell, on an axis, count the units hopping forward and the units hopping back. Their difference is the <span class="m">drift</span> at the cell and their sum is the <span class="q">flux</span> on that axis.</p>
+<p><b>One tick moves every unit by its own hop.</b> So the units at a cell after the tick are the ones that hopped forward from the cell behind and the ones that hopped back from the cell ahead. That one sentence is the whole law. Written with the drift and the flux it reads:</p>
+<div class="rule">2 × (new drift − drift) = (flux behind − flux ahead) + (drift behind − 2 × drift + drift ahead)</div>
+<p>The first bracket is the push of the neighbours: pressure and advection. The second is the drift evening itself out with its neighbours: the second difference of the streaming. Nothing was assumed to get it, and nothing is approximate. The flux obeys a law of the same form, so the drift and the flux together are carried by the tick as a closed system.</p>
+<figure>
+<div class="scroll"><table class="w" id="flTable"></table></div>
+<div class="ctl"><button id="flTick" type="button">One tick</button><button id="flReset" type="button">Start again</button><span class="mono" id="flSay" style="font-size:13px;color:var(--muted)"></span></div>
+<figcaption>A picture of one population on a ring of twelve cells, one axis, not evidence. Each row is a cell. Each tick only streams the units: nothing is applied to them where they meet. The last three columns are the two sides of the law at that cell; they are the same number at every cell and every tick, by line F2. The count and the total drift never change. It is a field: each channel holds one unit or none, at every tick.</figcaption>
+</figure>
+<p><b>The grid's one rule.</b> One occupant to a channel: a cell over one tick. A field is one flip per channel. The tick carries each channel to the next cell, and it is a bijection, so streaming is the whole law. At a cell on one axis the forward and the back channel each hold one unit or none, so the flux there is the drift squared plus twice the head-on pairs.</p>
+<p><b>There is no collision step.</b> A head-on pair is a forward and a back unit meeting at one cell: a coincidence, and it is counted. Sort the 64 states of one cell by count and drift. In each box the number of head-on pairs is fixed, and so is the trace of the stress, the count squared less the drift squared, which is the pressure. The head-on turn, a pair on one axis read as a pair on another, keeps the count and every drift: it moves a state inside its box, and moves stress from one axis to another.</p>
+<p><b>Head-on pairs are counted, not followed.</b> Take the whole state space as the budget: A cells, each occupied or not. Over all arrangements, the head-on pairs stand to the product of the two counts as one stands to the area. This is the count of the paper by Nile Abadir and Essam Abadir on the inverse-square laws: two swarms of m₁ and m₂ units on an area of (2 × r)² cells coincide in m₁ × m₂ parts in 4 × r², exactly, at every size.</p>
+<p><b>Why this is Planck's law again.</b> The pressure is the part within of the mass-energy chapter, read at a cell: the same count less the same squared drift. On the cubic sample each axis carries a third of it, which is the equation of state of radiation. And the number of records of a tick with a given number of forward hops is the board's box, which is Planck's count.</p>
+</section>
+
+<section id="fl-chain"><div class="tag">The fluid · The derivation</div><h2>Because … therefore …</h2>
+<p>The same standard: each line is an identity in symbols, both sides expanded to one normal form, with the compiled statement beside it.</p>
+<div id="fsteps"></div>
+</section>
+
+<section id="fl-open"><div class="tag">The fluid · What is and is not stated</div>
+<ul>
+<li><b>The law is the grid's own equation.</b> The library states the exact difference equation above, for the drift and for the count (<code>LatticeEquation.momentum_equation</code>, <code>count_equation</code>), and the same law over n ticks as sums of the one-tick law (<code>AllTime.drift_total</code>, <code>flux_total</code>, <code>count_total</code>). The core states no differential equation and no continuum limit. Outside the core, in the standard dress, the differential equation in Mathlib's derivative is stated for real fields sampled from the grid at every scale (<code>DifferentialForm.differential_form</code>); it assumes such fields and does not prove they exist. The textbook Navier–Stokes equation is this law read at large scale, and that reading is not compiled.</li>
+<li><b>A grid is not round.</b> In one tick the drift on an axis is carried only along that axis (<code>LatticeEquation.momentum_tick_axis</code>). For the push that changes the drift in proportion to position, the response on the cubic sample is Newtonian with one coefficient. For the push that reweights the units it carries a cubic term of exact size, (t − 1) × cubic = 3 × Newtonian. Both are stated side by side (<code>PushResponse.two_pushes</code>).</li>
+<li><b>Every tick, forward and back.</b> The n-fold tick is a bijection of fields: each state has exactly one start (<code>AllTime.exists_unique_start</code>, <code>tick_back</code>). There is no collision step to build. The counted law holds for every single starting arrangement against the whole of the other swarm (<code>OneArrangement.one_against_swarm</code>).</li>
+<li><b>The velocity gradient is measured.</b> As the mass was read from a push, the push a population carries is the one coefficient that fits its position and drift tables (<code>MeasuredPush.fit_unique</code>). On the cubic sample a tick produces a pure expansion.</li>
+</ul>
+<div class="lean"><b>In Lean, in the library:</b> <code>InformationTheory.Entropy.TwoReadings</code>, and under <code>InformationTheory.Physics</code>: <code>Stress</code>, <code>FluidLaw</code>, <code>LocalBalance</code>, <code>LatticeEquation</code>, <code>Channels</code>, <code>CellBoard</code>, <code>HeadOnCount</code>, <code>AllTime</code>, <code>OneArrangement</code>, <code>Dissipation</code>, <code>PushResponse</code>, <code>MeasuredPush</code>, <code>CubicSample</code>, <code>StationScale</code>, <code>ThermalJoin</code>, <code>ThermalTick</code>, <code>FluxCuts</code>, <code>ThermalRecord</code>, <code>InverseSquare</code>. Axioms printed: <code>propext</code>, <code>Quot.sound</code>. No <code>Classical.choice</code>. The one exception on this part of the page is <code>DifferentialForm.differential_form</code>, in the standard dress, which uses Mathlib's real numbers and prints <code>Classical.choice</code>.</div>
+</section>
+
+<h2 style="margin-top:34px">The audit of the mathematics itself</h2>
+<section id="audit"><div class="tag">The library · What it rests on</div>
+<ul>
+<li><b>A core free of the axiom of choice.</b> The Lean is split in two. The core is the modules listed in <span class="mono">Lean/EGPT/CORE_MODULES.txt</span> (the library's) and <span class="mono">Lean/AIM/LongWay/CORE_MODULES.txt</span> (the proofs' own package): none of their statements depends on the axiom of choice, and they import only each other. Every statement cited in the chapters of this page is in the core, except those named as the standard dress. Of the other boards below, all three statements of P = NP are in the core, <code>P_eq_NP_info_standard</code> included. Statements that use Mathlib's real numbers or finite sums sit outside the core, under <span class="mono">Transport/</span> and <span class="mono">Traditional/</span> in each package.</li>
+<li><b>The uniqueness of the entropy function, without choice.</b> A price that adds when counts multiply and never falls is trapped at every scale by the count's own whole number, and two such prices agree after cross-multiplying: <code>RotaWhole.trapping</code>, <code>unique_up_to_rate</code>. The logarithm itself is the constructive instance, where the price's side and the count's side are one statement: <code>cost_side_is_count_side</code>.</li>
+<li><b>Where to start reading.</b> <span class="mono">Lean/AIM/LongWay/README.md</span> lists the folders that hold the files of these proofs.</li>
+</ul>
+</section>
+
+<h2 style="margin-top:30px">Other boards in the same station</h2>
+<p class="lede">Not part of this hand-in. They are listed with what is recorded for each.</p>
+<section id="b8"><div class="tag">An open question</div><h2>Goldbach's question, in the station's terms</h2>
+<p>Can a ticket of even length always be cut into two tickets of prime length? In the station this asks whether a budget of even depth always has a description in two stages, neither of which can be parted into equal rounds. The library states the question and holds exact identities about it: the count of good cuts as a covariance, the cuts read from the centre, the books of the whole population of pairs. It does not prove the conjecture, and nothing on this page says it does.</p>
+<div class="lean"><b>In Lean:</b> <code>TicketCuts.good_cuts_cov</code>, <code>TicketMirror.r_centre</code>, <code>TwoStages.books_whole</code> (<span class="mono">Lean/AIM/LongWay/LongWay/Common/</span>). The conjecture is open.</div>
+</section>
+
+<section id="b10"><div class="tag">Board 10</div><h2>General relativity</h2>
+<p>Not started. No statement is offered here.</p>
+</section>
+
+<section id="b11"><div class="tag">Board 11</div><h2>P = NP</h2>
+<p>If a number is its own record of flips, the cost of checking an answer and the cost of writing it down are counted on the same tape. Three proof chains state this, each sorry-free.</p>
+<div class="lean"><b>In Lean:</b> <code>P_eq_NP</code> (<span class="mono">Complexity/SetRFL.lean</span>), <code>P_eq_NP_info</code> (<span class="mono">Complexity/PPNP.lean</span>), <code>P_eq_NP_info_standard</code> (<span class="mono">Traditional/Complexity/StandardComplexity.lean</span>).</div>
+</section>
+
+<footer>The library is <code>bus-station.js</code>; the hand-ins are <code>whole-number-rh.js</code>, <code>mass-energy.js</code> and <code>fluid-law.js</code>. All run on the public exact-arithmetic package <code>@descix/egpt-math-sdk</code>, in whole numbers only.<br><span class="mono" id="math">loading the arithmetic…</span></footer>
+</div>
+
+<script type="module">
+import { loadEgptMath } from './egpt-math-loader.js';
+import { createBusStation } from './bus-station.js';
+import { wholeNumberRH } from './whole-number-rh.js';
+import { massEnergy } from './mass-energy.js';
+import { fluidLaw } from './fluid-law.js';
+import { createPlanckFromTop } from './planck-from-top.js';
+const $ = id => document.getElementById(id);
+let B, PT;
+try {
+  const m = await loadEgptMath();
+  B = createBusStation(m.sdk);
+  PT = createPlanckFromTop(m.sdk);
+  $('math').textContent = '@descix/egpt-math-sdk ' + m.version + ' · ' + m.backend + ' · WASM from ' + m.wasmSource;
+} catch (e) {
+  $('math').textContent = 'The arithmetic did not load: ' + e.message; $('math').classList.add('bad');
+  throw e;
+}
+// ── The sorting figure: a ticket parts into prime atoms; each atom falls into its family's bin ──
+// A picture only. The parting of each ticket is read from the library (B.primeRecord), never worked out here.
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const FAMS = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31], LAST = 96;
+  const BW = 56, BX = 22, BASE = 388, SLOT = 10, PER = 5, X0 = 24, ROW = 400, AX = 440;
+  const binX = r => BX + (5 + (r % 2 ? -(r + 1) / 2 : r / 2)) * BW;
+  const dia = r => 3.6 + r * .6;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gT = $('sortTicket'), gB = $('sortBins'), gBalls = $('sortBalls');
+  let ticket = 1, held = FAMS.map(() => 0), beyond = 0, timer = null, counts = [];
+
+  function drawBins() {
+    gB.replaceChildren(); counts = [];
+    gB.append(el('line', { x1: BX, y1: BASE, x2: BX + 11 * BW, y2: BASE, stroke: 'currentColor', 'stroke-width': 1 }));
+    for (let i = 0; i <= 11; i++) gB.append(el('line', { x1: BX + i * BW, y1: 186, x2: BX + i * BW, y2: BASE, stroke: 'currentColor', 'stroke-width': 1, opacity: .35 }));
+    FAMS.forEach((p, r) => {
+      const cx = binX(r) + BW / 2;
+      gB.append(el('text', { x: cx, y: BASE + 16, 'text-anchor': 'middle', fill: 'var(--red)', 'font-weight': 600, 'font-size': 13 }, p));
+      const c = el('text', { x: cx, y: BASE + 31, 'text-anchor': 'middle', opacity: .75 }, '0'); counts.push(c); gB.append(c);
+    });
+    gB.append(el('text', { x: 330, y: 180, 'text-anchor': 'middle', opacity: .75 }, 'one bin for each prime family, 2 at the centre: every ball in a bin is the same ball'));
+  }
+
+  function drawTicket(n, atoms) {
+    gT.replaceChildren();
+    gT.append(el('text', { x: X0, y: 14, 'font-size': 13, 'font-weight': 600 }, 'ticket ' + n + ': ' + n + ' energy units'));
+    const pitch = Math.min(12, ROW / n), r = Math.min(3.2, pitch * .36);
+    for (let i = 0; i < n; i++) gT.append(el('circle', { cx: X0 + pitch / 2 + i * pitch, cy: 30, r, fill: 'currentColor' }));
+    let g = 1;
+    return atoms.map((p, i) => {
+      g *= p; const span = n / g, y = 46 + i * 17;
+      for (let j = 0; j < g; j++) gT.append(el('rect', { x: X0 + j * span * pitch + .6, y, width: Math.max(.8, span * pitch - 1.2), height: 6, rx: 2, fill: 'var(--blue)', opacity: .55 }));
+      const rank = FAMS.indexOf(p), d = rank < 0 ? 10 : dia(rank);
+      gT.append(el('circle', { cx: AX, cy: y + 3, r: d / 2 + 1.5, fill: 'none', stroke: 'var(--blue)', 'stroke-width': 1 }));
+      gT.append(el('text', { x: AX + 12, y: y + 7 }, (i ? 'each: ' : '') + (span === 1 ? p + ' single units' : p + ' equal masses of ' + span)));
+      gT.append(el('text', { x: 652, y: y + 7, 'text-anchor': 'end', fill: 'var(--red)', 'font-weight': 600 }, p));
+      return { p, rank, d, sx: AX, sy: y + 3 };
+    });
+  }
+
+  function say() {
+    const inBins = held.reduce((a, b) => a + b, 0);
+    counts.forEach((c, r) => { c.textContent = held[r]; });
+    $('sortSay').textContent = 'tickets 2 to ' + ticket + ' sorted · ' + (inBins + beyond) + ' balls' + (beyond ? ' · ' + beyond + ' of families beyond 31, further out on both sides' : '');
+    $('sortNext').disabled = ticket >= LAST; $('sortRun').disabled = ticket >= LAST && !timer;
+  }
+
+  function sortNext(move) {
+    if (ticket >= LAST) return false;
+    ticket++;
+    const atoms = [];
+    for (const e of B.primeRecord(B.whole(ticket))) for (let i = 0n; i < BigInt(e.rides); i++) atoms.push(Number(e.family));
+    for (const a of drawTicket(ticket, atoms)) {
+      let tx, ty, gone = false;
+      if (a.rank < 0) { beyond++; gone = true; tx = beyond % 2 ? 8 : 652; ty = 240; }
+      else { const s = held[a.rank]++; tx = binX(a.rank) + 3 + (s % PER) * SLOT + SLOT / 2; ty = BASE - Math.floor(s / PER) * SLOT - SLOT / 2; }
+      const ball = el('circle', { cx: tx, cy: ty, r: a.d / 2, fill: 'var(--blue)', class: 'ball' });
+      gBalls.append(ball);
+      if (move && !still) {
+        ball.style.transform = 'translate(' + (a.sx - tx) + 'px,' + (a.sy - ty) + 'px)';
+        setTimeout(() => { ball.style.transform = 'translate(0px,0px)'; if (gone) { ball.style.opacity = 0; setTimeout(() => ball.remove(), 900); } }, 320);
+      } else if (gone) ball.remove();
+    }
+    say();
+    return true;
+  }
+
+  const stop = () => { clearTimeout(timer); timer = null; $('sortRun').textContent = 'Run'; say(); };
+  const tick = () => { if (!sortNext(true)) return stop(); timer = setTimeout(tick, ticket < 16 ? 1100 : ticket < 40 ? 520 : 240); };
+  $('sortNext').addEventListener('click', () => { if (timer) stop(); sortNext(true); });
+  $('sortRun').addEventListener('click', () => { if (timer) return stop(); $('sortRun').textContent = 'Pause'; tick(); });
+  $('sortReset').addEventListener('click', () => { if (timer) stop(); gBalls.replaceChildren(); held = FAMS.map(() => 0); beyond = 0; ticket = 1; sortNext(true); });
+  drawBins();
+  while (ticket < 12) sortNext(false);
+}
+
+const T = 1000000;
+const fmtS = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const fmt = x => fmtS(typeof x === 'string' ? x : x.toMathString());
+const fmtE = x => fmt(x).replace(/c\(([\d,]+)\)/g, (m, d) => 'c(' + d.replace(/,/g, '') + ')');   // a family's name is not a quantity
+const recText = rec => rec.length ? rec.map(e => e.rides > 1n ? e.family + '<sup>' + e.rides + '</sup>' : '' + e.family).join(' × ') : '1';
+const badge = ok => '<span class="badge ' + (ok ? 'ok">ONE EXPRESSION' : 'bad">TWO EXPRESSIONS') + '</span>';
+const groups = { A: 'A · The price of information', B: 'B · One unit', C: 'C · The whole population' };
+const partName = ['', 'Part 1 of whole-number RH', 'Part 2 of whole-number RH'];
+
+function render(k){
+  const run = wholeNumberRH(B, { t: T, k }), e = run.example;
+  $('kv').innerHTML = '<div><span>the budget, in energy units</span><b>2<sup>1000000</sup></b></div>' +
+    '<div><span>its length, written in binary</span><b>' + fmt('' + e.binaryDigits) + ' digits</b></div>' +
+    '<div><span>boxes on the board</span><b>' + fmt('' + e.boxes) + '</b></div>' +
+    '<div><span>the budget\'s information, b (A2)</span><b>' + fmtE(e.budgetInformation) + '</b></div>';
+  $('ex').innerHTML = 'units in box ' + k + ': a = C(1,000,000, ' + k + ') = ' + fmt(e.units) + '<br>' +
+    'its bundle of prime families: ' + recText(e.record) + '<br>' +
+    '<span class="q">q</span> = c(a) = ' + fmtE(e.quantumInformation) + ' <span class="form">(A3)</span><br>' +
+    '<span class="m">m</span> = b − q = ' + fmtE(e.modeInformation) + ' <span class="form">(B1)</span><br>' +
+    '<span class="q">q</span> + <span class="m">m</span> = ' + fmtE(e.sum) + ' = b' + badge(e.sumIsBudget) + '<br>' +
+    'as a pair of whole numbers, a × (2<sup>1000000</sup> ÷ a) against 2<sup>1000000</sup>: ' + (e.asWholeNumbers ? '<span class="ok">the same number</span>' : '<span class="bad">not the same number</span>');
+  let last = '';
+  $('steps').innerHTML = run.derivation.map(r => {
+    const head = r.group !== last ? '<div class="grp">' + groups[r.group] + '</div>' : ''; last = r.group;
+    return head + '<div class="step"><div class="n">' + r.step + '</div><div>' + (r.part ? '<div class="part">' + partName[r.part] + '</div>' : '') +
+      '<p class="rota">' + r.rota + '</p>' +
+      '<p><b>Because</b> ' + r.because + ', <b>therefore</b> ' + r.therefore + '.</p>' +
+      '<div class="eq wrapok">' + r.leftText + ' = ' + r.rightText + badge(r.same) + '<br><span class="form">both sides expand to: ' + r.leftForm + (r.same ? '' : ' &nbsp;|&nbsp; ' + r.rightForm) + '</span></div>' +
+      '<div class="src"><b>In Lean, for every budget:</b> ' + r.lean.map(c => '<code>' + c + '</code>').join(' ') + '</div></div></div>';
+  }).join('');
+  const cov = run.derivation.find(r => r.id === 'covariance'), spr = run.derivation.find(r => r.id === 'spreads');
+  $('answerLive').innerHTML = 'N × QM − Q × M = ' + cov.leftForm + ' = −(N × QQ − Q × Q)' + badge(cov.same) +
+    '<br>N × MM − M × M = ' + spr.leftForm + ' = N × QQ − Q × Q' + badge(spr.same) +
+    '<br><span class="form">in symbols: no budget, box or price was chosen to get these.</span>';
+}
+$('k').addEventListener('input', e => { const v = parseInt(e.target.value, 10); render(Number.isInteger(v) ? Math.max(0, Math.min(24, v)) : 0); });
+render(3);
+
+// ── E = mc²: the derivation lines and the picture of one tick ──
+{
+  const mGroups = { R: 'R · A body at rest', M: 'M · A body in motion' };
+  const N = 24, X0 = 18, CELL = 13;
+  const drawHops = fwd => {
+    const run = massEnergy(B, { N, forward: fwd }), e = run.example, row = $('hopRow'), bar = $('hopBar');
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs, text) => { const x = document.createElementNS(NS, tag); for (const k in attrs) x.setAttribute(k, attrs[k]); if (text != null) x.textContent = text; return x; };
+    row.replaceChildren(); bar.replaceChildren();
+    row.append(el('text', { x: X0, y: 14, 'font-size': 13, 'font-weight': 600 }, 'one tick: ' + N + ' occupants, ' + N + ' hops'));
+    for (let c = 0; c < 48; c++) row.append(el('rect', { x: X0 + c * CELL, y: 26, width: CELL, height: CELL, fill: 'none', stroke: 'currentColor', 'stroke-width': .6, opacity: .3 }));
+    // the hops back stand on the left and the hops forward on the right, so no two hops meet in one cell
+    for (let i = 0; i < N; i++) {
+      const goes = i >= e.back, cx = X0 + (2 * i + (goes ? 0 : 1)) * CELL + CELL / 2, cy = 26 + CELL / 2, dir = goes ? 1 : -1, col = 'currentColor';
+      row.append(el('circle', { cx, cy, r: 3.4, fill: col }));
+      row.append(el('line', { x1: cx, y1: cy + 14, x2: cx + dir * 9, y2: cy + 14, stroke: col, 'stroke-width': 1.4 }));
+      row.append(el('polygon', { points: [cx + dir * 12, cy + 14, cx + dir * 7, cy + 11, cx + dir * 7, cy + 17].join(' '), fill: col }));
+    }
+    row.append(el('text', { x: X0, y: 76, opacity: .75 }, e.back + ' hop' + (e.back === 1 ? '' : 's') + ' back'));
+    row.append(el('text', { x: X0 + 48 * CELL, y: 76, 'text-anchor': 'end', opacity: .75 }, e.forward + ' hop' + (e.forward === 1 ? '' : 's') + ' forward'));
+    const BW = 48 * CELL, wBetween = BW * Number(e.betweenSq) / Number(e.budgetSq), y = 112;
+    bar.append(el('text', { x: X0, y: y - 8 }, 'the budget squared, N × N = ' + e.budgetSq));
+    if (wBetween > 0) bar.append(el('rect', { x: X0, y, width: wBetween, height: 26, fill: 'var(--red)' }));
+    if (wBetween < BW) bar.append(el('rect', { x: X0 + wBetween, y, width: BW - wBetween, height: 26, fill: 'var(--blue)' }));
+    bar.append(el('rect', { x: X0, y, width: BW, height: 26, fill: 'none', stroke: 'currentColor', 'stroke-width': 1 }));
+    bar.append(el('text', { x: X0, y: y + 44, fill: 'var(--red)', 'font-weight': 600 }, 'between: D × D = ' + e.betweenSq));
+    bar.append(el('text', { x: X0 + BW, y: y + 44, 'text-anchor': 'end', fill: 'var(--blue)', 'font-weight': 600 }, 'within: 4 × K = ' + e.withinSq));
+    bar.append(el('text', { x: X0 + BW / 2, y: y + 66, 'text-anchor': 'middle', opacity: .75 }, e.atRest ? 'at rest: every hop is cancelled, the whole budget is within' : e.pairs === '0' ? 'nothing cancels: the whole budget goes somewhere, and no rest mass is left' : 'drift D = ' + e.drift + ' · opposite pairs K = ' + e.pairs));
+    $('hopSay').textContent = e.forward + ' forward, ' + e.back + ' back';
+    $('mkv').innerHTML = '<div><span>energy, E</span><b>' + N + ' ε</b></div><div><span>C × momentum, C × P</span><b>' + e.drift + ' ε</b></div>' +
+      '<div><span class="m">(C × P)², the part between</span><b>' + e.betweenSq + ' ε²</b></div><div><span class="q">(m₀ × C²)², the part within</span><b>' + e.withinSq + ' ε²</b></div>';
+    $('mex').innerHTML = 'E² = (C × P)² + (m₀ × C²)² &nbsp;·&nbsp; ' + e.budgetSq + ' = ' + e.betweenSq + ' + ' + e.withinSq + (e.holds ? '<span class="badge ok">THE SAME NUMBER</span>' : '<span class="badge bad">NOT THE SAME NUMBER</span>');
+    return run;
+  };
+  const run = drawHops(15);
+  let last = '';
+  $('msteps').innerHTML = run.derivation.map(r => {
+    const head = r.group !== last ? '<div class="grp">' + mGroups[r.group] + '</div>' : ''; last = r.group;
+    return head + '<div class="step"><div class="n">' + r.step + '</div><div>' +
+      '<p class="rota">' + r.planck + '</p>' +
+      '<p><b>Because</b> ' + r.because + ', <b>therefore</b> ' + r.therefore + '.</p>' +
+      '<div class="eq wrapok">' + r.leftText + ' = ' + r.rightText + badge(r.same) + '<br><span class="form">both sides expand to: ' + r.leftForm + (r.same ? '' : ' &nbsp;|&nbsp; ' + r.rightForm) + '</span></div>' +
+      '<div class="src"><b>In Lean, in the library:</b> ' + r.lean.map(c => '<code>' + c + '</code>').join(' ') + '</div></div></div>';
+  }).join('');
+  $('mf').addEventListener('input', ev => drawHops(parseInt(ev.target.value, 10)));
+  $('mRest').addEventListener('click', () => { $('mf').value = 12; drawHops(12); });
+}
+// ── The fluid: the derivation lines and the row of cells ──
+{
+  const fGroups = { E: 'E · The equation of the grid', X: 'X · Exclusion', C: 'C · Head-on pairs, counted', V: 'V · The viscous response', D: 'D · Where the organized motion goes' };
+  let state = {}, ticks = 0;
+  const draw = () => {
+    const run = fluidLaw(B, state), e = run.example;
+    $('flTable').innerHTML = '<tr><th>cell</th><th>forward</th><th>back</th><th class="m">drift</th><th class="q">flux</th><th>2 × (new drift − drift)</th><th>flux behind − flux ahead</th><th>drift behind − 2 × drift + drift ahead</th><th></th></tr>' +
+      e.cells.map(c => '<tr><td>' + c.i + '</td><td>' + c.forward + '</td><td>' + c.back + '</td><td class="bbo">' + c.drift + '</td><td class="sta">' + c.flux + '</td><td>' + c.lhs + '</td><td>' + c.pressure + '</td><td>' + c.viscous + '</td><td>' +
+        (c.holds ? '<span class="ok">same</span>' : '<span class="bad">not the same</span>') + '</td></tr>').join('');
+    $('flSay').textContent = 'tick ' + ticks + ' · ' + e.units + ' units · total drift ' + e.drift;
+    return run;
+  };
+  const run = draw();
+  let last = '';
+  $('fsteps').innerHTML = run.derivation.map(r => {
+    const head = r.group !== last ? '<div class="grp">' + fGroups[r.group] + '</div>' : ''; last = r.group;
+    return head + '<div class="step"><div class="n">' + r.step + '</div><div>' +
+      '<p class="rota">' + r.other + '</p>' +
+      '<p><b>Because</b> ' + r.because + ', <b>therefore</b> ' + r.therefore + '.</p>' +
+      '<div class="eq wrapok">' + r.leftText + ' = ' + r.rightText + badge(r.same) + '<br><span class="form">both sides expand to: ' + r.leftForm + (r.same ? '' : ' &nbsp;|&nbsp; ' + r.rightForm) + '</span></div>' +
+      '<div class="src"><b>In Lean, for every arrangement:</b> ' + r.lean.map(c => '<code>' + c + '</code>').join(' ') + '</div></div></div>';
+  }).join('');
+  $('flTick').addEventListener('click', () => { state = fluidLaw(B, state).example.next; ticks++; draw(); });
+  $('flReset').addEventListener('click', () => { state = {}; ticks = 0; draw(); });
+}
+// ── Planck's law read from the top: one budget pins the arrangements and every seat ──
+{
+  const s = x => x.toMathString();
+  const mark = ok => ok ? ' <span class="ok">✓ same</span>' : ' <span class="bad">✗ differ</span>';
+  function draw() {
+    const C = $('ptModes').value.split(/[^0-9]+/).filter(x => x !== '').map(x => parseInt(x, 10)).slice(0, 5);
+    const v = parseInt($('ptE').value, 10), E = Number.isInteger(v) ? Math.max(0, Math.min(12, v)) : 0;
+    if (!C.length || C.some(f => f < 1)) { $('ptSay').textContent = 'Give one to five labels, each at least 1.'; return; }
+    const t = PT.fromTop(C, E);
+    $('ptSay').textContent = 'routes ' + C.join(', ') + ' · budget ' + E;
+    $('ptTop').innerHTML = 'arrangements pinned by the budget: Ω = ' + s(t.omega) + ' &nbsp;·&nbsp; listed: ' + t.arrangements.length + mark(t.listed);
+    const seats = Math.max(1, Math.min(E, 6));
+    let rows = '<tr><th>route (label)</th>' + Array.from({ length: seats }, (_, j) => '<th>seat ' + (j + 1) + '</th>').join('') + '<th>rides = seats added</th></tr>';
+    for (const m of t.byMode) {
+      rows += '<tr><td>' + m.label + '</td>' + m.slots.slice(0, seats).map(x =>
+        '<td>' + s(x.held) + ' held<br><span style="color:var(--muted)">' + (x.budgetLeft === null ? 'budget does not reach: 0' : 'Ω at ' + x.budgetLeft + ' = ' + s(x.smaller)) + '</span>' + mark(x.holds) + '</td>').join('') +
+        '<td>' + s(m.rides) + ' = ' + s(m.fromSlots) + mark(m.holds) + '</td></tr>';
+    }
+    $('ptTable').innerHTML = rows;
+    $('ptBooks').innerHTML = 'the books: E × Ω = ' + s(t.books.spent) + ' &nbsp;·&nbsp; Σ label × rides = ' + s(t.books.carried) + mark(t.books.holds);
+  }
+  $('ptModes').addEventListener('input', draw); $('ptE').addEventListener('input', draw); draw();
+}
+</script>

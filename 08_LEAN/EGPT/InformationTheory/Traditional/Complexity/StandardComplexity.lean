@@ -103,69 +103,6 @@ def L_SAT_standard : Language :=
   { tape | ∃ k, ∃ cnf : SyntacticCNF k,
     tape = encodeCNF cnf ∧ ∃ a : Vector Bool k, evalCNF cnf a = true }
 
-/-! ### Section 4: SAT is in NP_standard
-
-The standard NP definition requires a single binary verifier that works
-on all inputs. The verifier uses classical decidability of the encoding
-predicate: given a tape and a certificate, it checks whether there exists
-a CNF formula whose encoding equals the tape and which is satisfied by
-the assignment derived from the certificate.
--/
-
-set_option linter.flexible false in
-/-- SAT is in NP_standard: the verifier checks evalCNF, certificate is
-    the assignment. -/
-theorem L_SAT_in_NP_standard : L_SAT_standard ∈ NP_standard := by
-  simp only [NP_standard, Set.mem_setOf_eq]
-  classical
-  -- The verifier: given tape and certificate w, check if there exists a CNF
-  -- encoded by tape that is satisfied by the assignment encoded by w.
-  refine ⟨fun tape w =>
-    if ∃ k, ∃ cnf : SyntacticCNF k,
-      tape = encodeCNF cnf ∧
-      evalCNF cnf (Vector.ofFn (fun (i : Fin k) => w.getD i.val true)) = true
-    then true else false,
-    id, ?_, ?_⟩
-  · -- IsPolynomiallyBounded id: id n = n ≤ n^1 + 1
-    exact ⟨1, fun n => by simp⟩
-  · intro x
-    simp only [L_SAT_standard, Set.mem_setOf_eq, id]
-    constructor
-    · -- Forward: if x ∈ L_SAT_standard, find a certificate
-      rintro ⟨k, cnf, henc, a, hsat⟩
-      -- The certificate is the assignment as a list of bools
-      refine ⟨a.toList, ?_, ?_⟩
-      · -- Certificate length ≤ certBound (tape length) = tape length
-        rw [henc, Vector.length_toList]
-        exact encodeCNF_size_ge_k k cnf
-      · -- The verifier accepts
-        rw [if_pos]
-        refine ⟨k, cnf, henc, ?_⟩
-        have : Vector.ofFn (fun (i : Fin k) => a.toList.getD i.val true) = a := by
-          ext i; simp
-        rw [this]; exact hsat
-    · -- Backward: if verifier accepts, x ∈ L_SAT_standard
-      rintro ⟨w, _, hverify⟩
-      split at hverify <;> simp_all
-      rename_i h
-      obtain ⟨k, cnf, henc, heval⟩ := h
-      exact ⟨k, cnf, henc, ⟨Vector.ofFn (fun i => w.getD i.val true), heval⟩⟩
-
-/-! ### Section 5: SAT is in P_standard -/
-
-/-- SAT is in P_standard: classical decidability on the finite domain. -/
-theorem L_SAT_in_P_standard : L_SAT_standard ∈ P_standard := by
-  simp only [P_standard, Set.mem_setOf_eq]
-  classical
-  refine ⟨⟨fun tape =>
-    if ∃ k, ∃ cnf : SyntacticCNF k, tape = encodeCNF cnf ∧
-       ∃ a : Vector Bool k, evalCNF cnf a = true
-    then true else false⟩, fun x => ?_⟩
-  simp only [L_SAT_standard, Set.mem_setOf_eq]
-  constructor
-  · intro h; simp [h]
-  · intro h; split at h <;> simp_all
-
 /-! ### Section 6: The EGPT P = NP restated for Standard Language
 
 The existing `P_eq_NP_info` proves that the EGPT complexity classes P and NP
@@ -195,7 +132,7 @@ theorem L_SAT_Info_standard_eq :
         tape = encodeCNF ccnf.val ∧
         (AllSatisfyingAssignments ccnf.val).Nonempty } := by
   ext tape
-  simp only [languageFromCNFFamily, L_SAT_Info, Set.mem_setOf_eq]
+  simp only [languageFromCNFFamily, L_SAT_Info, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨k, ccnf, hsat, htape⟩
     exact ⟨k, ccnf, htape, hsat⟩

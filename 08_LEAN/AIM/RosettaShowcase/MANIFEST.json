@@ -1,0 +1,208 @@
+{
+ "title": "Solving Is Translation",
+ "about": "What the showcase MUST hold to be complete. A slot is FILLED only when a checker finds every named Lean declaration in the library's source; it is ACCEPTED only when the author accepts it and the maintainer writes down the commit at which it recompiled the library. Nobody types a status. An OPEN slot is shown on the page in its place, with what is intended and what will be accepted: it is a demand on the framework, not an apology. This file holds the framework's cards (the sections `idea` and `web`); in a card's `lean` list a file is named from `Lean/AIM/Rosetta/Rosetta`, without `.lean`. The samples' cards are a file of the samples' package, `Lean/AIM/RosettaSamples/CARDS.json`; the page's front is this folder's `Lean/AIM/RosettaShowcase/FRONT.json`. The state of the page builder: `Lean/AIM/RosettaShowcase/README.md`, its first paragraph. The thirty lines accepted on 2026-12-10 at commit 612fba1 described the earlier library, the git tag rosetta-full-2026-12-10.",
+ "framework": [
+  "Supplied as an object of the framework: a typed law (`Source.Law`), a member on the abstract source, or an Equiv of counted types. Never a free-standing arithmetic lemma.",
+  "A law aligns a lexicon to the stone's three terms, the readings of the entropy id, and builds nothing. A regrouping of the budget for one prime at a time is the ground-up form and is not written.",
+  "A text is produced from the stone's form, or it is typed, claims nothing and is listed. No number is tested or factored, on the surface or in a proof.",
+  "One build and one check at the top; no depth, fuel or bound the reader must supply. One owner per fact, and one name for one thing: the stone's terms are names of the source's interface (`Lean/AIM/Rosetta/Rosetta/TermCheck.lean::termCheck`), and its slots are the stone's own names (`Lean/AIM/Rosetta/Rosetta/Stone.lean::Stone.Slot`).",
+  "Compiles with nothing assumed (`propext`, `Quot.sound` only), recompiled by the maintainer, inside the full gate.",
+  "Open (`Lean/AIM/Rosetta/OPEN.txt`, its line `web.js`): to be ported to JavaScript under the Lean name, walkable at a named budget, with a refused control."
+ ],
+ "sections": [
+  {
+   "id": "idea",
+   "title": "The idea: an equation is a translation, and its id is its entropy"
+  },
+  {
+   "id": "web",
+   "title": "Checked where you read it"
+  }
+ ],
+ "slots": [
+  {
+   "id": "idea.id",
+   "section": "idea",
+   "title": "An object's identity is its entropy: a thing of a space is a cell of the row of the space's scale (`Lean/AIM/Rosetta/Rosetta/Foundation/Ladder.lean::Space.toSegment`)",
+   "need": "The reader sees that every thing of every kind of number is one cell of the row of the scale of the kind's space, and that two things of the same entropy are one thing in other dress.",
+   "lean": [
+    [
+     "Foundation/Ladder",
+     "toSegment"
+    ],
+    [
+     "Foundation/Objects",
+     "Obj.ofKind"
+    ],
+    [
+     "Foundation/Ladder",
+     "sameEntropyEquiv"
+    ],
+    [
+     "Source",
+     "Source.Member"
+    ]
+   ],
+   "accept": [
+    "each is read by one call: the fold at a thing (`Lean/AIM/Rosetta/Rosetta/Foundation/Ladder.lean::Space.toSegment`), the Equiv at two spaces of one scale (`Lean/AIM/Rosetta/Rosetta/Foundation/Ladder.lean::Space.sameEntropyEquiv`), a member on a stone (`Lean/AIM/Rosetta/Rosetta/RosettaStone.lean::RosettaStone.holds`)"
+   ],
+   "plain": "Two spaces of the same folds correspond, each thing at its own cell of the row (`Lean/AIM/Rosetta/Rosetta/Foundation/Ladder.lean::Space.sameEntropyEquiv`; the contract `infoTransportIsIdentity` of `Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`).",
+   "frame": "A thing is a cell of the row of the scale of its kind's space; the Equiv between kinds of the same entropy keeps the cell (the member infoTransportIsIdentity)."
+  },
+  {
+   "id": "idea.readings",
+   "section": "idea",
+   "title": "The id has three readings: the stone's three terms (`Lean/AIM/Rosetta/Rosetta/Stone.lean::Stone.Term`)",
+   "need": "The stone's terms are the count of events, its information, and its prime factors: the sum, over its prime classes, of the factors on each class. A formatter's object adds up when it comes to one of them.",
+   "lean": [
+    [
+     "Stone",
+     "Term"
+    ],
+    [
+     "Stone",
+     "Slot"
+    ],
+    [
+     "Stone",
+     "form"
+    ],
+    [
+     "Forms",
+     "Forms"
+    ],
+    [
+     "Forms",
+     "Stone.forms"
+    ],
+    [
+     "FormCheck",
+     "formCheck"
+    ]
+   ],
+   "accept": [
+    "a form holds no free name and no constant owed (`Lean/AIM/Rosetta/Rosetta/Forms.lean::Forms`, its field `formsAreForms`)",
+    "each form is an equation with its term on the left, whose right side reads the right side of a contract of the term's name, or the term's derived definition (`sh Lean/AIM/Rosetta/tools/build.sh`, its line `form check:`, names what each reads; `Lean/AIM/Rosetta/Rosetta/FormCheck.lean::formCheck`)"
+   ],
+   "plain": "How many, how many flips, and the prime factors added over the prime classes: the docstrings of the three cases of `Lean/AIM/Rosetta/Rosetta/Stone.lean::Stone.Term`.",
+   "frame": "Three terms, each with one text written once on the stone (`Lean/AIM/Rosetta/Rosetta/Stone.lean::Stone.form`)."
+  },
+  {
+   "id": "idea.source",
+   "section": "idea",
+   "title": "The source has one definition (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`), and an object of it is a class with no field (`Lean/AIM/Rosetta/Rosetta/Source.lean::Source`)",
+   "need": "The source is one interface: signatures, each a function of the total alone, with their contracts, and one implementation. An object of the source is its budget. A stone is the source at a budget, in a script, and a member of the source holds on a stone at the stone's budget.",
+   "lean": [
+    [
+     "Interface",
+     "Source.Interface"
+    ],
+    [
+     "Implementation",
+     "Source.implementation"
+    ],
+    [
+     "Source",
+     "Source"
+    ],
+    [
+     "Source",
+     "Source.Member"
+    ],
+    [
+     "RosettaStone",
+     "RosettaStone"
+    ],
+    [
+     "RosettaStone",
+     "holds"
+    ]
+   ],
+   "accept": [
+    "the class is a proposition with no field (`Lean/AIM/Rosetta/Rosetta/Source.lean::Source`, the line `class Source (t : ℕ) : Prop`)",
+    "each contract of the interface is read by the member of its name (`sh Lean/AIM/Rosetta/tools/build.sh`, its line `conformance:`; `Lean/AIM/Rosetta/Rosetta/Conformance.lean::conformance`)"
+   ],
+   "plain": "An object of the source brings no field: it is its budget (`Lean/AIM/Rosetta/Rosetta/Source.lean::Source`, the line `class Source (t : ℕ) : Prop`).",
+   "frame": "One interface, one implementation; a class that is a proposition with no field; a stone extends it; one proof for every member."
+  },
+  {
+   "id": "idea.mandates",
+   "section": "idea",
+   "title": "The mandates of the source (`Lean/AIM/Rosetta/GUIDE.md`, the block `mandates`, written from the Lean)",
+   "need": "The contracts of the source's interface whose docstring opens with the word MANDATE (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`), each proved in the one implementation (`Lean/AIM/Rosetta/Rosetta/Implementation.lean::Source.implementation`) and read on a stone by `Lean/AIM/Rosetta/Rosetta/RosettaStone.lean::RosettaStone.holds`. They are mandates; do not call one a limit.",
+   "lean": [
+    [
+     "RosettaStone",
+     "holds"
+    ],
+    [
+     "Interface",
+     "Source.Interface"
+    ],
+    [
+     "Implementation",
+     "Source.implementation"
+    ],
+    [
+     "Foundation/Boxes",
+     "rowBox"
+    ],
+    [
+     "Foundation/Boxes",
+     "rowTotal"
+    ],
+    [
+     "Foundation/Board",
+     "ofRow"
+    ]
+   ],
+   "accept": [
+    "each read on a stone by one call of `Lean/AIM/Rosetta/Rosetta/RosettaStone.lean::RosettaStone.holds`",
+    "The covariance mandate reads the distribution at the total’s information (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`)."
+   ],
+   "plain": "No one-to-one coding of the total is shorter than its folds, and a map of the rows that keeps every halving moves no cell (the contracts `noShorterCode` and `onlyOneEquiv` of `Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`). Each address has a place in exactly one box. The sizes of the boxes add to the original total (`Lean/AIM/Rosetta/Rosetta/Foundation/Boxes.lean::rowAddresses`, `rowTotal`).",
+   "frame": "The list of the mandates is written from the Lean: `Lean/AIM/Rosetta/GUIDE.md`, the block `mandates`."
+  },
+  {
+   "id": "web.js",
+   "section": "web",
+   "title": "Open: a port of the library to JavaScript (`Lean/AIM/Rosetta/OPEN.txt`, its line `web.js`)",
+   "need": "Open (`Lean/AIM/Rosetta/OPEN.txt`, its line `web.js`). Intended: every Lean name on the page has its port, walkable at a budget the reader picks, and the port follows the library's import list.",
+   "check": "js-conformance",
+   "accept": [
+    "Open (`Lean/AIM/Rosetta/OPEN.txt`, its line `web.js`): the port's tests are to be written with the port, its conformance to the Lean names among them",
+    "Open (`Lean/AIM/Rosetta/OPEN.txt`, its line `web.js`): the port is never to be called a proof"
+   ],
+   "plain": "Open. Listed in `Lean/AIM/Rosetta/OPEN.txt`, on its line `web.js`. Intended: the same statements run in the reader's browser, in exact whole numbers; the count of the port's files today is `git ls-files 'Lean/AIM/Rosetta/*.js' 'Lean/AIM/Rosetta/*.mjs' | wc -l`.",
+   "frame": "Open. Listed in `Lean/AIM/Rosetta/OPEN.txt`, on its line `web.js`. Work: a port of every name on this page is to be written (`git ls-files 'Lean/AIM/Rosetta/*.js' 'Lean/AIM/Rosetta/*.mjs' | wc -l` counts the port's files in the framework's package)."
+  },
+  {
+   "id": "web.copy",
+   "section": "web",
+   "title": "A copy of the library that imports the library's own modules, built and audited by the gate (`sh Lean/AIM/Rosetta/tools/build.sh`, its step on the web copy; `Lean/AIM/Rosetta/tools/gen_web.py` writes the copy)",
+   "need": "A copy with every `ring` step as its certificate (`Lean/AIM/Rosetta/tools/gen_web.py` writes it), audited (`sh Lean/AIM/Rosetta/tools/build.sh`, its lines that open with `web copy`).",
+   "check": "web-copy",
+   "accept": [
+    "the line `web copy: axiom audit:` of `sh Lean/AIM/Rosetta/tools/build.sh` ends with 0 outside `propext` and `Quot.sound`, at the commit named in the showcase's file of the gate (the file `Lean/AIM/RosettaShowcase/kernel/tools/kc_write.py` writes), its field `commit`"
+   ],
+   "plain": "`sh Lean/AIM/Rosetta/tools/build.sh` builds the copy from its source and audits its axioms (its lines that open with `web copy`).",
+   "frame": "The generated web copy (`Lean/AIM/Rosetta/web`, written by `Lean/AIM/Rosetta/tools/gen_web.py`), audited by the gate (`sh Lean/AIM/Rosetta/tools/build.sh`, its lines that open with `web copy`)."
+  },
+  {
+   "id": "web.lean",
+   "section": "web",
+   "title": "An independent checker rechecks the exported proof terms (`sh Lean/AIM/Rosetta/tools/kernel_check.sh`, which writes the entry `kernelCheck` of the showcase's file of the gate (the file `Lean/AIM/RosettaShowcase/kernel/tools/kc_write.py` writes))",
+   "need": "The reader presses a button and an independent type-checker, running in the browser, re-verifies every proof term Lean wrote for the framework (or for one declaration with everything it rests on), and prints the axioms the proofs rest on. It checks the terms Lean produced at build time, not the source text: the tactics are not run again, but every reduction behind a `decide` is. A copy of the export with one statement falsified is refused beside it. The gate that makes the export and runs the checker on it and on the falsified copy is `sh Lean/AIM/Rosetta/tools/kernel_check.sh`.",
+   "intended": "The export of the gated web copy made at build time by Lean's exporter (the gate's own Lean version); the nanoda checker built for WebAssembly with no machine paths; a button that checks the one-declaration export by default and the whole export on request, with a falsified copy as its visible control. The declaration is the kernel check's argument; with none it is the source's one implementation (`grep -n \"^LAW=\" Lean/AIM/Rosetta/tools/kernel_check.sh`). The showcase's file of the gate holds the export's hash, the checker's hash and the counts, written by the script, never by hand.",
+   "check": "kernel-in-page",
+   "accept": [
+    "a falsified copy is refused, naming the declaration (`sh Lean/AIM/Rosetta/tools/kernel_check.sh`, its line `KERNEL CHECK OK`, which names the control and the declaration it is refused at)",
+    "the export is of the commit named in the showcase's file of the gate (the file `Lean/AIM/RosettaShowcase/kernel/tools/kc_write.py` writes), its entry `kernelCheck`, made by the gate's Lean (`sh Lean/AIM/Rosetta/tools/kernel_check.sh`, its first line, `commit …`)",
+    "Open for the page, whose builder is frozen (`Lean/AIM/RosettaShowcase/README.md`, its first paragraph, lists it; `git log -1 --format='%h %cs' -- Lean/AIM/RosettaShowcase/page` prints the page's last commit): sizes and check time are to be measured in the page and shown",
+    "Open for the page, whose builder is frozen (`Lean/AIM/RosettaShowcase/README.md`, its first paragraph, lists it; `grep -c frozen Lean/AIM/RosettaShowcase/README.md`): the page is to say plainly that it checks terms, not source"
+   ],
+   "plain": "The checker and its glue are shipped for the page (`git ls-files Lean/AIM/RosettaShowcase/page/kernel` lists `rosetta_check.wasm` and `rosetta_check.mjs`); the state of the page builder is `Lean/AIM/RosettaShowcase/README.md`, its first paragraph.",
+   "frame": "The kernel-only route: Lean's export of the proof terms, rechecked by a separate checker compiled to WebAssembly; a falsified export refused beside it (`sh Lean/AIM/Rosetta/tools/kernel_check.sh`; the checker shipped for the page is `Lean/AIM/RosettaShowcase/page/kernel/rosetta_check.wasm`)."
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+  "library": "Rosetta (Lean 4, core only)",
+  "branch": "ws-blackbody-bus-station/main",
+  "date": "2026-12-14",
+  "gate": "sh tools/build.sh",
+  "gateExit": 0,
+  "declarationsAudited": 840,
+  "axiomsAllowed": [
+    "propext",
+    "Quot.sound"
+  ],
+  "declarationsOutsideAllowed": 0,
+  "sorry": 0,
+  "webCopy": {
+    "files": 27,
+    "declarationsAudited": 836,
+    "outsideAllowed": 0
+  },
+  "recompiledBy": "the maintainer",
+  "leanRunsInThisPage": false,
+  "leanCommit": "d770886",
+  "commit": "d770886",
+  "kernelCheck": {
+    "commit": "142f495",
+    "date": "2026-12-15T19:42Z",
+    "script": "sh tools/kernel_check.sh",
+    "shadow": "RosettaWeb",
+    "lean": {
+      "version": "4.36.0",
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "versionLine": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0",
+      "commit": "26cd00e9c7aee06dffe313226ada0edafb58a717",
+      "format": "3.1.0"
+    },
+    "checker": {
+      "name": "nanoda_lib",
+      "version": "0.4.33",
+      "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+      "wrapper": "rosetta_check 0.1.0 (wasm32-unknown-unknown, opt-level 3, machine paths remapped)",
+      "permittedAxioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "unpermittedAxiomHardError": true,
+      "natExtension": true,
+      "stringExtension": true
+    },
+    "wasm": {
+      "file": "kernel/rosetta_check.wasm",
+      "bytes": 876983,
+      "sha256": "9009bd33f963403752ebb4b7e6230db266dd2256d25a63eb9256cbe58095cc75"
+    },
+    "glue": {
+      "file": "kernel/rosetta_check.mjs",
+      "bytes": 1297,
+      "sha256": "4dcd83147cd097ce802ef10de04d8d8b5a80c3b5d27f3588265e9f5ab95fcfeb"
+    },
+    "exports": [
+      {
+        "file": "kernel/rosetta_whole.ndjson",
+        "bytes": 10865113,
+        "sha256": "86bbb92aa849c6026d7e27408635900b8cb906bf3fafbef4afa10cecc669e3e5",
+        "name": "whole",
+        "selection": "every constant defined in a module under Rosetta, with its closure",
+        "declarationsChecked": 3712,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "nativeMs": 307.4
+      },
+      {
+        "file": "kernel/rosetta_oneLaw.ndjson",
+        "bytes": 8694720,
+        "sha256": "f3ed35b4505395c00cf57a2dde11cfa3a91d7da19d8731543452b0fcbee73b61",
+        "name": "oneLaw",
+        "selection": "Rosetta.Source.implementation, with its closure",
+        "declarationsChecked": 2629,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "nativeMs": 230.8
+      }
+    ],
+    "control": {
+      "file": "kernel/rosetta_oneLaw_falsified.ndjson",
+      "bytes": 8694720,
+      "sha256": "ac0b2f9d011f97d8c593ad32a065721f3d341abb360830e1aa58e7463dcb2f5f",
+      "from": "kernel/rosetta_oneLaw.ndjson",
+      "kind": "swap",
+      "target": "Rosetta.Entropy.multichooseRow_log2",
+      "change": "swap: line 106237 (thm Rosetta.Entropy.multichooseRow_log2): \"value\":93733 -> \"value\":93723 (the proof term of Rosetta.Entropy.cost_two_pow_log2, line 106225); no other line changed",
+      "refused": true,
+      "declaration": "Rosetta.Entropy.multichooseRow_log2",
+      "message": "panicked at /nanoda_lib/src/tc.rs:1006:71:\nassertion failed: self.def_eq(u, v)",
+      "nativeExit": 101
+    }
+  },
+  "lawCheck": {
+    "typed": 4,
+    "notYetTyped": 0,
+    "discardASourceTheyNeed": 0
+  }
+}

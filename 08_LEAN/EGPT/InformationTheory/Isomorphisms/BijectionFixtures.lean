@@ -305,7 +305,7 @@ EntropyRat algebraic lemmas (`add_zero`, `mul_one`, `mul_zero`, …)
 that are not yet in the codebase.
 
 **Practical sufficiency.** The fixture-level evidence in §4 + §5
-covers every encoding-chain shape used by the FRAQTL codec library.
+covers every encoding-chain shape used by an encoding library.
 Programmers encountering this surprise (a matrix is a Nat) can verify
 on their data of interest by `decide`. The general theorem promotes
 this from "verified per fixture" to "verified for all polynomials";

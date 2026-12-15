@@ -65,7 +65,7 @@ absence of failure explicit — programmers who look for the breaking
 link will find none.
 
 Tagged ID2 (Von Neumann — Statistical AI computer) and ID5 (Abadir):
-the FRAQTL bijection chain extends naturally to operation arities. A
+the encoding bijection chain extends naturally to operation arities. A
 unary operation (e.g. polynomial negation) on Matrix lifts to a unary
 op on ℕ; a binary operation (e.g. GEMM) lifts to a binary op on ℕ × ℕ.
 The chain is functorial. -/

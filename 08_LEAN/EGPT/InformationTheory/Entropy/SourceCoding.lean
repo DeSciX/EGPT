@@ -7,7 +7,7 @@
 
 module
 
-public import InformationTheory.Entropy.Program
+public import InformationTheory.Transport.Entropy.Program
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Data.Nat.Bits
 
@@ -190,13 +190,13 @@ lemma shannon_entropy_of_tape_choice_eq_m_log2
     (m_bits : ℕ) (hm_pos : m_bits > 0) :
     shannonEntropyOfEquiprobableTape m_bits =
       ↑(m_bits : ℝ) * Real.log 2 := by
-  simp [shannonEntropyOfEquiprobableTape, dif_pos hm_pos,
+  simp [shannonEntropyOfEquiprobableTape, dite_eq_left hm_pos,
     log_nat_cast_pow_of_pos]
 
 lemma shannon_entropy_of_tape_choice_zero_div_log_two_eq_zero :
     shannonEntropyOfEquiprobableTape 0 / Real.log 2 = 0 := by
   have h_cond_false : ¬ (0 > 0) := Nat.lt_irrefl 0
-  simp [shannonEntropyOfEquiprobableTape, dif_neg h_cond_false,
+  simp [shannonEntropyOfEquiprobableTape, dite_eq_right h_cond_false,
     zero_mul, zero_div]
 
 /-! ## Source coding theorems -/
@@ -212,7 +212,7 @@ theorem exists_program_of_dist {k : ℕ}
   refine ⟨{ current_state := 0, tape := List.replicate L true },
     ?_⟩
   simp [Program.complexity]
-  rfl
+  exact List.length_replicate
 
 /-- **Inverse SCT (Part A):** Any program of complexity `L`
 corresponds to a single microstate in a system of `2^L`
@@ -223,7 +223,7 @@ theorem invSCT_entropy_of_program (prog : Program) :
   simp only [shannonEntropyOfSystem]
   have h_pow_pos : 0 < 2 ^ (Program.complexity prog) :=
     Nat.pow_pos (by norm_num)
-  rw [if_pos h_pow_pos]
+  rw [ite_eq_left h_pow_pos]
   simp [Real.logb_pow]
 
 /-- **RECT for biased sources:** For any well-defined
@@ -238,7 +238,7 @@ theorem exists_program_of_biased_source
   refine ⟨{ current_state := 0, tape := List.replicate L true },
     ?_⟩
   simp [Program.complexity]
-  rfl
+  exact List.length_replicate
 
 /-! ### IIDSource ↔ Shannon Entropy -/
 
@@ -305,7 +305,11 @@ is literally an `EntropyNat` bit-tape. This explicitly connects Shannon Source C
 to the EGPT number-system bijection. 
 
 This hook is fully computable and mathematically choice-free, operating entirely
-in the integer domain (`computableEntropyCeil`). -/
+in the integer domain (`computableEntropyCeil`).
+
+It counts CHOICES: on a fair source it gives two per sub-sample, where `sourceCodingForward`
+counts one per sub-sample. The exchange rate is stated with both sides shown in
+`ShortestCode.sourceToEntropyNat_exchange`. -/
 def sourceToEntropyNat (src : InformationSource) : EntropyNat :=
   EntropyNat.ofNat (computableEntropyCeil src.p_param src.q_param src.num_sub_samples)
 

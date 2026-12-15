@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-14",
+  "kind": "Teaching update; no Lean theorem edits",
+  "baseCommit": "87955a51786fd575765e56fca4c0cc929dba80d9",
+  "previousCodeCheck": {
+    "date": "2026-12-14",
+    "patch_sha256": "79b1c665fbceb5741477ecb6548c550da7fe88f6257d4ec0c42c3ccf1fd35975",
+    "wholeExportDeclarations": 3618,
+    "falsifiedProofRejected": true,
+    "note": "Historical code-change receipt; not a new compilation claim for this teaching update."
+  },
+  "checks": {
+    "modelTests": "8 passed",
+    "docLists": "doc lists: 10 blocks, 0 not current",
+    "visualReview": "Not completed: sandbox renderer launch denied; browser tool blocks local-file URLs.",
+    "interactionHarness": "2 passed; DOM-shaped event/state harness, not browser layout",
+    "htmlStructure": "35 slides, unique IDs, all ordered sources present",
+    "diffWhitespace": "passed"
+  },
+  "sources": {
+    "Lean/AIM/Rosetta/Rosetta/Source.lean": "5b24c70b996185069f3ec6d40c8d772db2813b15c0fbfad2835dfd8425e112cc",
+    "Lean/AIM/Rosetta/Rosetta/Interface.lean": "31eea268393516608833162a911732f4525b32cd0bba0d1a5510692c39543718",
+    "Lean/AIM/Rosetta/Rosetta/RosettaStone.lean": "1bfa44bc729abb4c69a483034440aa0bfa7e4fc4808ae73490246665f5378e81",
+    "Lean/AIM/RosettaSamples/RosettaSamples/NapierSame.lean": "65d5fdfa8220f52da5c9977a5ba935fcfa04eae3873c568a5c5d92c732d86dcb",
+    "Lean/AIM/RosettaSamples/RosettaSamples/WholeNumberRH.lean": "af0db853e94aefb84292d4b8d82c76c0a02599e2dec7e1307d6fa1955edcd048"
+  },
+  "teachingSourceHashes": {
+    "project/deck.json": "d4159bc678182bff1ffc821f79f421f1c55d3453eb336f4701db139b724dfbee",
+    "project/deck.css": "9ac127617d03a95293610d413078318c57c885c22543759bdd395f4c2c27867f",
+    "project/station-model.js": "ae41f91cbbfb617563a09f63eb0cfae161a972e2ed543f3d524f599cd1b21fad",
+    "project/deck-interactions.js": "176fa65f1fa1c5508fc23a658db9046d4a24da905d1d481e95ce4d990a9fe53a",
+    "project/slides/cover.html": "2bfd27fd7e1d71ed982633c06e755b5e03b572028b7097b1a8768bbc6410f5dc",
+    "project/slides/champollion.html": "3dfcbe4076038c2d2217116fa9c0e96b321adc5a7774596891b0ac8a4bb73fea",
+    "project/slides/station-board.html": "c9ca328b6865f3d1724fc5b021f7b899d5e693b0bb2cae88d74287142be35edd",
+    "project/slides/station-views.html": "687d569199684d06317674868c45f347b137a017c6f4dbfde88993e1807ad597",
+    "project/slides/tablet.html": "e1d3e719a1136f029ed605305368718c75aac07fe440311c70fe9ce89c7da4c2",
+    "project/slides/flips.html": "07c53b66d23ab2066750dfb8fd4f7e3cdab7c51888afaa9daef62c699c3ec6a7",
+    "project/slides/translation.html": "2f80d78b861b02cdc74798157ac1cc6d0c6d35f369dcabfce554c91b941684b6",
+    "project/slides/balls-16.html": "4a35b15c2ad8bd0b943c3aed880ff47320dba901e7cae98e394535544c9aeae8",
+    "project/slides/units-in-boxes.html": "aacc993ac1da2d09b5495f1cadfde6d84e2ee8ef8e64bdcfe99ad59f3f76abd4",
+    "project/slides/curve.html": "9cf6803c7c0362713e2c2ae95f811d910b6c7645a2b49ad3eb370dc48330df82",
+    "project/slides/curve-units.html": "9d83202cbcb3fcb4a31be0139df01aa65503a81ae57a7c682bedfb97932c3783",
+    "project/slides/always.html": "cc69e7ddf038c4bc33956e8f9e24726c986e45fe472fdb5d973f5a66962fabb6",
+    "project/slides/split.html": "34fc8fde117cd4fe65607a60e62b065dab7a1658baf2497f1daba21b14b7374c",
+    "project/slides/id-answers-2.html": "8684d1cef849afe1a18e47852aa1c6f5f7aaee08778560da6f8fb16bd2c05422",
+    "project/slides/inheritance.html": "5cd9473cd80808c1caa73b9fa2a353084322e79fc5dc6242c3a4da5a25ec46dd",
+    "project/slides/proof-endings.html": "714bb0de2edc8a9cbec3c565602cacde8fea040beab34cc85c3994e4ec8fb1d4",
+    "project/slides/identity-code.html": "d2fdfab3ad1d9305814b4dcceb42c5230849036cbf138f2e3737d8c53667e4a2",
+    "project/slides/budget-check.html": "467f20dd009425adcaefbc63124d3fee5d601447b782e463832af2f0ad92a4a0",
+    "project/slides/regroup.html": "59e0f9d4db9c29221dc0e5dd24958e86231377f1b963a1424dbe0f7c13d07fef",
+    "project/slides/rh-textbook.html": "bf4631ee9ced2d8f29da7e6a00e59ebae3dfe8421de452924ae13c2e2d7fede4",
+    "project/slides/lexicon.html": "8a5006538dd8c669da3a47a21acf740870bcd3f22c80f10d01b6f887dab04d30",
+    "project/slides/drift.html": "fce0f69f9bce1ec792e8dfc62855c2f41cec300522bbde145c04a7585919aad9",
+    "project/slides/rh-meaning.html": "e2775d708616a6938389f948484f8edb2365a99648d6ead61b4588d3805f1d31",
+    "project/slides/coptic.html": "a17b1314a200907ee56665039567b3dc329dd8c827a1fae24a4054118153069f",
+    "project/slides/id-answers.html": "1eeeadd864996facb8ee7d861ab6acd2b94c563d11882f5ae39c86dbc93f7d97",
+    "project/slides/id-js.html": "54e25c108e2168d8acfce554160555a3d3b62c4436220d018a2a4835e9b186c5",
+    "project/slides/puzzle.html": "6a3142b8f609368174bfffd513827c81611eaced0278e7912ea8db2f59aa404a",
+    "project/slides/modern.html": "ba5051daf7b8c5ae70f85350faeeb0d17bdb1af983effe0a172b13999cb689cb",
+    "project/slides/transport.html": "40ccd04246092c3bb22e1408279a6f74443d7e9472a59fbcea81b21676371cbc",
+    "project/slides/log.html": "03aaccfe3f42dbb2ff53177e1057768ffae81a22b4a66e7a53e63a48742f4446",
+    "project/slides/line-to-sphere.html": "d3b8a97c06fcbd912c23e4c11579ee49a2d0d11a743d69d9716ece59fa5c96a8",
+    "project/slides/formatter.html": "b3b0a93bae8d4629f5ef54ffcb8219ec1fbb6ac68d0b7cf9cd62a1508484cfb9",
+    "project/slides/nothing-twice.html": "ce232a621e62e5d9d91a1bc847a2500ff00d0178dcfe019d93cec71504938c52",
+    "project/slides/honest.html": "14bc98fd729febddd1ed491a671ee3ec71b0e7814d2c01434064556008797f9f",
+    "project/slides/close.html": "98a50a8d1676e58499866eadd75ae16fd472583ecdc57a58af717cde67a8edff"
+  },
+  "rh_translation_update_2026_12_14": {
+    "date": "2026-12-14",
+    "changes": [
+      {
+        "file": "README.md",
+        "before": "9eee928234569368570cffe7ba1a1f697cf91aa1407bedf49a70eddfc984a92e",
+        "after": "694ac73cb117ac7d3b42ffd2788e74856679bac8badbd9d38b57d7df93229039"
+      },
+      {
+        "file": "project/deck.json",
+        "before": "d4159bc678182bff1ffc821f79f421f1c55d3453eb336f4701db139b724dfbee",
+        "after": "cba4dff1342b672783c66bd8f3abcf266b2c28128155302a386c52243f845981"
+      },
+      {
+        "file": "project/deck.css",
+        "before": "9ac127617d03a95293610d413078318c57c885c22543759bdd395f4c2c27867f",
+        "after": "a906889747f29d0d25e0a2fa57c298a12c64724f43dfaa3a07b9d12fde84640e"
+      },
+      {
+        "file": "project/deck-interactions.test.mjs",
+        "before": "77250f0e2eb8079634030c96313d194e2a8aa787c98acbb1b2b4d11801f986d5",
+        "after": "381ff3bec1d6b0b1cc39efcf072204c6be6bc133d14f95b9f6c3420999c8df96"
+      },
+      {
+        "file": "project/slides/rh-question.html",
+        "before": null,
+        "after": "37f9137525dd4e27a0d80f81efa3be1db00fa02a6ea9e9131ae52cee3e35f44b"
+      },
+      {
+        "file": "project/slides/station-introduction.html",
+        "before": null,
+        "after": "5be52c6543f077215e81d156809e31979b9276ed9f953905a64c0b257387811a"
+      },
+      {
+        "file": "project/slides/station-board.html",
+        "before": "c9ca328b6865f3d1724fc5b021f7b899d5e693b0bb2cae88d74287142be35edd",
+        "after": "9994fa74e5c301f41695e5e7a7312ba9634d50df643aefb15df66a205daab8eb"
+      },
+      {
+        "file": "project/slides/rh-inherited.html",
+        "before": null,
+        "after": "544df877147c6578c355cda592578d88da6381f48612dba4cccc323c0d89aaae"
+      },
+      {
+        "file": "project/slides/rh-correspondence.html",
+        "before": null,
+        "after": "85c5a95be9e39e49d3171cae1cc1b4aa4131706be07e702ccc2ab18a377930cf"
+      },
+      {
+        "file": "project/slides/rh-full-statement.html",
+        "before": null,
+        "after": "49dc6f25330612547ab63c1f6574c7cbac4d4645011d10ee4fa8ee0dac574f7e"
+      }
+    ],
+    "tests": "10/10 model and interaction checks passed both in staging and in the destination. git diff --check passed.",
+    "visual_review": "Blocked: browser security rejected file:// preview. No visual inspection claimed.",
+    "proof_changes": false,
+    "slides": 40,
+    "index_sha256": "dd9c5cfe81f4d462181b23a3b65e68bccc23493335461f6ce957ea1932614a61"
+  },
+  "opening_update_2026_12_14": {
+    "order": [
+      "cover",
+      "rh-opening",
+      "champollion",
+      "drift",
+      "whole-bit-bridge",
+      "rh-question"
+    ],
+    "slides": 42,
+    "checks": "10/10 model and interaction checks; git diff --check passed",
+    "index_sha256": "1e8aab798e4bbb651a75a956010c18932ce135c83657b71d8a3c29de205d81bc",
+    "visual_review": "Not performed; previously reported file-URL browser restriction remains."
+  },
+  "prime_grid_update_2026_12_14": {
+    "slides": 46,
+    "tests": "13/13 passed: exact model, event wiring, every drawable grouping at four rotations preserves the ball count; JS syntax and git diff whitespace checks passed",
+    "visual_review": "Not performed: local-file browser security restriction already reported.",
+    "proof_changes": false,
+    "index_sha256": "a69fc2eacd0e0a2622d9a62e9869bd36e26880a18e45d6dc368e0c19495ed826",
+    "new_slides": [
+      "bits-to-balls",
+      "equal-boxes",
+      "prime-discovery",
+      "prime-recipes"
+    ]
+  },
+  "station_carry_update_2026_12_14": {
+    "date": "2026-12-14",
+    "tests": "15/15 passed; includes source object identity, occurrence identity, retained rotated picture, vocabulary changes and navigation. JavaScript syntax and git diff whitespace checks passed.",
+    "implementation": "stationView retains its source; creates indexed ticket views and groups those references by family. No calls to discoverCount or countRecipe inside the adapter.",
+    "visual_review": "Not performed; prior local-file browser security restriction remains.",
+    "proof_changes": false,
+    "index_sha256": "1b4eef7e0610163fd676d7e4a6c26efc71eeb972114a8e21cdb9ba28c955f45e"
+  }
+}

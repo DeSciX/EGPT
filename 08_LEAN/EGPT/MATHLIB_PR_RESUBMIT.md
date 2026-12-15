@@ -23,7 +23,7 @@ import Mathlib.InformationTheory.EntropyNumber.RotaEntropy
 import Mathlib.InformationTheory.EntropyNumber.ContinuumHypothesis
 import Mathlib.InformationTheory.Complexity.PPNP
 import Mathlib.InformationTheory.Complexity.SetRFL
-import Mathlib.InformationTheory.Complexity.StandardComplexity
+import Mathlib.InformationTheory.Traditional.Complexity.StandardComplexity
 #print axioms Mathlib.InformationTheory.entropyRealEquivReal
 #print axioms Mathlib.InformationTheory.AbadirCompletenessTheorem
 #print axioms Mathlib.InformationTheory.P_eq_NP_info
@@ -115,7 +115,7 @@ The four bijections to standard types:
 - After `EntropyNat ≃ ℕ` and `SyntacticCNF ≃ EntropyNat` unfold, `P_def` and `NP_def` are syntactically identical predicates. The proof is `Set.ext` + `Iff.rfl`. Also proves Cook-Levin (`L_SAT_Canonical` NP-complete) and `L_SAT_in_P`.
 
 ### Chain 3 — Standard Complexity (`P_eq_NP_info_standard`)
-- **File:** `Mathlib/InformationTheory/Complexity/StandardComplexity.lean`
+- **File:** `Mathlib/InformationTheory/Traditional/Complexity/StandardComplexity.lean`
 - **Axioms:** `propext`, `Quot.sound`
 - Restates Chain 1 using `Language := Set (List Bool)` and traditional polynomial-time decision / certificate-bound predicates.
 

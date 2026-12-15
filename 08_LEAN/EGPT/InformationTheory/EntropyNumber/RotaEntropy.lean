@@ -9,7 +9,7 @@ module
 public import InformationTheory.Entropy.Concrete
 public import InformationTheory.Entropy.SourceCoding
 public import InformationTheory.EntropyNumber.Factorization
-public import InformationTheory.EntropyNumber.Hierarchy
+public import InformationTheory.Transport.EntropyNumber.Hierarchy
 public import InformationTheory.EntropyNumber.LogarithmBijective
 
 
@@ -29,9 +29,9 @@ entropy machinery to concrete computations:
    the canonical base-2 entropy of a fair coin flip is exactly 1 bit.
 3. **Empirical Frequency / Bias**: extraction of rational frequencies
    and asymptotic bias from an `EntropyReal` source.
-4. **FTA via Information** (`fta_via_information`,
-   `fta_via_entropy_bits`): the Fundamental Theorem of Arithmetic
-   restated in information-theoretic (logarithmic / entropy) form.
+4. **Base-2 factorization of the logarithm** (`logb_two_factorization`):
+   the `Real.logb 2` reading of the prime factorization, consumed by the
+   log fundamental theorem of arithmetic in `InformationTheory.EntropyNumber.LFTA`.
 5. **Binomial Entropy** (`total_entropy_from_classes_eq_shannon_formula`):
    the total entropy from irreducible Bernoulli classes equals
    `n * H(p)`.
@@ -48,8 +48,8 @@ entropy machinery to concrete computations:
 * `rota_all_entropy_scaled_shannon` -- any positive scalar multiple
   of an `EntropyFunction` satisfies all 7 Rota axioms.
 * `entropy_of_fair_coin_is_one_bit` -- the base-2 entropy of a fair coin flip is exactly 1 bit.
-* `fta_via_information` -- the Fundamental Theorem of Arithmetic in
-  information-theoretic (logarithmic) form.
+* `logb_two_factorization` -- `Real.logb 2 n` as the factorization sum
+  (the LFTA statements live in `InformationTheory.EntropyNumber.LFTA`).
 * `total_entropy_from_classes_eq_shannon_formula` -- total entropy
   from irreducible Bernoulli classes equals `n * H(p)`.
 -/
@@ -488,54 +488,6 @@ lemma entropy_uniform_logb_factorization
     Nat.lt_trans (Nat.succ_pos 0) hn
   have hfac := logb_two_factorization n hn_pos
   rw [bridge, hfac]
-
-/-!
-Main statement (bits form): Fundamental Theorem of Information
-Arithmetic. We state it purely in logarithmic terms; the entropy
-version follows by the uniform-entropy bridge.
--/
-theorem fta_via_information (n : ℕ) (hn : 1 < n) :
-    Real.logb 2 n =
-      ∑ p ∈ n.factorization.support,
-        (n.factorization p : ℝ)
-          * Real.logb 2 p :=
-  logb_two_factorization n
-    (Nat.lt_trans (Nat.succ_pos 0) hn)
-
-/-!
-Entropy phrasing (schematic): each prime factor contributes
-additively its bit-information. This mirrors the Lean outline
-in the FTA documentation.
--/
-theorem fta_via_entropy_bits
-    (n : ℕ) (hn : 1 < n)
-    (bridge :
-      shannonEntropyLog2
-        (canonicalUniformDist n
-          (Nat.lt_trans (Nat.succ_pos 0) hn))
-        = ((Real.logb 2 n)).toNNReal)
-  :
-  shannonEntropyLog2
-    (canonicalUniformDist n
-      (Nat.lt_trans (Nat.succ_pos 0) hn)) =
-    ((∑ p ∈ n.factorization.support,
-        (n.factorization p : ℝ)
-          * Real.logb 2 p)).toNNReal := by
-  have hfac := fta_via_information n hn
-  simp [bridge, hfac]
-
-
-/-- Map a `List ℕ` of primes into a `List PNat` by filtering positive elements. -/
-def primesToPNat (L : List ℕ) : List PNat :=
-  L.filterMap (fun x => if h : x > 0 then some ⟨x, h⟩ else none)
-
-/-- The choice-free Fundamental Theorem of Arithmetic via Information.
-    The total information of `n` equals the sum of the information of its prime factors (with multiplicity).
-    The factors are folded using the natively additive `log_add` operator on `ConstructibleLog`. -/
-theorem fta_via_information_C (n : ℕ) (hn : n > 0)
-    (h_prod : (primesToPNat (factorListC n)).prod = ⟨n, hn⟩) :
-    log_add_list (primesToPNat (factorListC n)) = logEquivPNat.invFun ⟨n, hn⟩ := by
-  rw [log_add_list_eq_prod, h_prod]
 
 /-!
 ### Section 1: Defining the Informationally Irreducible Class
@@ -1064,31 +1016,5 @@ noncomputable def primeGenerator
   if n = 0 then []
   else n.factorization.support.toList.map
     (fun p => (p, n.factorization p))
-
-/-- The complete choice-free, lossless bijective chain between the semantic subspace
-    of `EntropyReal` (`ConstructibleLog`) and positive `Nat`s (`PNat`).
-
-    - Forward (`toFun`): Extracts the semantic integer source.
-    - Return (`invFun`): Inductively unrolls the unique prime alphabet back into the
-      infinite bit-stream, bypassing Cantor's diagonal.
-
-    This is the syntactic sugar that packages the entire reversible encoding. -/
-def semanticEntropyRealEquivPNat
-    (h_prod : ∀ n : PNat, (primesToPNat (factorListC n.val)).prod = n) :
-    ConstructibleLog ≃ PNat where
-  toFun c := c.src
-  invFun n := log_add_list (primesToPNat (factorListC n.val))
-  left_inv c := by
-    dsimp
-    have h := fta_via_information_C c.src.val c.src.prop (h_prod c.src)
-    rw [h]
-    exact logEquivPNat.left_inv c
-  right_inv n := by
-    dsimp
-    rw [log_add_list_eq_prod]
-    have h2 : (logEquivPNat.invFun (primesToPNat (factorListC n.val)).prod).src =
-        (primesToPNat (factorListC n.val)).prod := rfl
-    rw [h2]
-    exact h_prod n
 
 end InformationTheory

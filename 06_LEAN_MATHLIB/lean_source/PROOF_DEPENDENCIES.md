@@ -69,7 +69,7 @@ PR Chain 1 (PPNP.lean)
   |
 EGPT/InformationTheory/Complexity/CNF/Encoding.lean .. Binary encoder/decoder (encodeCNF, decodeCNF)
   |
-EGPT/InformationTheory/Complexity/StandardComplexity.lean
+EGPT/InformationTheory/Traditional/Complexity/StandardComplexity.lean
                                                     Language := Set (List Bool)
                                                     P_standard, NP_standard, L_SAT_standard
                                                     L_SAT_in_NP_standard, L_SAT_in_P_standard

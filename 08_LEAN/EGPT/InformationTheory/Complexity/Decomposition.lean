@@ -8,7 +8,7 @@
 module
 
 public import InformationTheory.Complexity.Tableau
-public import InformationTheory.Complexity.CNF.Prime
+public import InformationTheory.Transport.Complexity.CNF.Prime
 public import InformationTheory.EntropyNumber.Basic
 public import Mathlib.Data.List.Prime
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -187,6 +187,7 @@ lemma selector_true_implies_eval_true {k : ℕ}
           (assignmentFromSelector w).get idx =
             w { particle_idx := idx, polarity := true } := by
         simp [assignmentFromSelector, Vector.get]
+        rfl
       simp [evalLiteral, h_pol, h_get, h_neg]
     · -- positive literal selected
       have h_pos :
@@ -197,6 +198,7 @@ lemma selector_true_implies_eval_true {k : ℕ}
           (assignmentFromSelector w).get idx =
             w { particle_idx := idx, polarity := true } := by
         simp [assignmentFromSelector, Vector.get]
+        rfl
       simp [evalLiteral, h_pol, h_get, h_pos]
 
 /--

@@ -9,6 +9,7 @@ module
 
 public import Mathlib.Control.Random
 public import Mathlib.Data.Fintype.Vector
+public import InformationTheory.LawfulBEqBool
 
 
 
@@ -17,25 +18,21 @@ public import Mathlib.Data.Fintype.Vector
 
 Core types and definitions shared across the InformationTheory library.
 This file provides the binary instruction model (`ComputerInstruction`,
-`ComputerTape`, `ComputerProgram`), i.i.d. particle sources, random-walk
-paths, and position helpers.
+`ComputerTape`, `ComputerProgram`), random-walk paths, and position helpers. The abstract
+source `IIDParticleSource` is declared outside this library, in
+`Lean/AIM/LongWay/LongWay/Source/Source.lean`.
 
 ## Main definitions
 
 * `ComputerInstruction` — a single binary choice (`Bool`).
 * `ComputerTape` — a sequence of binary choices (`List Bool`).
 * `ComputerProgram` — abbreviation for `ComputerTape`.
-* `IIDParticleSource` — typeclass for an i.i.d. stream indexed by `ℕ`.
-* `CanonicalIIDParticleSource` — an i.i.d. source emitting canonical sorted
-  paths.
 * `CanonicalSymmetricParticlePath` — type alias for `List Bool`.
 * `RandomWalkPath` — abbreviation for `List Bool`.
 * `numOnes` — count of `true` entries in a path.
 * `ParticlePosition` — abbreviation for `ℤ`.
 * `calcParticlePosition` — compute particle position after a walk.
 * `randomWalkFromPosition` — encode a position as a random-walk path.
-* `mkPseudoRandomSource` — pseudo-random i.i.d. `Bool` source from a seed.
-* `mkBiasedIIDParticleSource` — biased i.i.d. `Bool` source from a seed.
 
 ## Main results
 
@@ -81,22 +78,10 @@ abbrev ComputerProgram := ComputerTape
 
 /-- Concatenating two programs yields a program with additive length. -/
 theorem ComputerProgram.append_length (p q : ComputerProgram) :
-    (List.append p q).length = p.length + q.length := by
-  simp
+    (List.append p q).length = p.length + q.length :=
+  List.length_append (as := p) (bs := q)
 
-/-! ## IID Particle Sources -/
-
-/-- An i.i.d. source producing values of type `α` indexed by `ℕ`. -/
-class IIDParticleSource (α : Type) where
-  /-- The stream of values. -/
-  stream : ℕ → α
-
-/-- A canonical i.i.d. source that produces symmetric, sorted paths. -/
-class CanonicalIIDParticleSource extends IIDParticleSource (List Bool) where
-  /-- Each stream value is the canonical sorted path. -/
-  toCanonical : ∀ (n : ℕ),
-    stream n = (List.replicate n true ++ List.replicate n false).mergeSort
-      (fun a b => !a && b)
+/-! ## Paths -/
 
 /-- The canonical representation of a particle path is symmetric and sorted. -/
 def CanonicalSymmetricParticlePath := List Bool
@@ -129,24 +114,5 @@ def randomWalkFromPosition (pos : ParticlePosition) : RandomWalkPath :=
   let sign_bit := decide (pos >= 0)
   let magnitude := Int.natAbs pos
   List.append [sign_bit] (List.replicate magnitude true)
-
-/-- A pseudo-random i.i.d. source seeded by a natural number. -/
-@[reducible] def mkPseudoRandomSource (seed : ℕ) : IIDParticleSource Bool :=
-{ stream := fun n =>
-    let gen0 := mkStdGen seed
-    let genN := (List.range n).foldl (fun g _ => (stdNext g).2) gen0
-    (randBool genN).1 }
-
-/-- A biased i.i.d. source generating `true` with probability `p / (p + q)`.
-The `p`, `q`, and positivity hypothesis are recorded for downstream callers
-that interpret the source's distribution; the underlying generator is seeded
-solely by `seed`. -/
-@[reducible, nolint unusedArguments]
-def mkBiasedIIDParticleSource (seed p q : ℕ)
-    (_h : p + q > 0) : IIDParticleSource Bool :=
-{ stream := fun n =>
-    let gen0 := mkStdGen seed
-    let genN := (List.range n).foldl (fun g _ => (stdNext g).2) gen0
-    (randBool genN).1 }
 
 end InformationTheory

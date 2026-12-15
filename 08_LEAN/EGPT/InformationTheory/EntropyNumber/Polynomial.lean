@@ -157,11 +157,11 @@ def EntropyRat.mk (sign : Bool) (num den : ℕ) : EntropyRat :=
       dsimp only [p, q', q]
       by_cases hg : g = 0
       · simp [hg, Nat.Coprime]
-      · simp only [if_neg hg]
+      · simp only [ite_eq_right hg]
         -- num / g and den / g are coprime when g = gcd num den
         by_cases hd : den / g = 0
         · simp [hd, Nat.Coprime]
-        · simp only [if_neg hd]
+        · simp only [ite_eq_right hd]
           -- Standard fact: (num / g).Coprime (den / g) when g = gcd num den
           have h_div_gcd : Nat.Coprime (num / g) (den / g) := by
             rcases Nat.eq_zero_or_pos g with hgz | hgp

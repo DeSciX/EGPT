@@ -5,8 +5,8 @@
 -- Provided WITHOUT ANY WARRANTY. See the DCSL for details.
 
 module
-public import InformationTheory.Bridge
 public import InformationTheory.Complexity.Core
+public import InformationTheory.Complexity.Tableau
 public import InformationTheory.EntropyNumber.Polynomial
 
 
@@ -266,11 +266,8 @@ lemma canonical_n_squared_bound {k : ℕ}
   have h1 : cnf.length * k ≤
       (encodeCNF cnf).length *
         (encodeCNF cnf).length := by
-    apply mul_le_mul
-    · exact cnf_length_le_encoded_length _
-    · exact encodeCNF_size_ge_k _ _
-    · exact Nat.zero_le _
-    · exact Nat.zero_le _
+    -- `Nat.mul_le_mul` is axiom-free; Mathlib's `mul_le_mul` carries choice on Lean ≥ 4.37.
+    exact Nat.mul_le_mul (cnf_length_le_encoded_length _) (encodeCNF_size_ge_k _ _)
   have h2 : (encodeCNF cnf).length *
       (encodeCNF cnf).length =
     toNat (canonical_np_poly.eval
@@ -322,11 +319,7 @@ theorem construct_all_polynomial_bound_assignments_from_input_ccnf
             walkComplexity_upper_bound _ _
         _ ≤ (encodeCNF input_ccnf.val).length *
               (encodeCNF input_ccnf.val).length := by
-            apply mul_le_mul
-            · exact cnf_length_le_encoded_length _
-            · exact encodeCNF_size_ge_k _ _
-            · exact Nat.zero_le _
-            · exact Nat.zero_le _
+            exact Nat.mul_le_mul (cnf_length_le_encoded_length _) (encodeCNF_size_ge_k _ _)
         _ = toNat (canonical_np_poly.eval
               (ofNat (encodeCNF input_ccnf.val).length)) := by
             rw [eval_canonical_np_poly]⟩
@@ -388,7 +381,7 @@ by
   unfold NP_def
   intro k input_ccnf
   unfold L_SAT_Canonical
-  simp only [Set.mem_setOf_eq, allSatisfyingAssignments_nonempty_iff_exists]
+  simp only [Set.mem_ofPred_eq, allSatisfyingAssignments_nonempty_iff_exists]
   constructor
   · intro ⟨v, hv⟩
     exact ⟨⟨v, hv⟩, canonical_n_squared_bound input_ccnf.val⟩
@@ -472,7 +465,7 @@ by
   unfold P_def
   intro k input_ccnf
   unfold L_SAT_Canonical
-  simpa [Set.mem_setOf_eq] using
+  simpa [Set.mem_ofPred_eq] using
     sat_iff_verifier_bounded input_ccnf
 
 

@@ -5,7 +5,7 @@
 -- Provided WITHOUT ANY WARRANTY. See the DCSL for details.
 
 /- Translation 1 (CNF ⇄ polynomial system) — sorry-free, choice-free, computable.
-Mirrors the JS prototype `step24_translation1.js` (FRAQTL repo) which round-trips
+Mirrors a JavaScript prototype, an encoding script, which round-trips
 11/11 fixtures bit-exact. Here the bijection is established at the kernel level:
 boolean CNF is the same mathematical object as a specific polynomial system
 over `EntropyRat`-coefficient `PolynomialRat` syntax trees.
@@ -459,13 +459,13 @@ theorem recoverLiteral_atomEntropyRat {k : ℕ} (lit : Literal k) :
       rw [atomEntropyRat_pos_sign, atomEntropyRat_pos_den, atomEntropyRat_pos_num]
       -- Goal: (if true then if 1 = 1 then ... else ...) = some ⟨idx, true⟩
       -- Reduces by reflexivity / case analysis.
-      rw [if_pos rfl, if_pos rfl, findVarIdxByPrime_eq]
+      rw [ite_eq_left rfl, ite_eq_left rfl, findVarIdxByPrime_eq]
     | false =>
       unfold recoverLiteral
       rw [atomEntropyRat_neg_sign, atomEntropyRat_neg_den, atomEntropyRat_neg_num]
       -- Goal: (if true then if nthOddPrimeC idx = 1 then ... else if 1 = 1 then findVar ...) = some ...
       have h_den_ne_one : nthOddPrimeC idx.val ≠ 1 := nthOddPrimeC_ne_one _
-      rw [if_pos rfl, if_neg h_den_ne_one, if_pos rfl, findVarIdxByPrime_eq]
+      rw [ite_eq_left rfl, ite_eq_right h_den_ne_one, ite_eq_left rfl, findVarIdxByPrime_eq]
 
 /-- The "given an atom, the literal is uniquely determined" lemma — load-bearing
 for `polySystemToCnf` to be well-defined. -/

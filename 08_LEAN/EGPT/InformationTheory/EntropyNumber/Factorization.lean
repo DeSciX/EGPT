@@ -10,7 +10,11 @@ public import Mathlib.Data.Nat.Basic
 public import Mathlib.Data.Nat.Prime.Basic
 
 /-!
-# Choice-free Nat factoriser
+# Choice-free Nat factoriser: an evaluator of the count's own record
+
+The owner of the fact is `EntropyNat.givesItsOwnPrimes` (`EntropyNumber/OwnPrimes.lean`): a count
+gives its own primes. This file computes that record on Mathlib's naturals, and
+`EntropyNat.factorListC_eq_ownRecord` proves the two are the same list.
 
 A fuel-bounded structural-recursion prime factoriser. Unlike Mathlib's
 `Nat.factorization` / `Nat.primeFactorsList` (which both pull
@@ -29,7 +33,8 @@ constructive coverage).
 
 namespace InformationTheory
 
-/-- Inner trial-division loop. `n` is the current quotient being
+/-- Inner trial-division loop of `factorListC`, an EVALUATOR of the owner
+`EntropyNat.givesItsOwnPrimes`, not an owner. `n` is the current quotient being
 factored; `d` is the trial divisor; `fuelN` bounds the outer "extract
 a factor" loop and `fuelD` bounds the inner divisor scan. -/
 def factorListAux : ℕ → ℕ → ℕ → ℕ → List ℕ
@@ -49,9 +54,10 @@ def factorListAux : ℕ → ℕ → ℕ → ℕ → List ℕ
       else
         factorListAux (fuelN + 1) (n + 2) (d + 1) fuelD
 
-/-- Prime factor list of `n` (with multiplicity, non-decreasing).
-Returns `[]` for `n ≤ 1`. Choice-free: the recursion is structural in
-explicit fuel. -/
+/-- An EVALUATOR of the owner `EntropyNat.givesItsOwnPrimes`, not an owner: for
+`n ≥ 1` it computes the lengths of the count's own record in non-decreasing order
+(`EntropyNat.factorListC_eq_ownRecord`). Returns `[]` for `n ≤ 1`. Choice-free: the
+recursion is structural in explicit fuel. -/
 def factorListC (n : ℕ) : List ℕ :=
   factorListAux n n 2 n
 

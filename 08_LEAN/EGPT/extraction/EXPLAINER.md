@@ -872,12 +872,9 @@ walker.
 
 ## What this means for AI
 
-The original framing for FRAQTL — the broader EGPT-derived project
-— is "doing for AI what H.264 did for video." Modern AI workloads
-are O(N³) matMul, O(N log N) FFT, O(2^n) SAT search. The EGPT
-framework replaces these with polynomial-pivot pipelines (FAT, the
-Faster Abadir Transform) running in O(N²), bit-exact rational, no
-GPUs.
+The original framing for the broader EGPT-derived work is "doing
+for AI what H.264 did for video": bit-exact rational computation in
+place of floating-point approximation.
 
 The argument for why this is possible — and why it scales — is the
 chain we just walked:
@@ -997,14 +994,6 @@ separate engineering tracks:
   uniqueness result. This work is in progress; the science it
   builds on is done.
 
-- **The FAT pipeline (FRAQTL).** A practical implementation of the
-  science applied to AI workloads — matrix operations, FFTs, SAT
-  search — with O(N²) bit-exact substitutes for the standard
-  O(N³) / O(N log N) / O(2^n) approaches. The science says these
-  substitutes exist (RECT + Rota uniqueness + LFTA force a
-  canonical encoding with polynomial-time decomposition); the
-  engineering builds them.
-
 The distinction is not academic. It governs how the framework
 should be evaluated. Conjectures want empirical evidence; settled
 science wants engineering. EGPT's posture is the second. The
@@ -1063,7 +1052,7 @@ For the curious reader who wants to verify each claim:
 | Type-theory completeness | `AbadirCompletenessTheorem` | [ContinuumHypothesis.lean](../InformationTheory/EntropyNumber/ContinuumHypothesis.lean) |
 | Rota axioms structure | `HasRotaEntropyAxioms` | [Axioms.lean](../InformationTheory/Entropy/Axioms.lean) |
 | Rota uniqueness theorem | `rota_all_entropy_scaled_shannon` | [RotaEntropy.lean](../InformationTheory/EntropyNumber/RotaEntropy.lean) |
-| LFTA (information form) | `fta_via_information` | [RotaEntropy.lean](../InformationTheory/EntropyNumber/RotaEntropy.lean) |
+| LFTA (information form) | `fta_via_information` | [LFTA.lean](../InformationTheory/EntropyNumber/LFTA.lean) |
 | Conditional additivity (1+1=2) | `IsEntropyCondAddSigma` | [Axioms.lean](../InformationTheory/Entropy/Axioms.lean) |
 | Empty-box rigidity | `IsEntropyZeroOnEmpty`, `IsEntropyZeroInvariant` | [Axioms.lean](../InformationTheory/Entropy/Axioms.lean) |
 | Prime-atom SAT bridge | `cnfSharesFactor_iff_zero_conditional_cnf_entropy` | [Decomposition.lean](../InformationTheory/Complexity/Decomposition.lean) |
@@ -1086,9 +1075,7 @@ lake env lean AxiomProbe.lean   # prints axiom closures for every key theorem
 To reproduce the extraction prototype:
 
 ```bash
-# 1. Runtime (one time)
-cd "$EGPT_NUM"   # the engine's integer number crate
-cargo build --release -p egpt_num
+# 1. Runtime (one time): build `libegpt_num`, a C runtime that is not included in this repository
 
 # 2. Run the extractor
 cd "$EGPT_LEAN"   # the Lean project root
@@ -1115,10 +1102,8 @@ additively over primes.** The consequences, also proved: the
 axiom of choice is dissolved as a separate principle (it's
 bookkeeping the demon was already doing); P=NP holds in the
 information-theoretic formalization (extraction IS computation);
-the Continuum Hypothesis is decidable (the infinities are
-ℕ-indexed); modern AI workloads have polynomial-time bit-exact
-constructive replacements (RECT + Rota uniqueness + LFTA force the
-existence; the FAT pipeline builds them).
+and the Continuum Hypothesis is decidable (the infinities are
+ℕ-indexed).
 
 The thesis at the top of this document was Gödel was wrong, von
 Neumann was more right than he knew, and Cantor's diagonalization

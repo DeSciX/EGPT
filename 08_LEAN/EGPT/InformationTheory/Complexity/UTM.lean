@@ -152,7 +152,7 @@ Every bit has been processed.
 theorem ReadHead.run_exhausts (head : ReadHead) :
     (head.run).remaining = [] := by
   induction head using ReadHead.run.induct with
-  | case1 s => simp [ReadHead.run]
+  | case1 s => simp [ReadHead.run]; exact rfl
   | case2 bit rest s ih => simp [ReadHead.run]; exact ih
 
 set_option linter.flexible false in
@@ -200,15 +200,15 @@ theorem timeComplexity_eq_length
 Time complexity of the empty program is zero.
 -/
 @[simp] theorem timeComplexity_nil :
-    timeComplexity ([] : ComputerProgram) = 0 := by
-  simp [timeComplexity_eq_length]
+    timeComplexity ([] : ComputerProgram) = 0 :=
+  timeComplexity_eq_length []
 
 /--
 Time complexity of a single instruction is one.
 -/
 @[simp] theorem timeComplexity_singleton (b : Bool) :
-    timeComplexity [b] = 1 := by
-  simp [timeComplexity_eq_length]
+    timeComplexity [b] = 1 :=
+  timeComplexity_eq_length [b]
 
 /-! ## Chain 1 declarations — NDM address walk, entropy
     walk, circuit eval

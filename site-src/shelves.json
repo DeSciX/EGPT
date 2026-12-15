@@ -19,7 +19,8 @@
       ],
       "books": [
         "chatgpt",
-        "claude-session"
+        "claude-session",
+        "codex-session"
       ],
       "lists": [
         "start",
@@ -40,6 +41,7 @@
       "start": [
         "00_OUTPUTS/EGPT_Backstory.md",
         "10_PAPERS/README.md",
+        "www/aim_model.html",
         "11_PATENT/README.md"
       ],
       "folders": [
@@ -62,6 +64,25 @@
         "08_LEAN",
         "09_DEBATE",
         "06_LEAN_MATHLIB"
+      ]
+    },
+    {
+      "id": "rosetta",
+      "title": "Rosetta: the Champollion method",
+      "line": "A Lean library that reads a law as a translation: the guide, the deck, the long way and the record.",
+      "start": [
+        "08_LEAN/AIM/Rosetta/README.md",
+        "08_LEAN/AIM/Rosetta/GUIDE.md",
+        "08_LEAN/AIM/Rosetta/PLAYBOOK.md",
+        "08_LEAN/AIM/RosettaDeck/index.html",
+        "www/BlackbodyBusStation/index.html",
+        "08_LEAN/AIM/LongWay/README.md"
+      ],
+      "lists": [
+        "rosetta"
+      ],
+      "folders": [
+        "08_LEAN"
       ]
     },
     {
@@ -136,6 +157,7 @@
       "line": "18.313x: Rota's probability course reopened, eleven sessions, each a question.",
       "start": [
         "09_DEBATE/COURSE_PLAN.md",
+        "www/GPUHeatDeath.html",
         "04_ROTA/entropy_theorem/Rota_Entropy_Theorem_Original_Proof.pdf",
         "04_ROTA/manuscript_1992/Index.md",
         "04_ROTA/Guidi_Notes_Rota_Probability_18313_Spring1998.pdf"

@@ -238,7 +238,7 @@ Source: [`InformationTheory/Complexity/PPNP.lean`](InformationTheory/Complexity/
 
 Same result restated in textbook Language / DecisionProcedure idiom. P_eq_NP_info_standard reduces to P_eq_NP_info by one rewrite.
 
-Source: [`InformationTheory/Complexity/StandardComplexity.lean`](InformationTheory/Complexity/StandardComplexity.lean)
+Source: [`InformationTheory/Traditional/Complexity/StandardComplexity.lean`](InformationTheory/Traditional/Complexity/StandardComplexity.lean)
 
 | Theorem | Axioms | Status |
 |---------|--------|--------|

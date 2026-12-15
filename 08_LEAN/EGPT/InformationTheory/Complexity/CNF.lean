@@ -10,6 +10,7 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Logic.Encodable.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
+public import InformationTheory.LawfulBEqBool
 
 
 
@@ -102,10 +103,6 @@ def Literal.equivProd {constrained_position : ℕ} :
   left_inv := fun lit => by cases lit; rfl,
   right_inv := fun p => by cases p; rfl
 }
-
-/-- `Literal k` is an instance of `Encodable`. -/
-instance Literal.encodable {k : ℕ} : Encodable (Literal k) :=
-  Encodable.ofEquiv _ (Literal.equivProd)
 
 /-- Convert a literal to a unique natural number index. -/
 def Literal.toNat {k : ℕ} (lit : Literal k) : ℕ :=
@@ -257,7 +254,10 @@ by
   -- 3. The total length is at least the length of the first component
   calc k
     = List.length (encodeNat k) := h_encode_nat_len.symm
-    _ ≤ (List.append (encodeNat k) _).length := by simp [List.length_append, Nat.le_add_right]
+    _ ≤ (List.append (encodeNat k) _).length := by
+        -- `simp` closing `k ≤ k + n` goes through Mathlib order instances that carry
+        -- choice on Lean ≥ 4.37; `Nat.le_add_right` is axiom-free.
+        simp only [List.append_eq, List.length_append]; exact Nat.le_add_right _ _
 
 /--
 **Predicate to check if a single clause is in canonical (sorted) form.**
@@ -387,7 +387,8 @@ lemma encoded_clause_with_sep_len_ge_one {k : ℕ} (c : Clause k) :
 by
   -- From the docs: `(as ++ bs).length = as.length + bs.length`
   -- And `List.append a b` is definitionally `a ++ b`.
-  simp [List.length_append, List.length_cons, List.length_nil, Nat.add_zero]
+  simp only [List.append_eq, List.length_append]
+  exact Nat.le_add_left 1 _
 
 /--
 **Helper: Length computation for single literal encoding**
@@ -402,7 +403,8 @@ lemma encodeLiteral_append_false_length {k : ℕ} (l : Literal k) :
 lemma foldl_append_distributes_length {k : ℕ} (acc : List Bool) (l : Literal k) :
   (acc.append (List.append (encodeLiteral l) [false])).length =
   acc.length + (encodeLiteral l).length + 1 := by
-  simp [List.length_append]; omega
+  simp only [List.append_eq, List.length_append]
+  exact (Nat.add_assoc _ _ _).symm
 
 /--
 **General Helper: The length of folding our clause-encoding operation.**
@@ -557,7 +559,15 @@ lemma encodeCNF_cons_length_identity {k : ℕ} (h : Clause k) (t : SyntacticCNF 
         simp [List.append_assoc]
   rw [h_foldl_with_init, h_foldl_with_init]
   simp [List.length_append, List.length_flatten]
-  omega
+  -- Choice-free closing step (omega carries Classical.choice on Lean ≥ 4.37):
+  -- the goal is E + (H + A + 1 + 1) = E + A + (H + 2), a Nat.add rearrangement.
+  generalize (encodeNat k).length = E
+  generalize (encodeClause h).length = H
+  generalize (List.map (List.length ∘ fun c => encodeClause c ++ [false, false]) t).sum + 1 + 1 = A
+  calc E + (H + A + 1 + 1)
+      = E + (A + H + 2) := by rw [Nat.add_comm H A]
+    _ = E + (A + (H + 2)) := by rw [Nat.add_assoc A H 2]
+    _ = E + A + (H + 2) := (Nat.add_assoc E A (H + 2)).symm
 
 /--
 **Theorem: The number of clauses in a CNF is less than or equal to the
@@ -570,14 +580,14 @@ by
   induction cnf with
   | nil =>
     -- Base Case: cnf = []. `0 ≤ |encodeCNF []|` is true.
-    simp [encodeCNF]
+    exact Nat.zero_le _
   | cons head tail ih =>
     -- Inductive Step: Assume `|tail| ≤ |encodeCNF tail|` (this is `ih`).
     -- Prove it for `head :: tail`.
     -- Start with the length of the new list.
     calc
       (head :: tail).length
-        = tail.length + 1 := by simp [List.length_cons]
+        = tail.length + 1 := rfl
     -- Apply the induction hypothesis.
       _ ≤ (encodeCNF tail).length + 1 := Nat.add_le_add_right ih 1
     -- Use our algebraic identity and the fact that each clause adds at least 1 to the length.

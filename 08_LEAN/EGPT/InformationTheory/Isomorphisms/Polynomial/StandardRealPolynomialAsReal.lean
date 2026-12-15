@@ -29,6 +29,7 @@ Closure target: `{propext, Classical.choice, Quot.sound}`. -/
 module
 
 public import InformationTheory.Isomorphisms.Polynomial.RealPolynomialAsReal
+public import InformationTheory.Transport.EntropyNumber.Hierarchy
 public import Mathlib.Logic.Equiv.Defs
 
 @[expose] public section

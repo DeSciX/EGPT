@@ -12,7 +12,7 @@ public import Mathlib.Data.Fintype.BigOperators
 public import InformationTheory.EntropyNumber.Basic
 public import InformationTheory.Entropy.Shannon
 public import InformationTheory.Entropy.Axioms
-public import InformationTheory.Physics.Common
+public import InformationTheory.Transport.Physics.Common
 public import InformationTheory.Entropy.Uniqueness
 public import InformationTheory.Physics.UniformSystems
 
@@ -127,7 +127,7 @@ lemma p_BE_sums_to_one (N M : ℕ)
     card_omega_BE_pos N M h_domain_valid
   simp_rw [p_UD]
   simp_rw [uniformProb]
-  rw [dif_pos h_card_pos]
+  rw [dite_eq_left h_card_pos]
   rw [Finset.sum_const, Finset.card_univ]
   rw [nsmul_eq_mul]
   have h_card_nnreal_ne_zero :
@@ -169,7 +169,7 @@ lemma p_BE_fin_is_uniformDist (N M : ℕ)
   funext i
   simp only [p_UD_fin, uniformProb, uniformDist,
     Fintype.card_fin]
-  rw [dif_pos hk_card_pos]
+  rw [dite_eq_left hk_card_pos]
 
 /--
 Helper lemma to show that applying an entropy function `H_func`
@@ -190,7 +190,7 @@ lemma H_p_BE_fin_eq_f_H_card (N M : ℕ)
     card_omega_BE_pos N M h_domain_valid
   rw [p_BE_fin_is_uniformDist N M h_domain_valid]
   simp only [entropyUniform₀]
-  rw [dif_pos hk_card_pos]
+  rw [dite_eq_left hk_card_pos]
   simp only [entropyUniform]
 
 theorem H_BE_from_Multiset_eq_C_shannon (N M : ℕ)
@@ -278,7 +278,7 @@ lemma p_FD_sums_to_one (N M : ℕ) (h : M ≤ N) :
   have h_card_pos :
       Fintype.card (OmegaFD N M) > 0 :=
     card_omega_FD_pos N M h
-  simp_rw [p_FD, uniformProb, dif_pos h_card_pos]
+  simp_rw [p_FD, uniformProb, dite_eq_left h_card_pos]
   rw [Finset.sum_const, Finset.card_univ,
     nsmul_eq_mul]
   rw [mul_inv_cancel₀]
@@ -311,7 +311,7 @@ lemma p_FD_fin_is_uniformDist (N M : ℕ)
   funext i
   simp only [p_FD_fin, uniformProb, uniformDist,
     Fintype.card_fin]
-  rw [dif_pos hk_card_pos]
+  rw [dite_eq_left hk_card_pos]
 
 /-- `p_FD_fin` is recognized as uniform input by
 `H_physical_system`. -/
@@ -329,7 +329,7 @@ lemma p_FD_fin_is_H_physical_system_uniform_input
     card_omega_FD_pos N M h
   funext i
   simp [p_FD_fin, uniformProb, uniformDist,
-    Fintype.card_fin, if_pos hk_card_pos]
+    Fintype.card_fin, ite_eq_left hk_card_pos]
 
 /-- Evaluating `H_physical_system` on `p_FD_fin`. -/
 lemma eval_H_physical_system_on_p_FD_fin (N M : ℕ)
@@ -343,7 +343,7 @@ lemma eval_H_physical_system_on_p_FD_fin (N M : ℕ)
       Fintype.card (OmegaFD N M) > 0 :=
     card_omega_FD_pos N M h
   simp only [H_physical_system, Fintype.card_fin]
-  rw [dif_neg (Nat.ne_of_gt hk_card_pos)]
+  rw [dite_eq_right (Nat.ne_of_gt hk_card_pos)]
   simp only [p_FD_fin_is_H_physical_system_uniform_input
     N M h]
   rfl
@@ -379,13 +379,13 @@ theorem H_FD_eq_C_shannon (N M : ℕ) (h : M ≤ N) :
   rw [eval_H_physical_system_on_p_FD_fin N M h]
   rw [H_physical_system_uniform_only_calc]
   if hk_eq_1 : k_card = 1 then
-    rw [dif_pos hk_eq_1]
+    rw [dite_eq_left hk_eq_1]
     simp only [NNReal.coe_zero]
     rw [shannonEntropy_of_p_FD_fin_when_k_is_1 N M
       hk_eq_1]
     simp only [mul_zero]
   else
-    rw [dif_neg hk_eq_1]
+    rw [dite_eq_right hk_eq_1]
     simp only [RealLogNatToNNReal, NNReal.coe_mul,
       (Real.log_nonneg
         (Nat.one_le_cast.mpr hk_card_ge1))]
@@ -464,7 +464,7 @@ lemma p_MB_sums_to_one (N M : ℕ)
   have h_card_pos :
       Fintype.card (OmegaMB N M) > 0 :=
     card_omega_MB_pos N M h
-  simp_rw [p_MB, uniformProb, dif_pos h_card_pos]
+  simp_rw [p_MB, uniformProb, dite_eq_left h_card_pos]
   rw [Finset.sum_const, Finset.card_univ,
     nsmul_eq_mul]
   rw [mul_inv_cancel₀]
@@ -498,7 +498,7 @@ lemma p_MB_fin_is_uniformDist (N M : ℕ)
   funext i
   simp only [p_MB_fin, uniformProb, uniformDist,
     Fintype.card_fin]
-  rw [dif_pos hk_card_pos]
+  rw [dite_eq_left hk_card_pos]
 
 /-- `p_MB_fin` is recognized as uniform input by
 `H_physical_system`. -/
@@ -516,7 +516,7 @@ lemma p_MB_fin_is_H_physical_system_uniform_input
     card_omega_MB_pos N M h
   funext i
   simp [p_MB_fin, uniformProb, uniformDist,
-    Fintype.card_fin, if_pos hk_card_pos]
+    Fintype.card_fin, ite_eq_left hk_card_pos]
 
 /-- Evaluating `H_physical_system` on `p_MB_fin`. -/
 lemma eval_H_physical_system_on_p_MB_fin (N M : ℕ)
@@ -530,7 +530,7 @@ lemma eval_H_physical_system_on_p_MB_fin (N M : ℕ)
       Fintype.card (OmegaMB N M) > 0 :=
     card_omega_MB_pos N M h
   simp only [H_physical_system, Fintype.card_fin]
-  rw [dif_neg (Nat.ne_of_gt hk_card_pos)]
+  rw [dite_eq_right (Nat.ne_of_gt hk_card_pos)]
   simp only [
     p_MB_fin_is_H_physical_system_uniform_input
       N M h]
@@ -568,13 +568,13 @@ theorem H_MB_eq_C_shannon (N M : ℕ)
   rw [eval_H_physical_system_on_p_MB_fin N M h]
   rw [H_physical_system_uniform_only_calc]
   if hk_eq_1 : k_card = 1 then
-    rw [dif_pos hk_eq_1]
+    rw [dite_eq_left hk_eq_1]
     simp only [NNReal.coe_zero]
     rw [shannonEntropy_of_p_MB_fin_when_k_is_1 N M
       hk_eq_1]
     simp only [mul_zero]
   else
-    rw [dif_neg hk_eq_1]
+    rw [dite_eq_right hk_eq_1]
     simp only [RealLogNatToNNReal, NNReal.coe_mul,
       (Real.log_nonneg
         (Nat.one_le_cast.mpr hk_card_ge1))]

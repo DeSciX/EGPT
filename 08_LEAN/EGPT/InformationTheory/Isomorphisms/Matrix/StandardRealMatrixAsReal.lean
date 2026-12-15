@@ -30,7 +30,7 @@ Closure target: `{propext, Classical.choice, Quot.sound}`. -/
 module
 
 public import InformationTheory.Isomorphisms.Polynomial.StandardRealPolynomialAsReal
-public import InformationTheory.Isomorphisms.Matrix.RealMatrixAsReal
+public import InformationTheory.Transport.Isomorphisms.Matrix.RealMatrixAsReal
 public import Mathlib.Logic.Equiv.Defs
 
 @[expose] public section

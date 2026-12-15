@@ -11,7 +11,7 @@ public import Mathlib.Data.Sym.Card
 public import InformationTheory.EntropyNumber.Basic
 public import InformationTheory.Entropy.Shannon
 public import InformationTheory.Entropy.Axioms
-public import InformationTheory.Physics.Common
+public import InformationTheory.Transport.Physics.Common
 public import InformationTheory.Entropy.Uniqueness
 public import InformationTheory.Physics.UniformSystems
 public import InformationTheory.Physics.StatisticalDistributions
@@ -401,7 +401,7 @@ theorem be_system_has_equivalent_program (N M : ℕ)
         funext i
         simp [p_be, p_UD_fin, canonicalUniformDist,
           uniformProb, uniformDist,
-          Fintype.card_fin, if_pos hk_card_pos]
+          Fintype.card_fin, ite_eq_left hk_card_pos]
         aesop
       rw [h_p_be_is_uniform]
       -- stdShannonEntropyLn is definitionally shannonEntropy

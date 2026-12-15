@@ -44,7 +44,7 @@ EGPT chain to be operational. The answer, surfaced by the user: **no**.
   invertibility — but that fact lives **inside the implementation**.
   At the chain level, the round-trip `fromValueRep ∘ toValueRep = id`
   is the only thing needed, and is fixture-verified for every
-  encoding-chain shape used by the FRAQTL codec library.
+  encoding-chain shape used by an encoding library.
 * Composing bijections gives a bijection. Each link in the chain
   bijects (the top three formally, the bottom one operationally).
   Therefore the whole chain bijects. Programmers do not need to import
@@ -64,7 +64,7 @@ general theorem, the right place is a separate file dedicated to
 Newton-DD correctness — not this Translation.
 
 Tagged ID2 (Von Neumann — Statistical AI computer) and ID5 (Abadir):
-makes the FRAQTL-codec bijection chain programmer-visible, with a clear
+makes the encoding bijection chain programmer-visible, with a clear
 separation between "chain bijection (this file)" and "Newton-DD inner
 correctness (separate concern, not a chain prerequisite)". -/
 
@@ -198,7 +198,7 @@ example :
 /-! ## §3.3 — The chain composition lemma
 
 When the value-rep round-trip holds (which it does, fixture-verified at
-every shape FRAQTL uses), the operational chain agrees with the
+every shape the encoding uses), the operational chain agrees with the
 structural chain. The lemma below states this as a conditional
 implication: assuming `fromValueRep ∘ toValueRep = id` on the input,
 the two chains agree.
@@ -265,7 +265,7 @@ to give them the chain bijection.
 
 The theorem readers should internalize: *a chain of bijections is a
 bijection*. The bijections are: the top three formally, the bottom one
-operationally. Composed, they give the FRAQTL bijection any-to-any. -/
+operationally. Composed, they give the encoding bijection any-to-any. -/
 
 end Translation4
 

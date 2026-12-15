@@ -286,11 +286,6 @@ example : EntropyReal = Nat_L 1 := rfl
 /-- `Real_L 0` IS `Nat_L 1` by definition (`Real_L n = Nat_L (n+1)`). -/
 example : Real_L 0 = Nat_L 1 := rfl
 
-/-- Citation re-export: the cardinality theorem for the Nat_L
-hierarchy, available for matrix-side downstream consumers. -/
-abbrev hierarchy_cardinal_theorem (n : ℕ) :=
-  cardinal_of_level n
-
 /-! # §3 — Capstone: end-to-end constructive collapse
 
 Combining §0, §1, and §2 we have:

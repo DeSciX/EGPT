@@ -11,7 +11,7 @@ public import Mathlib.Data.Sym.Card
 public import InformationTheory.EntropyNumber.Basic
 public import InformationTheory.Entropy.Uniqueness
 public import InformationTheory.Entropy.Shannon
-public import InformationTheory.Physics.Common
+public import InformationTheory.Transport.Physics.Common
 
 
 
@@ -175,7 +175,7 @@ theorem H_canonical_uniform_eq_C_shannon'
     simp only [p_unif_k, canonicalUniformDist,
       uniformDist, Fintype.card_fin_pos,
       entropyUniform₀, entropyUniform,
-      dif_pos hk_pos]
+      dite_eq_left hk_pos]
   rw [h_lhs_eq_f0_val]
   rw [(rota_uniqueness_formula hH_axioms).right k
     hk_pos]
@@ -404,8 +404,7 @@ private lemma sum_insert_split
     (ha : a ∈ insert a t) :
   (∑ i ∈ insert a t, f i)
     = (∑ i ∈ (insert a t).erase a, f i) + f a := by
-  rw [Finset.sum_eq_sum_diff_singleton_add ha f]
-  simp only [Finset.sdiff_singleton_eq_erase]
+  exact (Finset.sum_erase_add (insert a t) f ha).symm
 
 /-- `count` for every *other* element is unchanged after
 consing `a`. -/
@@ -668,7 +667,7 @@ noncomputable def p_UD_fin (N M : ℕ) :
 /-- The uniform distribution on `Fin n` sums to 1. -/
 lemma sum_uniform_eq_one {n : ℕ} (hn : n > 0) :
   ∑ _i : Fin n, uniformProb n = 1 := by
-  simp only [uniformProb, dif_pos hn]
+  simp only [uniformProb, dite_eq_left hn]
   rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
   rw [mul_inv_cancel₀]
   apply Nat.cast_ne_zero.mpr
@@ -773,7 +772,7 @@ lemma p_BE_fin_is_H_physical_system_uniform_input
   funext i
   simp [p_UD_fin, uniformProb, uniformDist,
     Fintype.card_fin, k_card_,
-    if_pos hk_card_pos_]
+    ite_eq_left hk_card_pos_]
 
 /-- Evaluating `H_physical_system` on `p_UD_fin` reduces to
 `H_physical_system_uniform_only_calc`. -/
@@ -788,7 +787,7 @@ lemma eval_H_physical_system_on_p_UD_fin (N M : ℕ)
   have hk_card_pos_ : k_card_ > 0 :=
     card_omega_BE_pos N M h_domain_valid
   simp only [H_physical_system, Fintype.card_fin]
-  rw [dif_neg (Nat.ne_of_gt hk_card_pos_)]
+  rw [dite_eq_right (Nat.ne_of_gt hk_card_pos_)]
   simp only [p_BE_fin_is_H_physical_system_uniform_input
     N M h_domain_valid]
   rfl
@@ -807,13 +806,13 @@ theorem H_physical_system_is_rota_uniform (N M : ℕ)
     h_domain_valid]
   rw [H_physical_system_uniform_only_calc]
   if hk_eq_1 : k_card_ = 1 then
-    rw [dif_pos hk_eq_1]
+    rw [dite_eq_left hk_eq_1]
     simp only [NNReal.coe_zero]
     rw [shannonEntropy_of_p_UD_fin_when_k_is_1 N M
       hk_eq_1]
     simp only [mul_zero]
   else
-    rw [dif_neg hk_eq_1]
+    rw [dite_eq_right hk_eq_1]
     simp only [RealLogNatToNNReal, NNReal.coe_mul,
       (Real.log_nonneg
         (Nat.one_le_cast.mpr hk_card_ge1_))]

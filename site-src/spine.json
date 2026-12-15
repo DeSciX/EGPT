@@ -151,6 +151,51 @@
         }
       ]
     },
+    {
+      "id": "rosetta",
+      "title": "Rosetta: the Champollion method",
+      "short": "Rosetta",
+      "blurb": "The Rosetta library in Lean: the guide and the playbook, the showcase and the deck, the long way, the record of how it was built, and two reviews of the model that built it.",
+      "color": "#8fc97a",
+      "source": "08_LEAN/AIM/Rosetta/README.md",
+      "stops": [
+        {
+          "id": "library",
+          "title": "The library",
+          "read": ["08_LEAN/AIM/Rosetta/README.md", "08_LEAN/AIM/Rosetta/GUIDE.md", "08_LEAN/AIM/Rosetta/PLAYBOOK.md"]
+        },
+        {
+          "id": "showcase",
+          "title": "The showcase",
+          "read": ["08_LEAN/AIM/RosettaShowcase/README.md"]
+        },
+        {
+          "id": "deck",
+          "title": "The deck",
+          "read": ["08_LEAN/AIM/RosettaDeck/index.html"]
+        },
+        {
+          "id": "bus-station",
+          "title": "The Black-Body Bus Station",
+          "read": ["www/BlackbodyBusStation/index.html"]
+        },
+        {
+          "id": "long-way",
+          "title": "The long way",
+          "read": ["08_LEAN/AIM/LongWay/README.md"]
+        },
+        {
+          "id": "record",
+          "title": "The record",
+          "read": ["08_LEAN/AIM/RosettaRecord/README.md"]
+        },
+        {
+          "id": "reviews",
+          "title": "The performance reviews",
+          "read": ["08_LEAN/AIM/Rosetta/ROSETTA_MODEL_PERFORMANCE_REVIEW.md", "08_LEAN/AIM/Rosetta/ROSETTA_MODEL_PERFORMANCE_REVIEW_FABLE.md"]
+        }
+      ]
+    },
     { "id": "id1", "idea": "ID1", "from_guide": "guide/robotic-imagination.md" },
     { "id": "id2", "idea": "ID2", "from_guide": "guide/einstein-von-neumann.md" },
     { "id": "id3", "idea": "ID3", "from_guide": "guide/government-science.md" },

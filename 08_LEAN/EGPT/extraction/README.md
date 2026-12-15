@@ -6,7 +6,7 @@ table extracts classical Mathlib theorems to bit-exact C without
 rewriting the theorems.**
 
 Nine theorems, twelve-realizer walker, one `#extract_to_c` command.
-All emitted C programs compile against `libegpt_num`, built from the engine's integer number crate,
+All emitted C programs compile against `libegpt_num`, a C runtime that is not included in this repository,
 run to `true`, exit 0, and pass `make diff` byte-equivalence.
 
 ---
@@ -55,9 +55,7 @@ Eight have axiom closure `{propext, Classical.choice, Quot.sound}`.
 ## Quick start
 
 ```bash
-# 1. Runtime (FRAQTL; one time):
-cd "$EGPT_NUM"   # the engine's integer number crate
-cargo build --release -p egpt_num
+# 1. Runtime (one time): build `libegpt_num`, a C runtime that is not included in this repository
 
 # 2. Extraction library build (cached oleans if available):
 cd "$EGPT_LEAN"   # the Lean project root
@@ -80,7 +78,6 @@ make diff
 | Repo | Branch | Purpose |
 |---|---|---|
 | the research repository | `feat/extraction-prototype` | Lean-side walker + target theorems + docs |
-| `FRAQTL` | `feat/egpt-num-cffi` | `egpt_num` C ABI runtime (cdylib + header) |
 
 Commit history on `feat/extraction-prototype`:
 
@@ -96,7 +93,7 @@ Commit history on `feat/extraction-prototype`:
 c5c7fe8 Audit + plan docs (Phase 0)
 ```
 
-Phase 0 `egpt_num` FFI runtime lands on FRAQTL as `f4ba38b`.
+Phase 0 is the C runtime, which is not included in this repository.
 
 ---
 
