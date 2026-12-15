@@ -1,0 +1,7 @@
+# The built page: node page/build.mjs writes it from MANIFEST.json, RECORD.json, page/src and Lean/AIM/Rosetta.
+page/dist/
+# The exports and the falsified control: sh Lean/AIM/Rosetta/tools/kernel_check.sh copies them here from the
+# cache folder (25 MB, 9 MB, 9 MB); RECORD.json kernelCheck holds each one's sha256 and size.
+page/kernel/*.ndjson
+# Python's bytecode cache, written when kernel/tools/kc_control.py and tamper.py import explib.py.
+__pycache__/

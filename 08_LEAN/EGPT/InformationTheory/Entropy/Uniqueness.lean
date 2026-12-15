@@ -228,7 +228,7 @@ theorem entropyUniform₀_one
     (hH_axioms : HasRotaEntropyAxioms H) :
     entropyUniform₀ hH_axioms 1 = 0 := by
   have h1_pos : 1 > 0 := Nat.one_pos
-  simp only [entropyUniform₀, dif_pos h1_pos]
+  simp only [entropyUniform₀, dite_eq_left h1_pos]
   simp only [entropyUniform]
   rw [uniformDist_fin_one]
   exact hH_axioms.normalized (fun (_ : Fin 1) => 1) sum_fin_one_eq_one
@@ -252,8 +252,8 @@ theorem entropyUniform₀_mono
   else
     have hn_pos : n > 0 := Nat.pos_of_ne_zero hn_is_zero
     have hn1_pos : n + 1 > 0 := Nat.succ_pos n
-    rw [entropyUniform₀, dif_pos hn_pos,
-        entropyUniform₀, dif_pos hn1_pos]
+    rw [entropyUniform₀, dite_eq_left hn_pos,
+        entropyUniform₀, dite_eq_left hn1_pos]
     let α_n := Fin n
     have h_card_n_pos : 0 < Fintype.card α_n := by
       unfold α_n
@@ -376,9 +376,9 @@ theorem entropyUniform₀_mul
       entropyUniform₀ hH_axioms n +
         entropyUniform₀ hH_axioms m := by
   have hnm_pos : n * m > 0 := Nat.mul_pos hn_pos hm_pos
-  haveI hN_ne_zero : NeZero n := NeZero.of_pos hn_pos
-  haveI hM_ne_zero : NeZero m := NeZero.of_pos hm_pos
-  haveI hNM_ne_zero : NeZero (n * m) := NeZero.of_pos hnm_pos
+  have hN_ne_zero : NeZero n := NeZero.of_pos hn_pos
+  have hM_ne_zero : NeZero m := NeZero.of_pos hm_pos
+  have hNM_ne_zero : NeZero (n * m) := NeZero.of_pos hnm_pos
   let P_n := uniformDist (Fintype.card_fin_pos hn_pos)
   let P_m := uniformDist (Fintype.card_fin_pos hm_pos)
   let P_nm := uniformDist (Fintype.card_fin_pos hnm_pos)
@@ -439,7 +439,7 @@ theorem entropyUniform₀_mul
   have h_sym :
       H U_sigma =
         H (U_sigma ∘ e_final_for_symmetry.symm) := by
-    simpa using
+    exact
       (hH_axioms.symmetry U_sigma sum_U_sigma_is_1
         e_final_for_symmetry.symm).symm
   have : H P_nm = H P_n + H P_m := by
@@ -453,7 +453,7 @@ theorem entropyUniform₀_mul
               P_cond_const_P_m) := by
             simpa [h_dep_pair_dist_eq_U_sigma]
       _ = H P_n + H P_m := h_indep
-  simpa using this
+  exact this
 
 /-! ### Power law -/
 
@@ -722,7 +722,7 @@ private lemma k_from_trap_bounds_real
     constructor
     · by_cases hk0_case : k = 0
       · rw [hk0_case] at h_f0_mono1
-        simp only [if_pos] at h_f0_mono1
+        simp only [ite_eq_left] at h_f0_mono1
         simp only [hk0_case, Nat.cast_zero, zero_div]
         apply div_nonneg
         · exact NNReal.coe_nonneg f0n_nnreal
@@ -1021,12 +1021,12 @@ private lemma H_func_P_cond_sigma_def_eq_entropyUniform₀
   cases h_ai : a_map i with
   | zero =>
       rw [P_cond_sigma_def_core]
-      rw [entropyUniform₀, dif_neg (Nat.not_lt_zero 0)]
+      rw [entropyUniform₀, dite_eq_right (Nat.not_lt_zero 0)]
       rw [h0.apply_to_empty_domain]
   | succ k =>
       rw [P_cond_sigma_def_core]
       have hk_pos : (k.succ) > 0 := Nat.succ_pos k
-      rw [entropyUniform₀, dif_pos hk_pos]
+      rw [entropyUniform₀, dite_eq_left hk_pos]
       rw [entropyUniform]
 
 private lemma sum_P_cond_sigma_def_eq_one_of_pos {n : ℕ}
@@ -1146,7 +1146,7 @@ private lemma H_P_joint_sigma_for_rota_eq_entropyUniform₀
       entropyUniform₀ hH_axioms N_den := by
   rw [P_joint_sigma_is_uniform_for_rota a N_den
     h_sum_a_eq_N hN_den_pos P_rat hP_rat_def]
-  rw [entropyUniform₀, dif_pos hN_den_pos, entropyUniform]
+  rw [entropyUniform₀, dite_eq_left hN_den_pos, entropyUniform]
   let SigmaType := (Σ i : Fin n, Fin (a i))
   let U_sigma_domain_card_pos :
       0 < Fintype.card SigmaType := by
@@ -1472,9 +1472,9 @@ private lemma entropyUniform₀_to_rotaConstant_log
         else C_const * Real.log (a_i_val : ℝ) := by
   rw [hC_def]
   by_cases h_ai_zero : a_i_val = 0
-  · rw [if_pos h_ai_zero]
+  · rw [ite_eq_left h_ai_zero]
     simp [entropyUniform₀, h_ai_zero, NNReal.coe_zero]
-  · rw [if_neg h_ai_zero]
+  · rw [ite_eq_right h_ai_zero]
     have h_ai_pos : a_i_val > 0 :=
       Nat.pos_of_ne_zero h_ai_zero
     rw [(rota_uniqueness_formula hH_axioms).right
@@ -1604,7 +1604,7 @@ theorem H_canonical_uniform_eq_C_shannon
         (entropyUniform₀ hH_axioms k : ℝ) := by
     simp only [p_unif_k, canonicalUniformDist, uniformDist,
       Fintype.card_fin_pos, entropyUniform₀, entropyUniform,
-      dif_pos hk_pos]
+      dite_eq_left hk_pos]
   rw [h_lhs_eq_entropyUniform₀]
   rw [(rota_uniqueness_formula hH_axioms).right k hk_pos]
   rw [shannonEntropy_canonicalUniform k hk_pos]

@@ -254,7 +254,7 @@ without qualification by the sorry-free proof chain.
 cd Lean/EGPT && lake build   # ~2 min, builds everything
 
 # Check axioms:
-echo 'import InformationTheory.Complexity.StandardComplexity
+echo 'import InformationTheory.Traditional.Complexity.StandardComplexity
 #print axioms InformationTheory.P_eq_NP
 #print axioms InformationTheory.P_eq_NP_info
 #print axioms InformationTheory.P_eq_NP_info_standard' > /tmp/check.lean

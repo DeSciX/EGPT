@@ -10,7 +10,7 @@ module
 public import InformationTheory.Complexity.Tableau
 public import InformationTheory.Complexity.UTM
 public import InformationTheory.Complexity.Decomposition
-public import InformationTheory.Entropy.Program
+public import InformationTheory.Transport.Entropy.Program
 
 
 

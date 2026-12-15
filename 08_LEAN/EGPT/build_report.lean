@@ -51,14 +51,62 @@ A clean run (exit code 0) with no `sorry` in the output confirms:
 #print axioms InformationTheory.PrimeAtoms.factorial_information_increment
 
 -- ═══════════════════════════════════════════════════════════════
--- EntropyNumber/RotaEntropy: Rota + Shannon + FTA
+-- EntropyNumber/RotaEntropy: Rota + Shannon
 -- ═══════════════════════════════════════════════════════════════
 #print axioms InformationTheory.rota_all_entropy_scaled_shannon
-#print axioms InformationTheory.fta_via_information
-#print axioms InformationTheory.fta_via_information_C
-#print axioms InformationTheory.fta_via_entropy_bits
+#print axioms InformationTheory.logb_two_factorization
 #print axioms InformationTheory.total_entropy_from_classes_eq_shannon_formula
 #print axioms InformationTheory.entropy_of_fair_coin_is_one_bit
+
+-- ═══════════════════════════════════════════════════════════════
+-- EntropyNumber/LFTA: the log fundamental theorem of arithmetic
+-- ═══════════════════════════════════════════════════════════════
+#print axioms InformationTheory.boseEquivC
+#print axioms InformationTheory.factorListC_perm
+#print axioms InformationTheory.recordEquivFactorization
+#print axioms InformationTheory.boseEquivC_trans_eq
+#print axioms InformationTheory.factorListC_count_eq
+#print axioms InformationTheory.lfta_C
+#print axioms InformationTheory.lfta_real
+#print axioms InformationTheory.fta_via_information
+
+-- ═══════════════════════════════════════════════════════════════
+-- EntropyNumber/ChangeOfBase: the constructive log read, ln 2's series,
+-- and the natural log of a count
+-- ═══════════════════════════════════════════════════════════════
+#print axioms InformationTheory.logb_C_read
+#print axioms InformationTheory.ln2_hasSum
+#print axioms InformationTheory.lnEquiv
+#print axioms InformationTheory.lnEquiv_log_add
+#print axioms InformationTheory.ln_eq_logb_mul_ln2
+
+-- ═══════════════════════════════════════════════════════════════
+-- Isomorphisms/Polynomial/PolynomialRoundTrip: the coefficient–value
+-- crossing and the general round trip of the value representation
+-- ═══════════════════════════════════════════════════════════════
+#print axioms InformationTheory.RoundTrip.crossing
+#print axioms InformationTheory.RoundTrip.fromValueRep_toValueRep
+#print axioms InformationTheory.RoundTrip.fromValueRep_toValueRep_eq
+
+-- ═══════════════════════════════════════════════════════════════
+-- Chain/PrimeCodingTheorem: the prime coder, emissions ≃ EntropyNat; the atoms;
+-- the prime coding theorem as the twin of the prime number theorem
+-- ═══════════════════════════════════════════════════════════════
+#print axioms PrimeCodingTheorem.emissionEquiv
+#print axioms PrimeCodingTheorem.natEquivC
+#print axioms PrimeCodingTheorem.coderEquivEntropyNatC
+#print axioms PrimeCodingTheorem.primeCoderChain
+#print axioms PrimeCodingTheorem.logEquivVec
+#print axioms PrimeCodingTheorem.logEquivVec_log_add
+#print axioms PrimeCodingTheorem.twin_iff
+#print axioms PrimeCodingTheorem.PrimeCodingTheoremEquiv
+
+-- ═══════════════════════════════════════════════════════════════
+-- Chain/GeneratorIsZeta: the primes' normalizer is ζ for real β > 1; ζ is the
+-- generator's one continuation
+-- ═══════════════════════════════════════════════════════════════
+#print axioms GeneratorIsZeta.Generator.Hierarchy.primes_normalizer_eq_zeta
+#print axioms GeneratorIsZeta.generator_is_zeta
 
 -- ═══════════════════════════════════════════════════════════════
 -- Complexity/CNF: CNF encoding & canonical form

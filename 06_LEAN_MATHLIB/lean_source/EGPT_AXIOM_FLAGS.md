@@ -215,7 +215,7 @@ Source: [`InformationTheory/Complexity/PPNP.lean`](InformationTheory/Complexity/
 
 ## Complexity — StandardComplexity: P = NP (Chain 3 — Standard Vocabulary)
 
-Source: [`InformationTheory/Complexity/StandardComplexity.lean`](InformationTheory/Complexity/StandardComplexity.lean)
+Source: [`InformationTheory/Traditional/Complexity/StandardComplexity.lean`](InformationTheory/Traditional/Complexity/StandardComplexity.lean)
 
 | Theorem | No custom axioms | No sorry | No Classical.choice | `propext` | `Quot.sound` |
 |---|:--:|:--:|:--:|:--:|:--:|

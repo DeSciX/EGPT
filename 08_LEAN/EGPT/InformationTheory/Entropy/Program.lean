@@ -7,7 +7,6 @@
 
 module
 
-public import InformationTheory.Entropy.Shannon
 public import InformationTheory.EntropyNumber.Int
 
 
@@ -66,7 +65,7 @@ set_option linter.unusedFintypeInType false
 set_option linter.unusedDecidableInType false
 
 
-open Finset Real
+open Finset
 
 namespace InformationTheory
 
@@ -105,10 +104,6 @@ end Program
 
 /-! ## Type aliases -/
 
-/-- `InformationContentR` is the measure of uncertainty or information
-in a real-valued system, quantified in bits. -/
-abbrev InformationContentR := ℝ
-
 /-- A `ComputationalDescription` is a deterministic set of
 instructions that encodes the outcome of a process.
 Alias for `Program`. -/
@@ -126,7 +121,7 @@ abbrev CanonicalInformation := EntropyInt × ComputerTape
 
 /-- The canonical equivalence `Program ≃ CanonicalInformation`.
 A program *is* its initial state plus its path. -/
-noncomputable def equivProgramToCanonicalInfo :
+def equivProgramToCanonicalInfo :
     Program ≃ CanonicalInformation :=
 {
   toFun := fun prog =>
@@ -167,33 +162,5 @@ theorem exists_program_of_complexity (L : InformationContent) :
   use prog_exists
   simp [Program.complexity, tape_L]
   exact EntropyNat.ofNat_toNat L
-
-/-- **RECT (Rota's Entropy & Computability Theorem):**
-`InformationContentR` implies a `Program`. For any amount of
-information `H`, there exists a program whose complexity (tape
-length) is `⌈H⌉`. -/
-theorem exists_program_of_entropy (H : InformationContentR) :
-    ∃ (prog : ComputationalDescription),
-      prog.complexity = Nat.ceil H := by
-  let L := Nat.ceil H
-  use { current_state := 0, tape := List.replicate L true }
-  simp [Program.complexity]
-  aesop
-
-/-- **IRECT (Inverse RECT):** A `Program` has an equivalent
-`InformationContentR`. Any program of complexity `L` represents a
-single choice from `2^L` equiprobable states, with information
-content `L` bits. -/
-noncomputable def programToEntropy
-    (prog : ComputationalDescription) : InformationContentR :=
-  (prog.complexity : ℝ)
-
-/-- The inverse relationship between IRECT and RECT. -/
-theorem program_entropy_inverse (L : ℕ) :
-    ∃ (prog : ComputationalDescription),
-      programToEntropy prog = (L : ℝ) ∧
-        prog.complexity = L := by
-  use { current_state := 0, tape := List.replicate L true }
-  simp [programToEntropy, Program.complexity]
 
 end InformationTheory

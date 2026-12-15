@@ -1,0 +1,50 @@
+{
+ "Built:Built.dimShape": {
+  "kind": "formatter",
+  "reason": "it recurses on a dimension and returns a text (`Rosetta/Built.lean::Built.dimShape`)"
+ },
+ "Built:Built.familyShape": {
+  "kind": "formatter",
+  "reason": "it recurses on a join's family and returns a text (`Rosetta/Built.lean::Built.familyShape`)"
+ },
+ "Built:Built.shape": {
+  "kind": "formatter",
+  "reason": "it recurses on the author's object and returns a text (`Rosetta/Built.lean::Built.shape`, whose type ends in `Tex K Empty`)"
+ },
+ "FormCheck:texReads": {
+  "kind": "a check of the build",
+  "reason": "a `partial def` of the form check: it walks a text and an expression (`Rosetta/FormCheck.lean::texReads`)"
+ },
+ "FormCheck:texRefers": {
+  "kind": "a check of the build",
+  "reason": "a `partial def` of the form check: it walks a text (`Rosetta/FormCheck.lean::texRefers`)"
+ },
+ "Interface:Source.Interface": {
+  "kind": "a contract's hypothesis: a statement, not a construction",
+  "reason": "its constructor and the constants the compiler made for it take every contract as an argument, the contract `onlyOneEquiv` among them (`Rosetta/Interface.lean::Source.Interface`)"
+ },
+ "Interface:Source.Interface.onlyOneEquiv": {
+  "kind": "a contract's hypothesis: a statement, not a construction",
+  "reason": "the contract assumes of a map of every row to itself that it sends each half of the row of `n + 1` folds to the matching half of the row of `n` folds; it builds nothing by the step (`Rosetta/Interface.lean::Source.Interface`, the field `onlyOneEquiv`)"
+ },
+ "Source:Source.Member.stmt": {
+  "kind": "a contract's hypothesis: a statement, not a construction",
+  "reason": "its case `.onlyOneEquiv` is `type_of%` of the implementation's contract `onlyOneEquiv`: the same statement (`Rosetta/Source.lean::Source.Member.stmt`)"
+ },
+ "Text:Tex": {
+  "kind": "compiler",
+  "reason": "the one constant under it that steps is `Tex._sizeOf_1`, which the compiler made; the type as written states no step (`Rosetta/Text.lean::Tex`)"
+ },
+ "Text:Tex.isForm": {
+  "kind": "formatter",
+  "reason": "it recurses on a text and returns whether the text holds a free name or a constant owed (`Rosetta/Text.lean::isForm`)"
+ },
+ "Text:Tex.owes": {
+  "kind": "formatter",
+  "reason": "it recurses on a text and returns the constants the text owes (`Rosetta/Text.lean::owes`)"
+ },
+ "Text:Tex.render": {
+  "kind": "formatter",
+  "reason": "it recurses on a text and returns the string printed (`Rosetta/Text.lean::render`)"
+ }
+}

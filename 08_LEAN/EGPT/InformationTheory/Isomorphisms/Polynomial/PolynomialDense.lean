@@ -6,7 +6,7 @@
 
 /- PolynomialDense — coefficient-list rational polynomials over `EntropyRat`.
 
-Mirrors `EGPTPolynomial.js` (FRAQTL repo / EGPTMath) using the same canonical
+Mirrors `EGPTPolynomial.js` (EGPTMath) using the same canonical
 `(sign, num, den)` triple substrate the rest of the InformationTheory tree
 uses. Built-for-extraction: every operation is a plain `def`, never
 `noncomputable`; the JS-fixture round-trips close by `decide` on the

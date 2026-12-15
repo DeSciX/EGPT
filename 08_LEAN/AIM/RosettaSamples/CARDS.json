@@ -1,0 +1,342 @@
+{
+ "about": "The showcase's cards for the samples that ship with Rosetta: what the page must hold for each. The framework's cards are `Lean/AIM/RosettaShowcase/MANIFEST.json`, and the page's front is `Lean/AIM/RosettaShowcase/FRONT.json`. In a card's `lean` list a file is named from this package's library folder, `Lean/AIM/RosettaSamples/RosettaSamples`, without `.lean`.",
+ "sections": [
+  {
+   "id": "rh",
+   "title": "Whole-number RH: the stone's own statement"
+  },
+  {
+   "id": "napier",
+   "title": "Napier: one Equiv, read both ways"
+  },
+  {
+   "id": "planck",
+   "title": "Planck's law: two lexicons on one stone"
+  }
+ ],
+ "slots": [
+  {
+   "id": "rh.law",
+   "section": "rh",
+   "title": "Whole-number RH is three members of the source, and it is proved by one call",
+   "need": "At every total: the statements of three members of the source, together; its proof is the source at that total.",
+   "lean": [
+    [
+     "WholeNumberRH",
+     "law"
+    ],
+    [
+     "WholeNumberRH",
+     "RiemannHypothesisWN"
+    ],
+    [
+     "WholeNumberRH",
+     "riemannHypothesisWN_proved"
+    ]
+   ],
+   "law": "RosettaSamples.WholeNumberRH.law",
+   "accept": [
+    "a law that is its list of members (`sh Lean/AIM/RosettaSamples/tools/build.sh` names it on its line that opens with `law check:` and lists the laws after `typed:`)",
+    "axioms `propext` and `Quot.sound` only (`sh Lean/AIM/RosettaSamples/tools/acceptance.sh`, the acceptance's clause PROVED)",
+    "the proof is one call (`sh Lean/AIM/RosettaSamples/tools/acceptance.sh`, the acceptance's clause ONE CALL)"
+   ],
+   "plain": "The statement is what the budget says about itself, so proving it is naming the budget.",
+   "frame": "A law that lists three members; the statement is the members' statements at every total; a one-call capstone."
+  },
+  {
+   "id": "rh.primes",
+   "section": "rh",
+   "title": "The prime factors on the prime classes: one list, the multichoose's row",
+   "need": "On a total of 2^y events, the list of the prime factors on the prime classes is the row of the multichoose at y (the member primeFactorsPerClass). How many prime classes is the list's length, and how many prime factors is its sum.",
+   "lean": [
+    [
+     "../../Rosetta/Rosetta/Source",
+     "Source.Member"
+    ],
+    [
+     "../../Rosetta/Rosetta/Interface",
+     "Source.Interface"
+    ],
+    [
+     "../../Rosetta/Rosetta/Interface",
+     "primeClass"
+    ],
+    [
+     "../../Rosetta/Rosetta/Interface",
+     "primeFactors"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Basics",
+     "multichooseRow"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Entropy",
+     "multichooseRow_log2"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Boxes",
+     "rowBox"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Boxes",
+     "rowAddresses"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Boxes",
+     "rowTotal"
+    ]
+   ],
+   "accept": [
+    "the statement is an equality of lists, at the total (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`, the contract `primeFactorsPerClass_spec`)",
+    "The distribution sums to the total (`Lean/AIM/Rosetta/Rosetta/Foundation/Boxes.lean::rowTotal`, `Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeFactorsPerClass_units`)."
+   ],
+   "plain": "The number of prime factors on each prime class comes from the same distribution. Its sum is the total (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeFactorsPerClass_units`).",
+   "frame": "The source's member primeFactorsPerClass; the two counts derived from the one list."
+  },
+  {
+   "id": "rh.covariance",
+   "section": "rh",
+   "title": "The prime class index and its complement",
+   "need": "For the prime class at index i, use its number of prime factors as the weight. The covariance of i and information minus i is minus the variance of i, cleared of denominators (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`).",
+   "lean": [
+    [
+     "../../Rosetta/Rosetta/Source",
+     "Source.Member"
+    ],
+    [
+     "../../Rosetta/Rosetta/Interface",
+     "Source.Interface"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Board",
+     "covariance_is_minus_variance"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Board",
+     "ofRow"
+    ]
+   ],
+   "accept": [
+    "The reading is the prime class index. Its complement is the total’s information minus that index (`Lean/AIM/Rosetta/Rosetta/Foundation/Board.lean::ofRow`, `Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`)."
+   ],
+   "plain": "Two prime classes with equal weights retain distinct indices before casting (`Lean/AIM/Rosetta/Rosetta/Foundation/Board.lean::ofRow`).",
+   "frame": "The source's members information and primeClassAndFactorCovariance, over any commutative ring."
+  },
+  {
+   "id": "rh.lexicon",
+   "section": "rh",
+   "title": "The statement's lexicon: every term produced",
+   "need": "The whole-number script prints, on its stone at one dimension of ten folds: N = 2^{10}, b = 10 c(2), F = \\sum(f). These are the stone's forms in the symbols the statement is read in; every term is produced.",
+   "lean": [
+    [
+     "WholeNumberRH",
+     "wholeNumbers"
+    ],
+    [
+     "WholeNumberRH",
+     "WholeNumbers"
+    ],
+    [
+     "WholeNumberRH",
+     "wholeNumbersStone"
+    ]
+   ],
+   "accept": [
+    "the count of this script's lines on the unpaid list is `grep -c \"Whole-number RH\" Lean/AIM/RosettaSamples/OWED.txt`"
+   ],
+   "plain": "The statement's own symbols are just another set of names for the three readings.",
+   "frame": "A script of the stone's forms and one class derived from the stone."
+  },
+  {
+   "id": "rh.mathlib",
+   "section": "rh",
+   "title": "Open: the Riemann hypothesis as Lean's mathematics library states it (`Lean/AIM/RosettaSamples/README.md`, \"Whole-number RH\")",
+   "need": "Open (`Lean/AIM/RosettaSamples/README.md`, \"Whole-number RH\", lists it as work). Intended: RiemannHypothesisWN → RiemannHypothesis, compiled with nothing assumed.",
+   "intended": "A statement that carries the whole-number statement to Mathlib's `RiemannHypothesis`. The command that reads the two packages for that name: `grep -rnw RiemannHypothesis Lean/AIM/Rosetta/Rosetta Lean/AIM/RosettaSamples/RosettaSamples`.",
+   "lean": [],
+   "accept": [
+    "Open (`Lean/AIM/RosettaSamples/README.md`, \"Whole-number RH\", lists it as work): to compile with nothing assumed, recompiled by the maintainer",
+    "Open (`Lean/AIM/RosettaSamples/README.md`, \"Whole-number RH\", lists it as work): to be reported as compiled only then"
+   ],
+   "plain": "Open. Whether the whole-number statement gives the famous one is listed as work in `Lean/AIM/RosettaSamples/README.md`, under \"Whole-number RH\".",
+   "frame": "Open. The two packages' import gates: `python3 Lean/AIM/Rosetta/tools/import_gate.py Lean/AIM/Rosetta --skip web` and `python3 Lean/AIM/Rosetta/tools/import_gate.py Lean/AIM/RosettaSamples --may-import Rosetta`."
+  },
+  {
+   "id": "napier.counts",
+   "section": "napier",
+   "title": "From the count: each object written from the flip by the join",
+   "need": "The author writes the count as the flip along the budget's folds, the stream as a flip at each thing of the count, and the top form as the count beside the stream. The script prints, at one dimension of ten folds: count = 2^{10}, stream = 2^{count}, top form = count stream.",
+   "lean": [
+    [
+     "../../Rosetta/Rosetta/Foundation/Objects",
+     "Obj"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Objects",
+     "Family"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Objects",
+     "Dim"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Objects",
+     "Obj.space"
+    ],
+    [
+     "../../Rosetta/Rosetta/Built",
+     "form"
+    ],
+    [
+     "NapierFromCounts",
+     "built"
+    ],
+    [
+     "NapierFromCounts",
+     "counts"
+    ],
+    [
+     "NapierFromCounts",
+     "stone"
+    ]
+   ],
+   "law": "RosettaSamples.NapierFromCounts.built",
+   "accept": [
+    "a law declared by its constructions (`sh Lean/AIM/RosettaSamples/tools/build.sh` names it on its line that opens with `law check:` and lists the laws after `typed:`)",
+    "every word produced: the count of this script's lines on the unpaid list is `grep -c \"Napier, from the count\" Lean/AIM/RosettaSamples/OWED.txt`"
+   ],
+   "plain": "Say how each thing is joined from coin flips, and the sizes and the formulas come out by themselves.",
+   "frame": "A law declared by its constructions; its forms are produced."
+  },
+  {
+   "id": "napier.topForm",
+   "section": "napier",
+   "title": "From the top form: the object of the kind `.complex`, with its count and its stream",
+   "need": "The law starts at the top form, the object of the kind `.complex`, with its count and its stream, the objects of the kinds `.nat` and `.real`. The script prints, at one dimension of ten folds: q = m w, m = 2^{10}, w = 2^{m}.",
+   "lean": [
+    [
+     "../../Rosetta/Rosetta/Foundation/Objects",
+     "Obj.ofKind"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Ladder",
+     "toSegment"
+    ],
+    [
+     "NapierFromTopForm",
+     "built"
+    ],
+    [
+     "NapierFromTopForm",
+     "topForm"
+    ],
+    [
+     "NapierFromTopForm",
+     "stone"
+    ]
+   ],
+   "law": "RosettaSamples.NapierFromTopForm.built",
+   "accept": [
+    "a law declared by its constructions (`sh Lean/AIM/RosettaSamples/tools/build.sh` names it on its line that opens with `law check:` and lists the laws after `typed:`)",
+    "every word produced: the count of this script's lines on the unpaid list is `grep -c \"Napier, from the top form\" Lean/AIM/RosettaSamples/OWED.txt`"
+   ],
+   "plain": "Start from the finished thing: the top form, with the count and the stream it is made of.",
+   "frame": "A law declared by its constructions, each word the object of a kind of number; its map is the fold at the top form's space."
+  },
+  {
+   "id": "napier.same",
+   "section": "napier",
+   "title": "Two laws whose objects are one object",
+   "need": "Four statements, one call each. The two laws' objects are one object, word for word. A cell of the row of the first law's top form's folds, folded by the first law's map and unfolded by the second's, is that cell; a thing of the second law's top form, unfolded by the second law's map and folded by the first's, is that thing. The member onlyOneEquiv is read once without a budget (RosettaSamples/NapierSame.lean::onlyOneEquiv; Rosetta.Source.Member.holds).",
+   "lean": [
+    [
+     "NapierSame",
+     "oneObject"
+    ],
+    [
+     "NapierSame",
+     "unfoldedThenFolded"
+    ],
+    [
+     "NapierSame",
+     "foldedThenUnfolded"
+    ],
+    [
+     "NapierSame",
+     "onlyOneEquiv"
+    ],
+    [
+     "NapierSame",
+     "law"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Basics",
+     "symm_apply_apply"
+    ],
+    [
+     "../../Rosetta/Rosetta/Foundation/Basics",
+     "apply_symm_apply"
+    ]
+   ],
+   "accept": [
+    "each capstone is one call, and each round trip's statement names both laws (`sh Lean/AIM/RosettaSamples/tools/acceptance.sh`, the acceptance's clauses ONE CALL and BOTH)",
+    "a cell of the row of the first law's stream's folds is refused, and so is a thing of a top form built in the other order (`sh Lean/AIM/RosettaSamples/tools/acceptance.sh`, its two lines that open with `control`; the files are `Lean/AIM/RosettaSamples/controls/foldedThenUnfolded_first_laws_stream.lean` and `Lean/AIM/RosettaSamples/controls/unfoldedThenFolded_top_form_other_way.lean`)"
+   ],
+   "plain": "Going up from the count and coming down from the top form are one fold, read both ways.",
+   "frame": "One list of objects, the fold's Equiv with its two round trips, one member."
+  },
+  {
+   "id": "planck.station",
+   "section": "planck",
+   "title": "The bus station's lexicon produces every term",
+   "need": "The station's script prints, on its stone at one dimension of ten folds: temperature = 2^{10}, entropy = 10 price(2), quanta in the station = sum over the bus lines(tickets on a bus line).",
+   "lean": [
+    [
+     "Planck",
+     "station"
+    ],
+    [
+     "Planck",
+     "BlackbodyStation"
+    ],
+    [
+     "Planck",
+     "blackbodyStationStone"
+    ]
+   ],
+   "accept": [
+    "every term produced: the count of the station's lines on the unpaid list is `grep -c \"bus station\" Lean/AIM/RosettaSamples/OWED.txt`"
+   ],
+   "plain": "The bus station says the three readings in plain words, exactly.",
+   "frame": "A script of the stone's forms, its class and the class's one object."
+  },
+  {
+   "id": "planck.textbook",
+   "section": "planck",
+   "title": "Owed: the textbook's three lines, typed today (`Lean/AIM/RosettaSamples/OWED.txt`)",
+   "need": "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it). Intended: 1/T = dS/dU, S = k ln W and the textbook's line for N, 1/(e^{hf/kT} − 1), each shown to add up to its term's reading, so that the unpaid list is empty.",
+   "intended": "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it). For each typed line, the exchange between its shape and the stone's form, so the script says the word as produced.",
+   "lean": [],
+   "accept": [
+    "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it): the gate's unpaid list is to be empty",
+    "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it): a text typed by hand is listed, and is to be called exact by nobody"
+   ],
+   "plain": "Owed. The textbook's own lines for T, for S and for N are typed by hand and on the unpaid list: `Lean/AIM/RosettaSamples/OWED.txt`, its three lines that open with `typed:`.",
+   "frame": "Open. Today the three are typed and the gate lists them, with the constants k, h and e they owe (`Lean/AIM/RosettaSamples/OWED.txt`)."
+  },
+  {
+   "id": "planck.function",
+   "section": "planck",
+   "title": "Owed: the textbook's law as its author's own function (`Lean/AIM/RosettaSamples/OWED.txt`)",
+   "need": "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it). Intended: the textbook's law ρ(f, T), with its arrangements W and its constants, written as a function whose objects add up to one of the three readings of the entropy id.",
+   "intended": "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it). A structure a script supplies: its objects, and a field proving they add up to the budget.",
+   "lean": [],
+   "accept": [
+    "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it): the constants are to be objects supplied with a proof that they sum to the budget and respect its folds",
+    "Owed (`Lean/AIM/RosettaSamples/OWED.txt` lists it): each constant is to be an object supplied, with its allocation"
+   ],
+   "plain": "Owed. The constants of the famous formula are written and not allocated: `Lean/AIM/RosettaSamples/OWED.txt`, its two lines that open with `owed:`. Writing the formula as a function whose parts add up to the budget is work.",
+   "frame": "Owed. Work: the author's own function is to be written; what its typed lines owe today is `Lean/AIM/RosettaSamples/OWED.txt`."
+  }
+ ]
+}

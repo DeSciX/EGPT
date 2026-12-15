@@ -23,7 +23,7 @@ Expr that misses.
 
 ## Completed
 
-### Phase 0 — runtime (FRAQTL `feat/egpt-num-cffi`, `f4ba38b`)
+### Phase 0 — runtime (not included in this repository)
 
 `egpt_num` C ABI shim + `exp_gt_2.c` lighthouse demo. Bit-exact BigInt
 rationals, JS-parity-tested.

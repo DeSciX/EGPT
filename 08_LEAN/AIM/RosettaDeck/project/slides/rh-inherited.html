@@ -1,0 +1,13 @@
+<section id="rh-inherited" data-transition="fade">
+<p class="eyebrow">The whole-number RH example</p>
+<h2>The source already owns the guarantees</h2>
+<p class="lead">Like a class using its parent's methods, the theorem names the source properties it needs and reads them at the same budget.</p>
+<table class="tablet big"><tr><th>Question about the station</th><th>Inherited contract</th></tr>
+<tr><td>How much information does the total carry?</td><td><code>information</code></td></tr>
+<tr><td>How are the factors distributed over the classes?</td><td><code>primeFactorsPerClass</code></td></tr>
+<tr><td>How do the two readings balance on that board?</td><td><code>primeClassAndFactorCovariance</code></td></tr></table>
+<pre class="code rh-proof">theorem riemannHypothesisWN_proved : RiemannHypothesisWN :=
+  fun t =&gt; @Source.Law.membersHold law t {}</pre>
+<p class="lead after">For every budget <code>t</code>, Lean checks the call to the existing owner. The application does not rebuild the distribution or its proof.</p>
+<aside>Verbatim theorem from Lean/AIM/RosettaSamples/RosettaSamples/WholeNumberRH.lean. law.members = [.information,.primeFactorsPerClass,.primeClassAndFactorCovariance]; RiemannHypothesisWN = ∀ t, law.MembersStmt t. The covariance contract is covariance(factors, classes) = −variance(factors), with denominators cleared. This is actual Lean source, not pseudocode or a compiler running in this browser.</aside>
+</section>

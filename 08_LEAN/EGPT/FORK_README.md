@@ -106,7 +106,7 @@ distributions (each `= C · Shannon`).
 
 ### Chain 3 — Standard Complexity (`P_eq_NP_info_standard`)
 
-- **File:** `Mathlib/InformationTheory/Complexity/StandardComplexity.lean`
+- **File:** `Mathlib/InformationTheory/Traditional/Complexity/StandardComplexity.lean`
 - **Axioms:** `propext`, `Quot.sound`
 - **Construction:** Restates Chain 1 using `Language := Set (List Bool)` and
   traditional polynomial-time decision / certificate-bound predicates.

@@ -1,0 +1,6 @@
+<section id="regroup" data-transition="fade">
+<p class="eyebrow">Try it · transport and return</p>
+<h2>Follow one thing through both views</h2>
+<div class="controls"><label>Choose a cell <input id="cell-choice" type="range" min="0" max="15" value="11"></label><span id="cell-number">11</span></div><div class="cards"><div class="card"><h3>4 × 4 view</h3><div id="square-view" class="square-grid"></div></div><div class="card"><h3>One row</h3><div id="row-view" class="row-grid"></div></div></div><p id="roundtrip-result" class="lead after" aria-live="polite"></p>
+<aside>Finite display map uses cell = 4*x+y and its inverse to illustrate the existing transport example. General contracts: Space.infoTransportIsIdentity, Equiv.apply_symm_apply, Equiv.symm_apply_apply. JavaScript checks this illustration; Lean proves its cited general identities.</aside>
+</section>

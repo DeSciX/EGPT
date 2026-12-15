@@ -5,14 +5,14 @@
 # libegpt_num, runs the binary, and byte-compares stdout to expected.
 #
 # Prereqs:
-#   - FRAQTL with feat/egpt-num-cffi merged. Set EGPT_NUM to the
-#     directory of the engine's integer number crate:
+#   - libegpt_num, a C runtime that is not included in this repository.
+#     Set EGPT_NUM to its source directory:
 #     `make EGPT_NUM=/abs/path/to/egpt_num`.
-#   - `cargo build --release -p egpt_num` (or `make runtime`).
+#   - a built libegpt_num (`make runtime` builds it from EGPT_NUM).
 #   - `lake build InformationTheory.EntropyNumber.ContinuumHypothesis`
 #     (or `make extract` — regenerates all extracted.c files).
 
-EGPT_NUM    ?= $(error set EGPT_NUM to the directory of the engine's integer number crate)
+EGPT_NUM    ?= $(error set EGPT_NUM to the source directory of the libegpt_num runtime)
 RUST_TARGET  = $(abspath $(EGPT_NUM)/../../target/release)
 INCLUDE_DIR  = $(EGPT_NUM)/include
 LEAN_ROOT   := $(abspath ../..)

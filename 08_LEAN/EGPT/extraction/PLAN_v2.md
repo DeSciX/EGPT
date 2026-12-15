@@ -169,7 +169,7 @@ The detail for each completed phase is in PLAN.md and the prototype
 directory; only the running tally is here.
 
 **Phase 0 — runtime substrate.** ✅
-`egpt_num` C ABI shim on FRAQTL `feat/egpt-num-cffi` (`f4ba38b`).
+`egpt_num` C ABI shim (a C runtime that is not included in this repository).
 Bit-exact BigInt rationals, JS-parity tested. 50+ FFI symbols
 (`egpt_from_i64`, `egpt_add`, `egpt_sub`, `egpt_mul`, `egpt_div`,
 `egpt_cmp`, `egpt_free`, etc.).
@@ -799,8 +799,8 @@ coordination):
 
 External:
 
-- the engine's integer number crate (`egpt_num`)
-  — runtime ABI (`feat/egpt-num-cffi`)
+- `libegpt_num`, a C runtime that is not included in this repository
+  — runtime ABI
 
 ---
 

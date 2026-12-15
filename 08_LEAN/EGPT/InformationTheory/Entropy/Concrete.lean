@@ -164,7 +164,6 @@ theorem shannonEntropyNNReal_zeroInvariant :
     intro n p_orig hp_sum_1
     simp only [shannonEntropyNNReal]
     congr 1
-    dsimp only
     simp only [shannonEntropy]
     rw [Fin.sum_univ_castSucc]
     have h_last_term_zero :
@@ -172,14 +171,14 @@ theorem shannonEntropyNNReal_zeroInvariant :
           (Fin.last n).val < n then
             p_orig (Fin.castLT (Fin.last n) h_lt)
           else 0) = 0 := by
-      simp only [Fin.val_last, lt_irrefl, dif_neg,
+      simp only [Fin.val_last, lt_irrefl, dite_eq_right,
         not_false_iff, NNReal.coe_zero,
         Real.negMulLog_zero]
     rw [h_last_term_zero, add_zero]
     apply Finset.sum_congr rfl
     intro i _
     have h_cond_true : i.castSucc.val < n := i.is_lt
-    rw [dif_pos h_cond_true]
+    rw [dite_eq_left h_cond_true]
     rw [Fin.castLT_castSucc]⟩
 
 set_option linter.flexible false in
@@ -194,7 +193,7 @@ theorem shannonEntropyNNReal_continuous :
       apply continuous_finsetSum (Finset.univ : Finset α)
       intro i _
       exact Real.continuous_negMulLog.comp
-        (continuous_subtype_val.comp (continuous_apply i))
+        (continuous_subtypeVal.comp (continuous_apply i))
     rw [Metric.continuous_iff] at h_cont
     specialize h_cont p_center ε hε_pos
     rcases h_cont with ⟨δ, hδ_pos, h_ball⟩
@@ -625,7 +624,7 @@ lemma shannonEntropy_le_log_card
       exact False.elim (h_empty.false i)
     rw [h_zero_sum] at hp_sum
     exact zero_ne_one hp_sum
-  · haveI : Nonempty α := not_isEmpty_iff.mp h_empty
+  · have : Nonempty α := not_isEmpty_iff.mp h_empty
     have h :
         0 ≤ Real.log (Fintype.card α) -
           shannonEntropy p := by

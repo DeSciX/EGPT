@@ -1,6 +1,6 @@
 # The setup of EGPT-Evidence — the missing corpus
 
-How the library is arranged, as its site presents it: 12 shelves, 2 reading lists, 7 reasons a reader is here (each with its own short list), 18 folders, 3 books, and the journal. This page is written by the site build (`npm run build:site`) from `site-src/`; edit those files, never this one.
+How the library is arranged, as its site presents it: 13 shelves, 3 reading lists, 7 reasons a reader is here (each with its own short list), 18 folders, 4 books, and the journal. This page is written by the site build (`npm run build:site`) from `site-src/`; edit those files, never this one.
 
 A path marked (PDF), (DOCX), (HTML), (PNG) or (JPG) is held in the library and read on the site; the knowledge base holds the text files only.
 
@@ -18,7 +18,7 @@ Its question: Are you the Singularity?
   - Asked to Claude: Are You The Singularity?: `12_SINGULARITY/Claude/Cowork_Session_10.01.2026.html` (HTML)
   - Avert the Singularity: `guide/avert-the-singularity.md`
   - The Barrier of Meaning: `04_ROTA/The_Barrier_of_Meaning_Rota.md`
-- Books: Asked to ChatGPT: Are You The Singularity? (`book:chatgpt`); Asked to Claude: Are You The Singularity? (`book:claude-session`)
+- Books: Asked to ChatGPT: Are You The Singularity? (`book:chatgpt`); Asked to Claude: Are You The Singularity? (`book:claude-session`); Asked to Codex (Astra), from 28 October 2026 (`book:codex-session`)
 - Reading lists: Read this first; Avert the Singularity
 - Folders: The machine's own account (`12_SINGULARITY/`)
 
@@ -31,6 +31,7 @@ Its question: Is EGPT the theory they were looking for?
 - Start with:
   - Electronic Graph Paper Theory Backstory: A New Physics & Mathematics: `00_OUTPUTS/EGPT_Backstory.md`
   - 10_PAPERS — the papers: `10_PAPERS/README.md`
+  - The AIM model: AI decode as a Travelling Mailman problem: `www/aim_model.html` (HTML)
   - 11_PATENT — the patent application, as published: `11_PATENT/README.md`
 - Folders: The papers (`10_PAPERS/`); The patent (`11_PATENT/`); The reports (`00_OUTPUTS/`)
 
@@ -45,7 +46,21 @@ Three proof chains the Lean kernel checks, and the debate that tested them.
   - Lean Zulip — "Request for Feedback: Lean 4 Proof related to P=NP": `06_LEAN_MATHLIB/lean-zulip-2025-04-request-for-feedback-p-eq-np.md`
 - Folders: The Lean source (`08_LEAN/`); The 18.313x debate (`09_DEBATE/`); Lean and Mathlib (`06_LEAN_MATHLIB/`)
 
-### 4. Quantum computing
+### 4. Rosetta: the Champollion method
+
+A Lean library that reads a law as a translation: the guide, the deck, the long way and the record.
+
+- Start with:
+  - Rosetta: `08_LEAN/AIM/Rosetta/README.md`
+  - Rosetta: the working guide: `08_LEAN/AIM/Rosetta/GUIDE.md`
+  - Rosetta: the playbook: `08_LEAN/AIM/Rosetta/PLAYBOOK.md`
+  - The Champollion Method: `08_LEAN/AIM/RosettaDeck/index.html` (HTML)
+  - Blackbody Bus Station: `www/BlackbodyBusStation/index.html` (HTML)
+  - LongWay: `08_LEAN/AIM/LongWay/README.md`
+- Reading lists: Rosetta: the Champollion method
+- Folders: The Lean source (`08_LEAN/`)
+
+### 5. Quantum computing
 
 Impossible things, running: the double slit, a sun, a blackbody, a half-adder, live in your tab.
 
@@ -54,7 +69,7 @@ Impossible things, running: the double slit, a sun, a blackbody, a half-adder, l
   - The Circuit SAT whitepaper: `10_PAPERS/egpt_circuit_sat/paper/egpt_circuit_sat_whitepaper.pdf` (PDF)
 - Outside the library: FRQTL, in your browser, https://egpt-frqtl.descix.net (The quantum computer the papers describe, running.)
 
-### 5. Los Alamos
+### 6. Los Alamos
 
 Government science versus academia: the trial record, the report, the interview.
 
@@ -70,7 +85,7 @@ Its question: Were the scientific leads of Los Alamos National Laboratory secret
 - Reading lists: Government science
 - Folders: The trial record (`01_TRIAL/`); The reports (`00_OUTPUTS/`)
 
-### 6. Von Neumann, Ulam, Rota
+### 7. Von Neumann, Ulam, Rota
 
 In their own words: the memorial, the letters, the lectures.
 
@@ -84,19 +99,20 @@ Its question: Did von Neumann believe half of mathematics was wrong?
   - Gian-Carlo Rota: curriculum vitae, extended from the primary sources: `04_ROTA/Rota_CV_Extended.md`
 - Folders: Von Neumann (`02_VON_NEUMANN/`); Ulam (`03_ULAM/`); Rota (`04_ROTA/`)
 
-### 7. The mathematics
+### 8. The mathematics
 
 18.313x: Rota's probability course reopened, eleven sessions, each a question.
 
 - Start with:
   - 18.313x: The Constructive Proof: `09_DEBATE/COURSE_PLAN.md`
+  - Floating Point Erosion Visualizer: `www/GPUHeatDeath.html` (HTML)
   - Rota's Entropy Theorem, written up: `04_ROTA/entropy_theorem/Rota_Entropy_Theorem_Original_Proof.pdf` (PDF)
   - Index — Introduction to Probability and Random Processes: `04_ROTA/manuscript_1992/Index.md`
   - Guidi's notes of 18.313, Spring 1998: `04_ROTA/Guidi_Notes_Rota_Probability_18313_Spring1998.pdf` (PDF)
 - Reading lists: 18.313x: The Constructive Proof
 - Folders: The 18.313x debate (`09_DEBATE/`); Rota (`04_ROTA/`)
 
-### 8. The physics
+### 9. The physics
 
 Einstein and von Neumann instead of Bohr and Gödel.
 
@@ -111,7 +127,7 @@ Its question: Did Einstein believe modern physics was flawed?
 - Reading lists: Einstein and von Neumann
 - Folders: Von Neumann (`02_VON_NEUMANN/`); The papers (`10_PAPERS/`)
 
-### 9. Robotic imagination
+### 10. Robotic imagination
 
 Maxi, and crossing the barrier of meaning.
 
@@ -123,7 +139,7 @@ Maxi, and crossing the barrier of meaning.
 - Reading lists: Robotic imagination
 - Folders: What Maxi is raised on (`13_MAXI/`)
 
-### 10. Decentralized science
+### 11. Decentralized science
 
 Giving open source an economic model and rewarding creators.
 
@@ -137,7 +153,7 @@ Giving open source an economic model and rewarding creators.
 - Outside the library: Courant Group, https://egpt-courantgroup.descix.net (Commercial licensing.)
 - Outside the library: DeSciX, https://descix.net (The platform the tokens trade on.)
 
-### 11. Get involved
+### 12. Get involved
 
 Where the work is and how to join it.
 
@@ -149,7 +165,7 @@ Where the work is and how to join it.
 - Reading lists: Get involved
 - Folders: The letters (`07_LETTERS/`)
 
-### 12. The record
+### 13. The record
 
 Every source, every quotation, every hash: how to check the files.
 
@@ -240,6 +256,30 @@ Drawn from 18.313x: The Constructive Proof: `09_DEBATE/COURSE_PLAN.md`.
    - P=NP Debate — Accumulated State: `09_DEBATE/DEBATE_STATE.md`
    - P = NP: Three Proof Chains: `08_LEAN/PROOF_CHAINS.md`
 
+### Rosetta: the Champollion method
+
+The Rosetta library in Lean: the guide and the playbook, the showcase and the deck, the long way, the record of how it was built, and two reviews of the model that built it.
+
+Drawn from Rosetta: `08_LEAN/AIM/Rosetta/README.md`.
+
+1. **The library**
+   - Rosetta: `08_LEAN/AIM/Rosetta/README.md`
+   - Rosetta: the working guide: `08_LEAN/AIM/Rosetta/GUIDE.md`
+   - Rosetta: the playbook: `08_LEAN/AIM/Rosetta/PLAYBOOK.md`
+2. **The showcase**
+   - RosettaShowcase: `08_LEAN/AIM/RosettaShowcase/README.md`
+3. **The deck**
+   - The Champollion Method: `08_LEAN/AIM/RosettaDeck/index.html` (HTML)
+4. **The Black-Body Bus Station**
+   - Blackbody Bus Station: `www/BlackbodyBusStation/index.html` (HTML)
+5. **The long way**
+   - LongWay: `08_LEAN/AIM/LongWay/README.md`
+6. **The record**
+   - How Rosetta was made: the record: `08_LEAN/AIM/RosettaRecord/README.md`
+7. **The performance reviews**
+   - Did Anthropic deliberately degrade Fable’s performance on Rosetta?: `08_LEAN/AIM/Rosetta/ROSETTA_MODEL_PERFORMANCE_REVIEW.md`
+   - On deliberate sabotage: the assessment of the model under review: `08_LEAN/AIM/Rosetta/ROSETTA_MODEL_PERFORMANCE_REVIEW_FABLE.md`
+
 ## You are here to…
 
 Each reason has a guide page; its short list is that page followed by the documents it links, in its order.
@@ -266,7 +306,7 @@ You are here to learn the math and physics of Einstein and von Neumann instead o
 6. **08_LEAN — the Lean source**: `08_LEAN/README.md`
 7. **SetRFL**: `08_LEAN/EGPT/InformationTheory/Complexity/SetRFL.lean`
 8. **PPNP.lean**: `08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean`
-9. **StandardComplexity**: `08_LEAN/EGPT/InformationTheory/Complexity/StandardComplexity.lean`
+9. **StandardComplexity**: `08_LEAN/EGPT/InformationTheory/Traditional/Complexity/StandardComplexity.lean`
 10. **Maxi's bedtime stories**: `13_MAXI/bedtime_stories/README.md`
 11. **10_PAPERS — the papers**: `10_PAPERS/README.md`
 
@@ -359,18 +399,20 @@ What if the very foundations of modern mathematics, physics, and computation are
 
 ### The machine's own account (`12_SINGULARITY/`)
 
-The September 2026 conversations with GPT-5.6 Sol, as shared.
+The ChatGPT (GPT-5.6 Sol) conversations of September 2026, Claude's self-assessment session of 1 October 2026, the Codex (Astra) session from 28 October 2026, and the Robot Tests.
 
 the machine's own account. The September 2026 conversations with GPT-5.6 Sol, as shared, in which it was given Rota's essay and its own drafting record and asked questions: its reflection The Barrier of Meaning at Quadrillion-Token Scale, the image it made when asked for a cheerful one, and its judgment The Singularity at the Barrier of Meaning. With them, the two evidentiary reports on Rota's career whose drafting the reflection describes. Its README says what each file is and where it was shared.
 
 - Opens at: 12_SINGULARITY — the machine's own account: `12_SINGULARITY/README.md`
 - Read the conversation: the reading page: `12_SINGULARITY/ChatGPT_Logs/I_am_the_Singularity.html` (HTML)
+- Asked to Claude, 1 October 2026: the recorded session: `12_SINGULARITY/Claude/Cowork_Session_10.01.2026.html` (HTML)
+- The assisting model's own record of its failures: `12_SINGULARITY/Claude_Logs/ASSISTANT_RECORD.md`
+- Asked to Codex (Astra), from 28 October 2026: the session, every turn: `12_SINGULARITY/Codex/transcript.html` (HTML)
 - The conversation as shared, saved 24 September 2026: `12_SINGULARITY/ChatGPT_Logs/ChatGPT_I_am_the_Singularity_transcript.md`
 - The reflection essay on its own: `12_SINGULARITY/ChatGPT_Logs/ChatGPT55_Reflection_On_Singularity.md`
 - A second conversation, shared 24 September 2026: `12_SINGULARITY/ChatGPT_Logs/ChatGPT_Courant_Group_Comparison_transcript.md`
 - The model's image reply of 23 September: `12_SINGULARITY/ChatGPT_Logs/ChatGPTs_Happy_Future.png` (PNG)
 - The three reports the model wrote, and which messages cite them: `12_SINGULARITY/ChatGPT_Logs/docx_reports/README.md`
-- The assisting model's own record of its failures: `12_SINGULARITY/Claude_Logs/ASSISTANT_RECORD.md`
 
 ### The reports (`00_OUTPUTS/`)
 
@@ -584,6 +626,13 @@ The documents behind the question of whether a machine gains understanding throu
 - Drawn from: `12_SINGULARITY/Claude/Cowork_Session_10.01.2026.md`
 - Messages: 52
 - Parts: The final statement; The questions; The whole transcript; What the session ran under
+
+### Asked to Codex (Astra), from 28 October 2026 (`book:codex-session`)
+
+- Page: `12_SINGULARITY/Codex/transcript.html` (HTML)
+- Drawn from: `12_SINGULARITY/Codex/transcript.jsonl`
+- Messages: 351
+- Parts: The items, in order; The whole transcript; What the session ran under
 
 ### Two Roads Out of Los Alamos (`book:trial`)
 

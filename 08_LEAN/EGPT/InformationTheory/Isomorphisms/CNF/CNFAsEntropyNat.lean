@@ -27,7 +27,6 @@ information-encoding of every constructively-presented CNF. -/
 module
 
 public import InformationTheory.Isomorphisms.CNF.CNFPolynomialSystem
-public import InformationTheory.Complexity.UTM
 public import Mathlib.Logic.Equiv.Defs
 
 /-!
@@ -287,30 +286,9 @@ theorem cnfEquivEntropyNat_roundTrip {k : ℕ} (cnf : SyntacticCNF k) :
     (cnfEquivEntropyNat k).symm (cnfEquivEntropyNat k cnf) = cnf :=
   (cnfEquivEntropyNat k).left_inv cnf
 
-/-! ## §2.4 connector: link the encoded CNF to the existing entropy-walk decider
-
-This is the **only** sanctioned interaction with the noncomputable
-`ndmEntropyWalk` / `assignmentCompositePrime` definitions in this file.
-The theorem below is purely Prop-level (it cites
-`ndmEntropyWalk_determines_sat` whose LHS contains noncomputable
-expressions, but the Prop itself typechecks fine). No new decider is
-introduced — Translation 2 supplies the bijection on the *input* side;
-the existing chain handles the *deciding* side. A *runnable* version
-of the entropy walk is a downstream port (out of scope). -/
-
-/-- Once the bijection lands, the existing entropy-walk decider applies
-to the encoded CNF. This `theorem` does NOT introduce a new decider —
-it is a one-line composition citing `ndmEntropyWalk_determines_sat`. -/
-theorem cnf_sat_iff_walkEntropy_zero {k : ℕ}
-    (cnf : SyntacticCNF k) (a : Vector Bool k)
-    (h_clauses_nonempty : ∀ c ∈ cnf, c ≠ []) :
-    (ndmEntropyWalk cnf (assignmentCompositePrime a)).totalEntropy = 0 ↔
-      evalCNF cnf a = true := by
-  exact ndmEntropyWalk_determines_sat cnf a h_clauses_nonempty
-
 /-! ## Concrete fixtures from the JS reference
 
-Three fixtures from `step24_translation1.js` (FRAQTL repo) reproduced
+Three fixtures from an encoding script reproduced
 as `example` blocks. Two flavours:
 
 * **Round-trip examples** (closing by `cnfFromNat_toNat` / `cnfEquivEntropyNat_roundTrip`):
@@ -379,7 +357,7 @@ Each `rfl` here pins the exact ℕ output of `cnfToNat` against the
 fixture from `step24_translation1.js`. Discovery procedure:
 
 ```
-import InformationTheory
+-- in a scratch file, after `import InformationTheory`:
 open InformationTheory
 #eval cnfToNat (<fixture> : SyntacticCNF k)
 ```

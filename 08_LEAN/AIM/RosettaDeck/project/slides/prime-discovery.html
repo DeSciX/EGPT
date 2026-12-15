@@ -1,0 +1,10 @@
+<section id="prime-discovery" data-transition="fade">
+<p class="eyebrow">Your turn: arrange before naming</p>
+<h2>Which counts need a new label?</h2>
+<p class="lead">Choose a count and a smaller group. Try 3 with pairs, 4 with pairs, then 9 with groups of 3. Full groups share a color; a leftover stays orange.</p>
+<div class="controls"><label>Balls <input id="prime-count" type="number" min="2" max="16" value="3"></label><label>Balls in each group <input id="prime-group" type="number" min="2" max="15" value="2"></label><button id="prime-rotate" type="button">Turn the picture</button><button id="prime-discover" type="button">Check every smaller group</button><button id="prime-carry" type="button" disabled>Carry this arrangement to the station</button></div>
+<div id="prime-arrangement" class="prime-picture" aria-label="Interactive arrangement of full groups and leftover balls"></div>
+<p id="prime-fit" class="prime-feedback" aria-live="polite"></p>
+<p id="prime-discovery-result" class="prime-feedback" aria-live="polite">Try a grouping, then check all the possibilities.</p>
+<aside>The finite teaching model explicitly tests group sizes 2 through n−1 and preserves quotient*group+remainder=n. New labels emerge when no size makes at least two full groups without a remainder. The label recipe recursively repeats that operation. There is no supplied prime table. The square frames are display containers; rotation and empty frame cells do not alter the count test. This demonstration is not a new Lean proof or an RH bound.</aside>
+</section>

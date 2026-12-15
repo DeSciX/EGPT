@@ -121,12 +121,11 @@ purely constructive.
 
 ---
 
-## 4. The runtime — `egpt_num` C ABI
+## 4. The runtime — a C library of exact rationals
 
-Lives in the engine's integer number crate, on FRAQTL `feat/egpt-num-cffi`
-(commit `f4ba38b`). The C-emitted code includes
-`egpt_num.h`
-and links against `libegpt_num.dylib`.
+The C-emitted code includes `egpt_num.h` and links against
+`libegpt_num`, a C runtime that is not included in this repository.
+What follows is the part of its interface the emitted code calls.
 
 ### 4.1 ABI surface
 
@@ -215,9 +214,9 @@ sound.
 
 ## 6. Where each commit lives
 
-| Pass | Research-repository commit | FRAQTL commit | Gain |
+| Pass | Research-repository commit | Runtime | Gain |
 |---|---|---|---|
-| 0 | — | `f4ba38b` | runtime |
+| 0 | — | not in this repository | runtime |
 | A | `54165e2` | — | template walker (retired) |
 | B | `4a69761` | — | decomposing walker |
 | C | `29872a0` | — | Real.sqrt |

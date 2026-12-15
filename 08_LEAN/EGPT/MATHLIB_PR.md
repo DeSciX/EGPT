@@ -30,7 +30,7 @@ This PR creates the `Mathlib.InformationTheory` subtree: a ~13,000-line, 31-file
 | `Complexity.UTM` | Sequential `ReadHead` model; NDM address walk; circuit SAT via address space; entropy walk | `timeComplexity_eq_length`, `ndmCircuitEval_eq_evalCNF`, `ndmEntropyWalk_determines_sat`, `ndmWalkComplexity_polynomial` |
 | `Complexity.PPNP` | **Chain 1 capstone:** `P`, `NP` (information-theoretic), `P_eq_NP_info` | `P_eq_NP_info`, `information_content_le_nSquared`, `walk_time_eq_information`, `complete_information_extraction`, `three_layer_meets_proof_chain` |
 | `Complexity.SetRFL` | **Chain 2 capstone:** `P_def`, `NP_def` (verifier-only), `P_eq_NP` via `Set.ext` + `Iff.rfl`; Cook-Levin | `P_eq_NP`, `cookLevin`, `L_SAT_in_P`, `sat_iff_verifier_bounded`, `verifierAccepts_iff_walkBounded` |
-| `Complexity.StandardComplexity` | **Chain 3 capstone:** `Language := Set (List Bool)`, `P_standard`, `NP_standard`, `P_eq_NP_info_standard` | `P_eq_NP_info_standard`, `L_SAT_in_NP_standard`, `L_SAT_in_P_standard` |
+| `Traditional.Complexity.StandardComplexity` | **Chain 3 capstone:** `Language := Set (List Bool)`, `P_standard`, `NP_standard`, `P_eq_NP_info_standard` | `P_eq_NP_info_standard`, `L_SAT_in_NP_standard`, `L_SAT_in_P_standard` |
 | `Bridge` | Time = information equivalence; three-layer equivalence (Boolean eval, NDM circuit, entropy walk) | `three_layer_equivalence`, `entropy_walk_completeness`, `nSquared_time_complexity_is_information_complexity` |
 | `Basic` | `ComputerInstruction`, `ComputerTape`, `ComputerProgram`, IID sources, random-walk paths | `ComputerProgram.length_eq`, `ComputerProgram.append_length` |
 | `Physics.Common` | Common types for statistical mechanics: macrostates, `SymFin`, `H_physical_system` | `H_physical_system`, `C_physical_NNReal` |
@@ -59,7 +59,7 @@ All three chains are `sorry`-free and machine-checked. Verification: `cd Lean/EG
 ### Chain 3: Standard Complexity (`P_eq_NP_info_standard`)
 
 - **Capstone theorem:** `InformationTheory.P_eq_NP_info_standard`
-- **File:** `InformationTheory/Complexity/StandardComplexity.lean`
+- **File:** `InformationTheory/Traditional/Complexity/StandardComplexity.lean`
 - **Axiom inventory:** `propext`, `Quot.sound` -- NO `sorryAx`, NO `Classical.choice` (the membership lemmas `L_SAT_in_P_standard` and `L_SAT_in_NP_standard` use `Classical.choice`; the capstone does not depend on them)
 - **What it proves:** P = NP restated using standard complexity definitions (`Language := Set (List Bool)`, traditional `P_standard`/`NP_standard` with polynomial-time decision procedures and polynomial certificate bounds). Maps the information-theoretic result (Chain 1) to the standard notation via formal equivalence, for readers more comfortable with the traditional framework.
 
@@ -92,7 +92,7 @@ lake env lean /tmp/check2.lean
 # Expected output: 'propext' and 'Quot.sound' — no sorryAx, no Classical.choice
 
 # Chain 3 — standard complexity notation
-echo 'import InformationTheory.Complexity.StandardComplexity
+echo 'import InformationTheory.Traditional.Complexity.StandardComplexity
 #print axioms InformationTheory.P_eq_NP_info_standard' > /tmp/check3.lean
 lake env lean /tmp/check3.lean
 # Expected output: 'propext' and 'Quot.sound' — no sorryAx, no Classical.choice

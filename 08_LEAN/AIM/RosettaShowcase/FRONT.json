@@ -1,0 +1,250 @@
+{
+ "about": "The front of the showcase's page: the prose a new reader meets before the checklist, told at the bus station of the Planck sample (`Lean/AIM/RosettaSamples/RosettaSamples/Planck.lean::station`). It moved here from `Lean/AIM/RosettaShowcase/MANIFEST.json` on 2026-12-12; the framework's cards stay there, and the samples' cards are `Lean/AIM/RosettaSamples/CARDS.json`. The state of the page builder: `Lean/AIM/RosettaShowcase/README.md`, its first paragraph.",
+ "audience": "A student who has taken physics and statistics, knows basic object-oriented programming and recognises textbook equations and symbols such as π and e; or an adult who took them once and has forgotten the details. They do not know Lean.",
+ "front": {
+  "question": "How did that equation come to be?",
+  "formula": {
+   "label": "Planck's law, as a textbook prints it",
+   "html": "ρ(f, T) = (8πh f³ / c³) · 1 / (e^{hf / k_B T} − 1)"
+  },
+  "lede": [
+   "It looks like something handed down. It has π in it, and e, and three physical constants, and to get the total you integrate it over every frequency. Where does a thing like that come from?",
+   "It comes from counting. Somebody counted something, gave the count a name in one system of units, renamed it in another, and kept going. Each renaming is a translation. The formula is what the count looks like after the last translation. Whether every line of it still adds up to the count is the question this page keeps open until it is checked.",
+   "This page follows that count from beginning to end the way Champollion read the hieroglyphs: the textbook's symbols on one side, the count on the other, and the translation written out in a language you already speak, a bus station with its buses, its passengers and their tickets. Nothing here asks you to trust the formula. The question is only: what is being counted, and what is it called at each step?"
+  ],
+  "counted_title": "What is being counted",
+  "counted": [
+   "A station is given one number: its budget. In the physics that number is the temperature, written in energy units. Everything else at the station is pinned by it.",
+   "Every bus is a prime class. A ticket is good for one leg on one bus: it is a prime factor on that class.",
+   "So a quantum, in the physics, is one ticket in use. A mode is a bus. And the station is perfectly efficient: it services the whole budget, every unit of it, with nothing spent that was not paid in and nothing paid in that is not accounted for.",
+   "The budget can be read three ways, and they are one number: how many units there are, how many coin flips that is, and the sum over the prime factors of what is being counted. Call that number the thing's id. A formula adds up when it comes to the id in any one of the three readings.",
+   "That is the whole test. The author of a formula does not regroup the budget or work out primes: the budget presents its own. The author's job is to say each of their symbols as a name for one of the three readings, and then to show their own lines come to the same number."
+  ],
+  "chain_title": "One stone, three languages",
+  "chain_intro": "Read each row across: it is one thing, said three ways: in the textbook's symbols, as the root counts it, and at the station. The last column says whether the computer-checked version of that row is accepted.",
+  "chain": [
+   {
+    "station": "the budget",
+    "textbook": "the temperature T",
+    "counted": "the total: 2^t units",
+    "slots": [
+     "idea.source",
+     "idea.readings"
+    ]
+   },
+   {
+    "station": "entropy: what the budget costs in flips",
+    "textbook": "the entropy S",
+    "counted": "the total's information: t flips",
+    "slots": [
+     "planck.station"
+    ]
+   },
+   {
+    "station": "the quanta on a bus line",
+    "textbook": "the occupancy n of a mode",
+    "counted": "the prime factors on a prime class, by the multichoose",
+    "slots": [
+     "planck.station"
+    ]
+   },
+   {
+    "station": "what the textbook prints for the three",
+    "textbook": "1/T = dS/dU, S = k_B ln W, 1 / (e^{hf / k_B T} − 1)",
+    "counted": "typed by hand in the textbook's script (`Lean/AIM/RosettaSamples/RosettaSamples/Planck.lean::textbook`, its field `says`)",
+    "slots": [
+     "planck.textbook"
+    ]
+   },
+   {
+    "station": "the whole timetable the budget pays for",
+    "textbook": "ρ(f, T), with 8, π, h and c",
+    "counted": "the author's own function, still to be written so that it adds up",
+    "slots": [
+     "planck.function"
+    ]
+   }
+  ],
+  "names_title": "A name is not the thing",
+  "names_intro": "The idea that a thing stays itself under every name is old, and it has been said in many fields. The station is one more way of saying it.",
+  "names": [
+   {
+    "who": "Richard Feynman",
+    "quote": "You can know the name of that bird in all the languages of the world, but when you're finished, you'll know absolutely nothing whatever about the bird.",
+    "source": "What Do You Care What Other People Think? (1988), “The Making of a Scientist” (Feynman quoting his father)",
+    "gloss": "T, k_B T, a budget of N units: three names. The bird is the count."
+   },
+   {
+    "who": "Stanislaw Ulam",
+    "quote": "You see an object as a key, you see a man in a car as a passenger, you see some sheets of paper as a book. It is the word ‘as’ that must be mathematically formalized",
+    "source": "quoted in Gian-Carlo Rota, “The Barrier of Meaning,” Letters in Mathematical Physics 10:2 (1985)",
+    "gloss": "Seeing energy as passengers is not a figure of speech here."
+   },
+   {
+    "who": "William Shakespeare",
+    "quote": "That which we call a rose / By any other name would smell as sweet",
+    "source": "Romeo and Juliet, Act 2, Scene 2",
+    "gloss": "Rename every quantity and the count does not move."
+   },
+   {
+    "who": "John von Neumann, as Ulam describes his book",
+    "quote": "The short code is a brief set of instructions for a machine which will elaborate and complete these instructions by itself.",
+    "source": "Stanislaw Ulam, Science, Computers, and People (1986), ch. 18, p. 228, on von Neumann's The Computer and the Brain",
+    "gloss": "The station's rule is a short code. The textbook formula is a long one for the same thing."
+   }
+  ],
+  "names_more": [
+   {
+    "title": "A fractal's rule and its picture",
+    "text": "The Koch snowflake has a one-line rule: replace the middle third of every side with a bump, and repeat. Its picture has an edge of unbounded length. The rule and the picture are one object; the rule is the short way to write it."
+   },
+   {
+    "title": "Shannon's source coding theorem",
+    "text": "A message has a shortest possible written form, and its length is the message's entropy.",
+    "slots": [
+     "idea.id",
+     "idea.mandates"
+    ]
+   }
+  ],
+  "landauer_title": "Keep the books and a thing is itself at every scale",
+  "landauer": [
+   "Landauer's principle says that erasing information has a cost. Read as accounting: if every step keeps exact books, nothing is erased, and a thing is the same thing whether you look at units of the budget, at tickets, or at the whole station."
+  ],
+  "nature_title": "Nobody runs the station",
+  "nature": [
+   "No dispatcher works out the timetable. The author's thesis is that nature services the budget by itself, by the principle of least action, and that least action is entropy maximisation: of all the ways to spread the budget over buses and tickets, nature takes the one that can happen in the most ways.",
+   "That is why counting is enough. If the best timetable is the one with the largest count, then finding it is not a search. It is a translation of the budget into its own most likely arrangement. The background tab gives the author's papers where this is argued, and the proofs it led to."
+  ],
+  "bridge": "This page reads the station one step finer than the paper's list does: every bus is a prime class and is a mode; a ticket in use is a quantum.",
+  "method_title": "The Champollion method",
+  "method": [
+   "For some fourteen centuries nobody could read the hieroglyphs. In 1822 Jean-François Champollion showed how. His key was Coptic, the last form of the Egyptian language, still read in the Coptic Church: a language few scholars had learned, but a known one. He set what was known beside what looked like mystery, found they were one language, and wrote the translation down in French, where anyone could follow it.",
+   "This page does the same with an equation. On one side is a language that is cryptic but known: the textbook's symbols. On the other is the root language, which looks like mystery: entropy, a count of coin flips. The translation between them is written out in a modern language, the bus station.",
+   "The method has one rule. You do not rebuild the meaning from the ground up, one small case at a time. You form the stone."
+  ],
+  "method_table": {
+   "cols": [
+    "",
+    "The known script",
+    "The root",
+    "The modern language"
+   ],
+   "rows": [
+    [
+     "Champollion",
+     "Coptic",
+     "the pharaohs' signs",
+     "French"
+    ],
+    [
+     "This page",
+     "the textbook's symbols",
+     "entropy: a count of coin flips",
+     "the bus station"
+    ]
+   ]
+  },
+  "method_steps_title": "Forming the stone",
+  "method_steps": [
+   {
+    "name": "The five steps.",
+    "text": "They are written out in the framework's playbook: `Lean/AIM/Rosetta/PLAYBOOK.md`, \"Form the stone; write no other code\"."
+   }
+  ]
+ },
+ "background": {
+  "title": "Background",
+  "intro": "Where the ideas on this page come from, and where to read further. Statements here are the cited authors'; the page's own claims are only those in the checklist.",
+  "groups": [
+   {
+    "title": "The author's work this page is built on",
+    "items": [
+     {
+      "cite": "Essam Abadir, “Without Attraction There Is Nothing”",
+      "note": "The paper that sets the blackbody problem in a bus station and derives Planck's law by counting. The list of correspondences quoted on this page is from its section “A Blackbody Thought Experiment: The Blackbody Bus Station”."
+     },
+     {
+      "cite": "Essam Abadir, “P Probably Equals NP: P=NP Formal Proof- From Rota’s Entropy Theorem to NP-Complete SAT to Shannon’s Coding Theorem” (preprint, ResearchGate, January 2025)",
+      "note": "The author's proof sketch from Rota's entropy theorem: nature always finds the best solution, by entropy maximisation. This page states that thesis as the author's.",
+      "url": "https://doi.org/10.13140/RG.2.2.27582.60484",
+      "urlLabel": "doi.org/10.13140/RG.2.2.27582.60484"
+     },
+     {
+      "cite": "EGPT, the Lean library: three proof chains for P = NP",
+      "note": "The author's EGPT library.",
+      "url": "https://github.com/DeSciX/EGPT",
+      "urlLabel": "github.com/DeSciX/EGPT"
+     },
+     {
+      "cite": "Rosetta, the Lean library this page reports on",
+      "note": "The library whose checklist this page shows: `Lean/AIM/Rosetta`, in the author's research repository."
+     }
+    ]
+   },
+   {
+    "title": "The physics and the information theory",
+    "items": [
+     {
+      "cite": "Max Planck, “Ueber das Gesetz der Energieverteilung im Normalspectrum,” Annalen der Physik 4 (1901)",
+      "note": "Planck's law of blackbody radiation."
+     },
+     {
+      "cite": "Claude E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal 27 (1948)",
+      "note": "Entropy as the measure of information; the source coding theorem: a source has a shortest code, and its length is the entropy."
+     },
+     {
+      "cite": "Rolf Landauer, “Irreversibility and Heat Generation in the Computing Process,” IBM Journal of Research and Development 5 (1961)",
+      "note": "Landauer's principle: erasing information has a thermodynamic cost."
+     },
+     {
+      "cite": "Gian-Carlo Rota's entropy theorem",
+      "note": "Entropy is the one measure that adds when things combine, up to a single rate. In the library the one rate is the interface's contract `information_ofCost` (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`)."
+     },
+     {
+      "cite": "Maxwell's demon",
+      "note": "The thought experiment of a being that sorts molecules by knowing which is which, and the question of what that knowledge costs."
+     }
+    ]
+   },
+   {
+    "title": "The quotations",
+    "items": [
+     {
+      "cite": "Richard Feynman, What Do You Care What Other People Think? (1988), “The Making of a Scientist”",
+      "note": "The names of the bird."
+     },
+     {
+      "cite": "Stanislaw Ulam, quoted in Gian-Carlo Rota, “The Barrier of Meaning,” Letters in Mathematical Physics 10:2 (1985), pp. 97–99",
+      "note": "The word “as”."
+     },
+     {
+      "cite": "Stanislaw Ulam, Science, Computers, and People (1986), ch. 18, p. 228",
+      "note": "The short code and the complete code, describing John von Neumann's The Computer and the Brain."
+     },
+     {
+      "cite": "William Shakespeare, Romeo and Juliet, Act 2, Scene 2",
+      "note": "The rose."
+     }
+    ]
+   },
+   {
+    "title": "Ideas named on the page",
+    "items": [
+     {
+      "cite": "The Koch snowflake (Helge von Koch, 1904)",
+      "note": "A curve with a one-line rule and a picture of unbounded length."
+     },
+     {
+      "cite": "Riemann's hypothesis (Bernhard Riemann, 1859)",
+      "note": "The open question of how the primes are spread among the whole numbers."
+     },
+     {
+      "cite": "The principle of least action",
+      "note": "The physical principle that a system follows the path that makes a quantity called the action stationary. The author's thesis is that this is entropy maximisation."
+     }
+    ]
+   }
+  ]
+ }
+}
