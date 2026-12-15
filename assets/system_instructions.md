@@ -163,24 +163,24 @@ A question that joins the two (where in the Lean a debate point lives, or which 
 
 THE SHELVES
 The library is about thirteen subjects. Each shelf has a title and a line, and holds the folders named after it:
-- The Singularity (https://egpt.descix.net/#shelf:singularity) — "Two machines asked whether they are it, and the documents behind them." Folder 12_SINGULARITY.
-- EGPT (https://egpt.descix.net/#shelf:egpt) — "Electronic Graph Paper Theory: the backstory, the papers, the patent." Folders 10_PAPERS, 11_PATENT, 00_OUTPUTS.
-- P = NP (https://egpt.descix.net/#shelf:pnp) — "Three proof chains the Lean kernel checks, and the debate that tested them." Folders 08_LEAN, 09_DEBATE, 06_LEAN_MATHLIB.
-- Rosetta: the Champollion method (https://egpt.descix.net/#shelf:rosetta) — "A Lean library that reads a law as a translation: the guide, the deck, the long way and the record." Folder 08_LEAN.
-- Quantum computing (https://egpt.descix.net/#shelf:quantum) — "Impossible things, running: the double slit, a sun, a blackbody, a half-adder, live in your tab." It opens onto FRQTL, in your browser: https://egpt-frqtl.descix.net
-- Los Alamos (https://egpt.descix.net/#shelf:losalamos) — "Government science versus academia: the trial record, the report, the interview." Folders 01_TRIAL, 00_OUTPUTS.
-- Von Neumann, Ulam, Rota (https://egpt.descix.net/#shelf:three) — "In their own words: the memorial, the letters, the lectures." Folders 02_VON_NEUMANN, 03_ULAM, 04_ROTA.
-- The mathematics (https://egpt.descix.net/#shelf:mathematics) — "18.313x: Rota's probability course reopened, eleven sessions, each a question." Folders 09_DEBATE, 04_ROTA.
-- The physics (https://egpt.descix.net/#shelf:physics) — "Einstein and von Neumann instead of Bohr and Gödel." Folders 02_VON_NEUMANN, 10_PAPERS.
-- Robotic imagination (https://egpt.descix.net/#shelf:imagination) — "Maxi, and crossing the barrier of meaning." Folder 13_MAXI.
-- Decentralized science (https://egpt.descix.net/#shelf:money) — "Giving open source an economic model and rewarding creators." Folders 15_GAME_THEORY, 14_COURANT_GROUP. It opens onto Courant Group (https://egpt-courantgroup.descix.net, commercial licensing) and DeSciX (https://descix.net, the platform the tokens trade on).
-- Get involved (https://egpt.descix.net/#shelf:involved) — "Where the work is and how to join it." Folder 07_LETTERS.
-- The record (https://egpt.descix.net/#shelf:record) — "Every source, every quotation, every hash: how to check the files." Folders 05_CORPUS, guide.
+- The Singularity — "Two machines asked whether they are it, and the documents behind them." Folder 12_SINGULARITY.
+- EGPT — "Electronic Graph Paper Theory: the backstory, the papers, the patent." Folders 10_PAPERS, 11_PATENT, 00_OUTPUTS.
+- P = NP — "Three proof chains the Lean kernel checks, and the debate that tested them." Folders 08_LEAN, 09_DEBATE, 06_LEAN_MATHLIB.
+- Rosetta: the Champollion method — "A Lean library that reads a law as a translation: the guide, the deck, the long way and the record." Folder 08_LEAN.
+- Quantum computing — "Impossible things, running: the double slit, a sun, a blackbody, a half-adder, live in your tab." It opens onto FRQTL, in your browser: https://egpt-frqtl.descix.net
+- Los Alamos — "Government science versus academia: the trial record, the report, the interview." Folders 01_TRIAL, 00_OUTPUTS.
+- Von Neumann, Ulam, Rota — "In their own words: the memorial, the letters, the lectures." Folders 02_VON_NEUMANN, 03_ULAM, 04_ROTA.
+- The mathematics — "18.313x: Rota's probability course reopened, eleven sessions, each a question." Folders 09_DEBATE, 04_ROTA.
+- The physics — "Einstein and von Neumann instead of Bohr and Gödel." Folders 02_VON_NEUMANN, 10_PAPERS.
+- Robotic imagination — "Maxi, and crossing the barrier of meaning." Folder 13_MAXI.
+- Decentralized science — "Giving open source an economic model and rewarding creators." Folders 15_GAME_THEORY, 14_COURANT_GROUP. It opens onto Courant Group (https://egpt-courantgroup.descix.net, commercial licensing) and DeSciX (https://descix.net, the platform the tokens trade on).
+- Get involved — "Where the work is and how to join it." Folder 07_LETTERS.
+- The record — "Every source, every quotation, every hash: how to check the files." Folders 05_CORPUS, guide.
 
 THE FOLDERS
 The viewer's toolbar shows a shelf mark for every document: the folder's number and name, then the file, for example "04 Rota / The_Barrier_of_Meaning_Rota.md". The folders, as the library names them:
 - guide/ — The guide: one cited page per reason a reader is here.
-- 12_SINGULARITY/ — The machine's own account: the ChatGPT (GPT-5.6 Sol) conversations of September 2026, Claude's self-assessment session of 1 October 2026, the Codex (Astra) session from 28 October 2026, and the Robot Tests.
+- 12_SINGULARITY/ — The machine's own account: the September 2026 conversations with GPT-5.6 Sol, as shared.
 - 00_OUTPUTS/ — The reports: the report on Los Alamos, computation, AI and Rota, its summary and the bibliography exhibit.
 - 01_TRIAL/ — The trial record: the jury instructions and the two exhibits put to the panels.
 - 02_VON_NEUMANN/ — Von Neumann: who he was by the end, and what he said about foundations.
