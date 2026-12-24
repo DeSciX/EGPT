@@ -113,8 +113,8 @@ is the axiom-backed route used by the mechanized completeness proof.
 uniquely (FTA), every type at level `n` is equivalent to `Nat_L n`,
 the composition gives every element a prime-indexed address, and the
 canonical element is the one whose prime address is minimal. This is
-already proved in Decomposition.lean (`literalAtom`,
-`assignmentCompositePrime`, `fta_via_information`) — Track B exposes
+already proved in CNF/Prime.lean (`literalAtom`), Decomposition.lean
+(`assignmentCompositePrime`) and Transport/EntropyNumber/LFTA.lean (`fta_via_information`) — Track B exposes
 it as a `primeAddress` / `canonicalAtLevel` API outside the SAT
 context.
 

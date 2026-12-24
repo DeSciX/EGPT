@@ -14,6 +14,17 @@ public import InformationTheory.Entropy.Shannon
 
 This file holds the readings of `InformationTheory.Entropy.Program` in Mathlib's reals: the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+The RECT / IRECT bridge between programs and entropy, in Mathlib's reals.
+
+* `InformationContentR` — type alias.
+* `programToEntropy` — IRECT: a program has an information content.
+* `exists_program_of_entropy` — RECT: any entropy value has a
+  corresponding program.
+* `program_entropy_inverse` — RECT/IRECT round-trip: complexity and
+  entropy agree.
 -/
 
 @[expose] public section

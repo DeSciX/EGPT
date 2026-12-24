@@ -706,8 +706,9 @@ work.
 
 **Critical path**: the prime-atom canonical selector API + the
 `list` and `subtype` constructors. The prime-atom API exposes
-existing Decomposition.lean machinery (`literalAtom`,
-`assignmentCompositePrime`, `fta_via_information`) as a general
+existing machinery (`literalAtom` in CNF/Prime.lean;
+`assignmentCompositePrime` in Decomposition.lean; `fta_via_information` in
+Transport/EntropyNumber/LFTA.lean) as a general
 `primeAddress : ℕ → EntropyNat` / `canonicalAtLevel : Nat_L n`
 pair, which provides the universal picking rule. With that plus
 list/subtype, ℚ threads through via `entropyRatEquivRat`. These

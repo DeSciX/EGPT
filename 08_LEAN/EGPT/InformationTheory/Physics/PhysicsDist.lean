@@ -317,38 +317,6 @@ structure PhysicsSystemConfig where
   /-- Parameters for the Maxwell-Boltzmann component. -/
   params_MB : SystemParams
 
-/--
-Calculates the weighted sum of Shannon entropies for a given
-configuration. Handles domain validity internally for each
-component. Returns 0 if a component's domain is invalid and its
-weight is non-zero.
--/
-noncomputable def
-    generalized_shannon_entropy_for_config
-    (config : PhysicsSystemConfig) : ℝ :=
-  let h_valid_BE :=
-    config.params_BE.N ≠ 0 ∨ config.params_BE.M = 0
-  let entropy_BE := if h : h_valid_BE then
-    shannon_entropy_of_stat_system
-      StatSystemType.BoseEinstein config.params_BE h
-    else 0
-  let h_valid_FD :=
-    config.params_FD.N ≠ 0 ∨ config.params_FD.M = 0
-  let entropy_FD := if h : h_valid_FD then
-    shannon_entropy_of_stat_system
-      StatSystemType.FermiDirac config.params_FD h
-    else 0
-  let h_valid_MB :=
-    config.params_MB.N ≠ 0 ∨ config.params_MB.M = 0
-  let entropy_MB := if h : h_valid_MB then
-    shannon_entropy_of_stat_system
-      StatSystemType.MaxwellBoltzmann config.params_MB
-      h
-    else 0
-  (config.weights.w_BE : ℝ) * entropy_BE +
-  (config.weights.w_FD : ℝ) * entropy_FD +
-  (config.weights.w_MB : ℝ) * entropy_MB
-
 /-! ## Photonic Systems as Computable Programs -/
 
 /-!

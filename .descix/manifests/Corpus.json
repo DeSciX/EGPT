@@ -326,7 +326,7 @@
       "syncignore": []
     },
     {
-      "path": "08_LEAN/EGPT/sync_from_mathlib.sh",
+      "path": "08_LEAN/Archive/mathlib-submission/sync_from_mathlib.sh",
       "ref": "main",
       "tier": 1,
       "doc_class": "code",
@@ -334,7 +334,7 @@
       "syncignore": []
     },
     {
-      "path": "08_LEAN/EGPT/sync_to_mathlib.sh",
+      "path": "08_LEAN/Archive/mathlib-submission/sync_to_mathlib.sh",
       "ref": "main",
       "tier": 1,
       "doc_class": "code",

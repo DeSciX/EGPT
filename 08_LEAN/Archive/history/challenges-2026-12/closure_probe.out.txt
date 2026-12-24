@@ -1,0 +1,42 @@
+InformationTheory.P_eq_NP: closure has 505 constants, 47 in InformationTheory
+  InformationTheory.P_eq_NP uses InformationTheory.entropyNatEquivNat: true
+  InformationTheory.P_eq_NP uses InformationTheory.verifierAccepts: true
+  InformationTheory.P_eq_NP uses InformationTheory.informationBounded: true
+  InformationTheory.P_eq_NP uses InformationTheory.canonical_n_squared_bound: false
+  InformationTheory.P_eq_NP uses InformationTheory.literalAtom: false
+  InformationTheory.P_eq_NP uses InformationTheory.literalSharesFactor: false
+  InformationTheory.P_eq_NP uses InformationTheory.evalCNF_true_iff_cnfSharesFactor: false
+  InformationTheory.P_eq_NP uses InformationTheory.walkCNFPaths: false
+  InformationTheory.P_eq_NP uses InformationTheory.walk_construction_iff_verifier_exists: false
+InformationTheory.P_eq_NP_info: closure has 763 constants, 72 in InformationTheory
+  InformationTheory.P_eq_NP_info uses InformationTheory.entropyNatEquivNat: true
+  InformationTheory.P_eq_NP_info uses InformationTheory.walk_construction_iff_verifier_exists: true
+  InformationTheory.P_eq_NP_info uses InformationTheory.walkConstructionProgram: true
+  InformationTheory.P_eq_NP_info uses InformationTheory.walkCNFPaths: true
+  InformationTheory.P_eq_NP_info uses InformationTheory.literalAtom: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.literalSharesFactor: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.cnfSharesFactor: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.evalCNF_true_iff_cnfSharesFactor: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.evalLiteral_true_iff_literalSharesFactor: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.assignmentCompositePrime: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.timeComplexity_eq_length: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.walkComplexity_upper_bound: false
+  InformationTheory.P_eq_NP_info uses InformationTheory.computeTableau_time_bounded: false
+InformationTheory.P_eq_NP_info_standard: closure has 767 constants, 75 in InformationTheory
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.P_eq_NP_info: true
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.languageFromCNFFamily: true
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.P_standard: false
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.NP_standard: false
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.DecisionProcedure: false
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.L_SAT_in_P_standard: false
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.timeComplexity_eq_length: false
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.walkComplexity_upper_bound: false
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.walkConstructionProgram: true
+  InformationTheory.P_eq_NP_info_standard uses InformationTheory.literalSharesFactor: false
+InformationTheory.L_SAT_in_P_standard: closure has 408 constants, 19 in InformationTheory
+  InformationTheory.L_SAT_in_P_standard uses InformationTheory.P_standard: true
+  InformationTheory.L_SAT_in_P_standard uses InformationTheory.DecisionProcedure: true
+  InformationTheory.L_SAT_in_P_standard uses InformationTheory.timeComplexity_eq_length: false
+  InformationTheory.L_SAT_in_P_standard uses InformationTheory.walkComplexity_upper_bound: false
+  InformationTheory.L_SAT_in_P_standard uses InformationTheory.computeTableau_time_bounded: false
+  InformationTheory.L_SAT_in_P_standard uses InformationTheory.walkConstructionProgram: false

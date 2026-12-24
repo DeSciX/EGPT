@@ -138,9 +138,6 @@ theorem four_eq : ∀ t : List Hop, four t = ((t.length : ℤ), drift 0 t, drift
 theorem weight_record (W : List Hop) (p : List Bool) :
     (shellStation W).lift.weight p = four (occ W p) := rfl
 
-/-- (R1) the window's whole weight is its four-vector -/
-theorem total_four (W : List Hop) : (shellStation W).total = four W := rfl
-
 /-- (R1) an object one level up, read on the window: its lifted weight is (count; drifts) of the
 hops it occupies (`Station.weight_restrict`) -/
 theorem weight_restrict_four (W : List Hop) (φ : Hop → Bool) :
@@ -158,12 +155,6 @@ def shell (x y : Four) : ℤ := x.1 * y.1 - (x.2.1 * y.2.1 + x.2.2.1 * y.2.2.1 +
 
 /-- THE INVARIANT of a four-vector: count squared less drift squared -/
 def inv (x : Four) : ℤ := shell x x
-
-theorem shell_symm (x y : Four) : shell x y = shell y x := by
-  simp only [shell]; ring
-
-theorem shell_add_left (x y z : Four) : shell (x + y) z = shell x z + shell y z := by
-  simp only [shell, Prod.fst_add, Prod.snd_add]; ring
 
 theorem shell_add_right (x y z : Four) : shell x (y + z) = shell x y + shell x z := by
   simp only [shell, Prod.fst_add, Prod.snd_add]; ring
@@ -198,9 +189,6 @@ theorem pair_shell (t u : List Hop) : MassShell.pair t u = shell (four t) (four 
   rw [four_eq, four_eq]; rfl
 
 /-! ## (R4) The join of two bodies -/
-
-/-- the four-vector adds over a joined list of hops -/
-theorem four_append (t u : List Hop) : four (t ++ u) = four t + four u := sum_append _ _ _
 
 /-- (R4) the lifted four-vector adds over a cut window (`Station.weight_append`) -/
 theorem lift_append (W W' : List Hop) (p : List Bool) :
@@ -358,33 +346,12 @@ theorem pairs_shell :
       show MassShell.cross t ts + MassShell.pairs ts = _ + _
       rw [cross_shell, pairs_shell ts]
 
-/-- (R5) agreement with `MassShell.withinSum`: the parts' `within` are their invariants -/
-theorem withinSum_inv :
-    ∀ bodies : List (List Hop), MassShell.withinSum bodies = sum (fun t => inv (four t)) bodies
-  | [] => rfl
-  | t :: ts => by
-      show within t + MassShell.withinSum ts = inv (four t) + _
-      rw [within_inv, withinSum_inv ts]
-
-/-- the four-vector of a flattened list of bodies is the bodies' four-vectors added -/
-theorem four_flatten : ∀ bodies : List (List Hop), four bodies.flatten = sum four bodies
-  | [] => rfl
-  | t :: ts => by
-      rw [List.flatten_cons, four_append, four_flatten ts]; rfl
-
 /-- (R5) ACROSS ALL PARTITIONS: one line from `MassShell.within_flatten`, the owner, stated with
 the pair term -/
 theorem within_flatten_shell (bodies : List (List Hop)) :
     within bodies.flatten
       = MassShell.withinSum bodies + 2 * pairsBy (fun t u => shell (four t) (four u)) bodies := by
   rw [MassShell.within_flatten, pairs_shell]
-
-/-- (R5) the same with each part's `within` read as its invariant -/
-theorem within_flatten_inv (bodies : List (List Hop)) :
-    inv (four bodies.flatten)
-      = sum (fun t => inv (four t)) bodies
-        + 2 * pairsBy (fun t u => shell (four t) (four u)) bodies := by
-  rw [← within_inv, within_flatten_shell, withinSum_inv]
 
 /-! ## (R6) One level up, read from above -/
 
@@ -473,17 +440,6 @@ theorem within_mirror (W : List Hop) (p : List Bool) (hp : p ∈ (shellStation W
       = inv ((shellStation W).lift.weight p) + inv ((shellStation W).lift.weight (mirror p))
         + 2 * shell ((shellStation W).lift.weight p) ((shellStation W).lift.weight (mirror p)) := by
   rw [within_inv, inv_mirror W p hp]
-
-/-- (R7) at every level: a record of level `n + 1` and its mirror, against the whole four-vector of
-level `n` (`Station.tower_mirror`) -/
-theorem tower_inv_mirror (W : List Hop) (n : ℕ) (p : List Bool)
-    (hp : p ∈ ((shellStation W).tower (n + 1)).window) :
-    inv ((shellStation W).tower n).total
-      = inv (((shellStation W).tower (n + 1)).weight p)
-        + inv (((shellStation W).tower (n + 1)).weight (mirror p))
-        + 2 * shell (((shellStation W).tower (n + 1)).weight p)
-            (((shellStation W).tower (n + 1)).weight (mirror p)) := by
-  rw [← Station.tower_mirror _ n p hp, inv_add]
 
 /-- (R7) AT REST ON AN AXIS: zero drift on axis `a` exactly when the forward and back counts on it
 agree (against `TickIsStation.drift_axis`) -/
@@ -624,11 +580,6 @@ def moment (μ ν : Fin 4) (h : Hop) : ℤ := comp4 μ (fourOf h) * comp4 ν (fo
 /-- (R9)(c) the station of a window of hops weighed by the second moment `μ ν` -/
 def momentStation (W : List Hop) (μ ν : Fin 4) : Station Hop ℤ :=
   ⟨W, (shellStation W).box, moment μ ν⟩
-
-/-- (R9)(c) a record's lifted weight at `moment μ ν` is the second-moment table entry of its
-occupied hops -/
-theorem moment_record (W : List Hop) (μ ν : Fin 4) (p : List Bool) :
-    (momentStation W μ ν).lift.weight p = sum (moment μ ν) (occ W p) := rfl
 
 /-- (R9)(c) CONSERVATION OF THE SECOND MOMENTS: the books of the table over any budget
 (`StationFromTop.two_stages` at the weight `moment μ ν`) -/

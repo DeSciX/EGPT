@@ -1,0 +1,68 @@
+{
+ "v": 5,
+ "attachments": {},
+ "cover": "cover",
+ "createdOnFiles": {
+  "at": "2026-12-18T00:12:10Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "faces": {
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  },
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+  }
+ },
+ "format": {
+  "shared": [
+   "project/deck.css"
+  ],
+  "v": 1
+ },
+ "lists": "css",
+ "order": [
+  "cover",
+  "headline",
+  "headline-chart",
+  "headline-path",
+  "gw-gap",
+  "bottom-line",
+  "rules",
+  "debt-loop",
+  "promised",
+  "part-fleet",
+  "fleet-gens",
+  "fleet-value",
+  "depreciation",
+  "exposure",
+  "part-freeze",
+  "us-output",
+  "coverage",
+  "budgets",
+  "measured",
+  "open"
+ ],
+ "sections": {
+  "s0": {
+   "description": "The headline: budgets meet a building freeze, and software recovers the capacity",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "The midterms and the Nvidia debt loop turned capacity into a permission problem",
+   "start": "gw-gap"
+  },
+  "s2": {
+   "description": "FatSwarm on installed fleets: capacity, cost and depreciation",
+   "start": "part-fleet"
+  },
+  "s3": {
+   "description": "Scenario: a complete stop on building",
+   "start": "part-freeze"
+  }
+ },
+ "title": "Stranded capital after the midterms"
+}

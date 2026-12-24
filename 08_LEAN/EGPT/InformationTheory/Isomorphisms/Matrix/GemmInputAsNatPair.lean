@@ -56,7 +56,7 @@ A reader looking for failure points would naturally look at:
   which is again an image-subtype on the pair. No content lost.
 * **The lift step**: lifting a matrix-pair function to an
   EntropyNat-pair function commutes with the bijection by definition;
-  the diagram-commutes statement (`liftedOp_eq_op` below) is one line
+  the diagram-commutes statement (`liftToEntropyNat_eq` below) is one line
   of `rw` per input.
 
 The bijection cannot fail at any of these points because all of them

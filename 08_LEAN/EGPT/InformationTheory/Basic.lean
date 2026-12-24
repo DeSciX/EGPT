@@ -27,12 +27,8 @@ source `IIDParticleSource` is declared outside this library, in
 * `ComputerInstruction` — a single binary choice (`Bool`).
 * `ComputerTape` — a sequence of binary choices (`List Bool`).
 * `ComputerProgram` — abbreviation for `ComputerTape`.
-* `CanonicalSymmetricParticlePath` — type alias for `List Bool`.
 * `RandomWalkPath` — abbreviation for `List Bool`.
 * `numOnes` — count of `true` entries in a path.
-* `ParticlePosition` — abbreviation for `ℤ`.
-* `calcParticlePosition` — compute particle position after a walk.
-* `randomWalkFromPosition` — encode a position as a random-walk path.
 
 ## Main results
 
@@ -83,36 +79,11 @@ theorem ComputerProgram.append_length (p q : ComputerProgram) :
 
 /-! ## Paths -/
 
-/-- The canonical representation of a particle path is symmetric and sorted. -/
-def CanonicalSymmetricParticlePath := List Bool
-
 /-- A random walk path is a list of boolean steps. -/
 abbrev RandomWalkPath := List Bool
 
 /-- Count the number of `true` entries in a path. -/
 def numOnes (p_path : RandomWalkPath) : ℕ :=
   p_path.count true
-
-/-- A particle position is an integer. -/
-abbrev ParticlePosition := ℤ
-
-/-- Calculate the position of a particle after walking a path from an initial position. -/
-def calcParticlePosition (initial_pos : ℤ) (p_path : RandomWalkPath) : ℤ :=
-  let ones := numOnes p_path
-  let path_len := p_path.length
-  let zeros := path_len - ones
-  let mag_initial := Int.natAbs initial_pos
-  let (ones', zeros') :=
-    if initial_pos >= 0 then
-      (ones + mag_initial, zeros)
-    else
-      (ones, zeros + mag_initial)
-  (ones' : ℤ) - (zeros' : ℤ)
-
-/-- Construct the random-walk encoding of a particle position. -/
-def randomWalkFromPosition (pos : ParticlePosition) : RandomWalkPath :=
-  let sign_bit := decide (pos >= 0)
-  let magnitude := Int.natAbs pos
-  List.append [sign_bit] (List.replicate magnitude true)
 
 end InformationTheory

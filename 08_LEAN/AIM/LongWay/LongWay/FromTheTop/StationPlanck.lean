@@ -841,13 +841,6 @@ theorem finest_lift_weight (S : Station α M) (p : List Bool) :
     = sum S.weight (occ S.window p)
   rw [← occ_zip_snd (List.range S.window.length) S.window p List.length_range, sum_map]
 
-/-- the finest reading's budget is the station's budget: one level up they occupy the same
-records -/
-theorem finest_budget [DecidableEq M] (S : Station α M) (E : M) : S.finest.budget E = S.budget E :=
-  funext fun p => by
-    show decide (S.finest.lift.weight p = E) = decide (S.lift.weight p = E)
-    rw [finest_lift_weight]
-
 end Finest
 
 /-- (U1) THE FINEST READING, FOR ANY STATION, NO HYPOTHESIS (on records, the internal induction
@@ -933,13 +926,6 @@ theorem two_stages_family_weight [AddCommMonoid M] (S : Station α M) (Ψ : List
 section FinestLaw
 variable [AddCancelCommMonoid M] [DecidableEq M]
 
-/-- (G2) at the finest reading of any station -/
-theorem finest_pinned_iff (S : Station α M) (E : M) (s : List ℕ) :
-    s ∈ S.finest.pinned E ↔ s.length = S.finest.fams.length
-      ∧ (∀ F ∈ S.finest.fams, S.finest.entry s F ≤ S.finest.size F)
-      ∧ sum (fun F => S.finest.entry s F • S.finest.famWeight F) S.finest.fams = E :=
-  S.finest.pinned_iff S.finest_uniform E s
-
 /-- (G3) at the finest reading of any station -/
 theorem finest_heldFam_slot (S : Station α M) (F : List ℕ) (j : ℕ) (hj : j < S.finest.size F)
     (E : M) :
@@ -972,15 +958,6 @@ theorem finest_tower_pinned_iff_family (S : Station α M) (n : ℕ) (e : M) (Φ 
       ↔ Φ ∈ (S.finest.tower (n + 1)).fams.filter
           (fun Ψ => decide ((S.finest.tower (n + 1)).famWeight Ψ = e)) :=
   S.finest.tower_pinned_iff_family S.finest_uniform n e Φ
-
-/-- (G2) at every level above the finest reading -/
-theorem finest_tower_pinned_iff (S : Station α M) (n : ℕ) (E : M) (s : List ℕ) :
-    s ∈ (S.finest.tower n).pinned E ↔ s.length = (S.finest.tower n).fams.length
-      ∧ (∀ F ∈ (S.finest.tower n).fams, (S.finest.tower n).entry s F ≤ (S.finest.tower n).size F)
-      ∧ sum (fun F => (S.finest.tower n).entry s F • (S.finest.tower n).famWeight F)
-          (S.finest.tower n).fams = E :=
-  (S.finest.tower n).pinned_iff
-    ((S.finest.tower n).uniform_of_family_weight (S.finest_tower_family_weight n)) E s
 
 /-- (G3) at every level above the finest reading -/
 theorem finest_tower_heldFam_slot (S : Station α M) (n : ℕ) (F : List ℕ) (j : ℕ)
@@ -1017,23 +994,11 @@ theorem price_heldFam_slot (S : Station α ConstructibleLog) (F : List ℕ) (j :
       = ((S.finest.drop F (j + 1)).pinned E).length :=
   S.finest_heldFam_slot F j hj E
 
-/-- (G4) WITH PRICES -/
-theorem price_slots_rides (S : Station α ConstructibleLog) (E : ConstructibleLog) (F : List ℕ) :
-    S.finest.rides E F = sum (fun j => S.finest.heldFam E F j) (List.range (S.finest.size F)) :=
-  S.finest.slots_rides E F
-
 /-- (G5) WITH PRICES -/
 theorem price_books (S : Station α ConstructibleLog) (E : ConstructibleLog) :
     (S.finest.pinned E).length • E
       = sum (fun F => S.finest.rides E F • S.finest.famWeight F) S.finest.fams :=
   S.finest_books E
-
-/-- (U1) WITH PRICES, for any station weighed in prices -/
-theorem price_held_finest (S : Station α ConstructibleLog) (E : ConstructibleLog) (i : ℕ) (a : α)
-    (ha : S.window[i]? = some a) :
-    S.held (S.budget (E + S.weight a)) i
-      = ((S.on (S.window.eraseIdx i)).lift.window.filter ((S.on (S.window.eraseIdx i)).budget E)).length :=
-  S.held_finest E i a ha
 
 end Station
 end InformationTheory

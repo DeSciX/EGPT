@@ -96,11 +96,6 @@ theorem modesSq_split (B : R) : ∀ L : List (R × R), modesSq B L = B * modes B
           ← mul_assoc w (B - q) q]]
       exact sub_add_sub_comm _ _ _ _
 
-theorem modesSq_eq (B : R) (L : List (R × R)) :
-    modesSq B L = B * B * units L - 2 * B * quanta L + quantaSq L := by
-  rw [modesSq_split, modes_eq, quantaModes_eq, mul_sub, ← mul_assoc B B, two_mul, add_mul, sub_sub,
-    sub_add, add_sub_assoc]
-
 /-- The modes' spread equals the quanta's spread: each holds exactly half of the two. -/
 theorem equal_spreads (B : R) (L : List (R × R)) :
     units L * modesSq B L - modes B L * modes B L

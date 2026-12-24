@@ -22,7 +22,7 @@ Composing existing pieces:
 
 The result: `List DensePolyRat ≃ image ⊆ EntropyNat`, with closure
 `{propext, Quot.sound}` — same bar as the per-polynomial and per-system
-layers, and as the three P=NP capstones.
+layers, and as the P=NP capstones.
 
 Tagged ID5 (Abadir): the information-theoretic-number-hierarchy reading
 applied to matrices in coefficient form — *every matrix of rational

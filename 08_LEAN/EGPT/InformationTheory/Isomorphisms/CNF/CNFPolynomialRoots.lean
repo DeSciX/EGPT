@@ -56,8 +56,8 @@ at the EntropyNat-encoded information-content level, by composing:
   `SyntacticCNF k` itself, by composing T2's `cnfEquivEntropyNat` with the
   standard list-of-EntropyRat encoding.
 * **§3.5** (this file) — `allRoots_equiv_satisfyingAssignments` composes the
-  above with the existing `ndmEntropyWalk_determines_sat` (UTM.lean:523)
-  and `ndmEntropyWalk_total_eq` (UTM.lean:507) to land the
+  above with the existing `ndmEntropyWalk_determines_sat` (UTM.lean)
+  and `ndmEntropyWalk_total_eq` (UTM.lean) to land the
   `allRoots ↔ satisfying-assignments` structural identity at the
   entropy-encoded level. The bijection survives the apparent UNSAT
   cardinality mismatch (literal-atom multiset non-empty, satisfying-set
@@ -120,9 +120,6 @@ def polySystemFlatten : List PolynomialRat → PolynomialRat
   | []      => PolynomialRat.const EntropyRat.one
   | Q :: Qs => PolynomialRat.mul Q (polySystemFlatten Qs)
 
-@[simp] theorem polySystemFlatten_nil :
-    polySystemFlatten [] = PolynomialRat.const EntropyRat.one := rfl
-
 @[simp] theorem polySystemFlatten_cons (Q : PolynomialRat) (Qs : List PolynomialRat) :
     polySystemFlatten (Q :: Qs) =
       PolynomialRat.mul Q (polySystemFlatten Qs) := rfl
@@ -157,7 +154,7 @@ the function returns `[]`. The structural correctness lemma
 `allRoots_eq_literalAtoms` in §3.3) shows that on T1-image inputs, the
 function output is exactly the literal-atom multiset. The further
 algebraic statement that each output element is a polynomial root
-(`solvePolynomialEquation_correct`) follows from the per-leaf identity
+(not stated as a theorem in this file) follows from the per-leaf identity
 `(linearFactor c).eval c = 0`; we avoid relying on that algebraic fact
 in the entropy chain (which uses only the structural identity) but
 record it as an `IsRoot`-style observation for users who want it. -/
@@ -190,9 +187,6 @@ def solvePolynomialEquation : PolynomialRat → List EntropyRat
 @[simp] theorem solvePolynomialEquation_mul (p₁ p₂ : PolynomialRat) :
     solvePolynomialEquation (PolynomialRat.mul p₁ p₂) =
       solvePolynomialEquation p₁ ++ solvePolynomialEquation p₂ := rfl
-
-@[simp] theorem solvePolynomialEquation_const (c : EntropyRat) :
-    solvePolynomialEquation (PolynomialRat.const c) = [] := rfl
 
 /-! ### Structural identity on `clausePoly`-shape inputs
 
@@ -323,11 +317,6 @@ def allRoots_entropy_equiv_cnf (k : ℕ) :
     -- Goal: (allRoots cnf, entropyNatEquivNat.symm (cnfToNat cnf)) = (roots, e)
     rw [h_roots', h_enc']
 
-/-- Surface lemma: the forward map of §3.4's bijection. -/
-@[simp] theorem allRoots_entropy_equiv_cnf_apply {k : ℕ} (cnf : SyntacticCNF k) :
-    ((allRoots_entropy_equiv_cnf k cnf : AllRootsImage k).val) =
-      (allRoots cnf, entropyNatEquivNat.symm (cnfToNat cnf)) := rfl
-
 /-- Round-trip on the §3.4 bijection. -/
 theorem allRoots_entropy_equiv_cnf_roundTrip {k : ℕ} (cnf : SyntacticCNF k) :
     (allRoots_entropy_equiv_cnf k).symm
@@ -338,7 +327,7 @@ theorem allRoots_entropy_equiv_cnf_roundTrip {k : ℕ} (cnf : SyntacticCNF k) :
 
 Two fixtures from an encoding script reproduced as
 `example` blocks demonstrating concrete `allRoots` lists and verifying
-the `_eq_literalAtoms` identity by `rfl`. Per the T2-completion-doc
+the `allRoots_eq_literalAtoms` identity by `rfl`. Per the T2-completion-doc
 fixture how-to: discover via `#eval allRoots <fixture>`, transcribe the
 value to RHS, close by `rfl` / `decide`. The structural identity
 `allRoots_eq_literalAtoms` itself closes by `rfl` on these inputs since

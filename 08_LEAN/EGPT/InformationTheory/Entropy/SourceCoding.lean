@@ -177,28 +177,6 @@ noncomputable def shannonEntropyOfEquiprobableTape
   else
     0 * Real.log 2
 
-/-- `log (↑(x ^ n)) = n • log (↑x)` for `x, n : ℕ` with
-`NeZero x`. -/
-lemma log_nat_cast_pow_of_pos (x n : ℕ) [_h : NeZero x] :
-    Real.log (↑x ^ n) = n • Real.log (↑x) := by
-  let x_real : ℝ := ↑x
-  let n_real : ℝ := ↑n
-  let real_pow_x_n : ℝ := (x ^ n : ℝ)
-  simp [x_real, n_real, real_pow_x_n]
-
-lemma shannon_entropy_of_tape_choice_eq_m_log2
-    (m_bits : ℕ) (hm_pos : m_bits > 0) :
-    shannonEntropyOfEquiprobableTape m_bits =
-      ↑(m_bits : ℝ) * Real.log 2 := by
-  simp [shannonEntropyOfEquiprobableTape, dite_eq_left hm_pos,
-    log_nat_cast_pow_of_pos]
-
-lemma shannon_entropy_of_tape_choice_zero_div_log_two_eq_zero :
-    shannonEntropyOfEquiprobableTape 0 / Real.log 2 = 0 := by
-  have h_cond_false : ¬ (0 > 0) := Nat.lt_irrefl 0
-  simp [shannonEntropyOfEquiprobableTape, dite_eq_right h_cond_false,
-    zero_mul, zero_div]
-
 /-! ## Source coding theorems -/
 
 /-- **Generalised RECT for distributions:** For any discrete
@@ -226,20 +204,6 @@ theorem invSCT_entropy_of_program (prog : Program) :
   rw [ite_eq_left h_pow_pos]
   simp [Real.logb_pow]
 
-/-- **RECT for biased sources:** For any well-defined
-`FiniteIIDSample`, there exists a `Program` whose complexity is
-`⌈entropyEncoder src⌉`. -/
-theorem exists_program_of_biased_source
-    (src : FiniteIIDSample) :
-    ∃ (prog : Program),
-      prog.complexity =
-        Nat.ceil (entropyEncoder src) := by
-  let L := Nat.ceil (entropyEncoder src)
-  refine ⟨{ current_state := 0, tape := List.replicate L true },
-    ?_⟩
-  simp [Program.complexity]
-  exact List.length_replicate
-
 /-! ### IIDSource ↔ Shannon Entropy -/
 
 /-- **SCT (Source Coding Theorem):** An `InformationSource` has a
@@ -257,7 +221,7 @@ noncomputable def sourceCodingInverse
     (H : InformationContentR) : InformationSource :=
   let L := Nat.ceil H
   { p_param := 1, q_param := 1, num_sub_samples := L,
-    h_is_nontrivial := by norm_num }
+    h_is_nontrivial := Nat.succ_pos 1 }
 
 set_option linter.flexible false in
 /-- ISCT is a valid inverse of SCT for integer information

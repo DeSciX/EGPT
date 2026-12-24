@@ -69,25 +69,25 @@ The intended form states a law once, at the budget, and reads the levels below f
 
 | Folder | Files | What it holds |
 |---|---|---|
-| `LongWay/RH/` | 7 | proof 1, the whole-number statement, and `OwnPrimesTypeTest` |
+| `LongWay/RH/` | 6 | proof 1 and the whole-number statement |
 | `LongWay/Common/` | 5 | the list folds and readings proofs 2 to 4 share |
 | `LongWay/Emc2/` | 4 | proof 3, E = mc² |
 | `LongWay/Fluid/` | 16 | proof 2, Planck's law to the fluid law |
 | `LongWay/Gravity/` | 4 | proof 4, the inverse-square count |
-| `LongWay/Further/` | 25 | extensions of proofs 2 and 4 |
-| `LongWay/Source/` | 16 | the abstract source class, the five files that the from-the-top files need with it, and ten files built on the class |
+| `LongWay/Further/` | 19 | extensions of proofs 2 and 4 |
+| `LongWay/Source/` | 14 | the abstract source class, the five files that the from-the-top files need with it, and eight files built on the class |
 | `LongWay/FromTheTop/` | 13 | the laws restated from one budget, and `EntropyConservation` |
 | `LongWay/Complexity/` | 1 | `CNFIsStation`: a CNF formula as a station |
 | `LongWay/Traditional/` | 22 | standard-dress readings in Mathlib's reals, complex numbers and analysis; statements print `Classical.choice` |
-| `LongWay/Transport/` | 2 | `CNFIsStation` read through the UTM's time complexity, and the reals as bit streams up to equal reading; statements print `Classical.choice` |
-| | 115 | |
+| `LongWay/Transport/` | 2 | `CNFIsStation` read through the UTM's time complexity, and the reader of a stream into ℝ (onto, one-to-one up to equal value); statements print `Classical.choice` |
+| | 106 | |
 
-- `LongWay/Further/` holds 25 extensions of the fluid and inverse-square proofs, written the same way. On Planck's side: `Partition`, `Inherit`, `BoardUnits`, `BoardDuality`, `Station`, `StationMirror`, `OneBudget`, `ThermalRecord`. On the fluid's windows: `Dissipation`, `FluxCuts`, `ConservationForm`, `AllTime`, `CellBoard`, `FieldConstructible`, `Box`, `WalledBox`, `Counted`, `FullTurn`, `UnequalWindows`. On the inverse-square count: `OneArrangement`, `HopClasses`. On the stations and the rides of an atom: `StationInstances`, `RideCost`, `GridRotation`, `BoxFromLabel`.
-- `LongWay/Source/` holds `Source.lean`, which declares the class `IIDParticleSource (α : Type) (t : ℕ)`, and five files the from-the-top files import or name: `CountPrice`, `Order`, `OwnPrimesTies`, `ShortestCode`, `SpaceLadder`. Ten more files are built on the class or on `Order`: `SourceStation`, `SourceCarry`, `PopulationDrift`, `ShortestCodeTie`, `LadderTransport`, `Upcasts`, `ShareCut`, `RateStream`, `ComplexCut`, `EntropyComplex`.
+- `LongWay/Further/` holds 19 extensions of the fluid and inverse-square proofs, written the same way. On Planck's side: `Partition`, `Inherit`, `BoardUnits`, `BoardDuality`, `Station`, `StationMirror`, `OneBudget`, `ThermalRecord`. On the fluid's windows: `Dissipation`, `FluxCuts`, `ConservationForm`, `AllTime`, `CellBoard`, `FieldConstructible`, `Counted`, `FullTurn`. On the stations and the rides of an atom: `StationInstances`, `RideCost`, `GridRotation`.
+- `LongWay/Source/` holds `Source.lean`, which declares the class `IIDParticleSource (α : Type) (t : ℕ)`, and five files the from-the-top files import or name: `CountPrice`, `Order`, `OwnPrimesTies`, `ShortestCode`, `SpaceLadder`. Eight more files are built on the class or on `Order`: `SourceCarry`, `PopulationDrift`, `ShortestCodeTie`, `Upcasts`, `ShareCut`, `RateStream`, `ComplexCut`, `EntropyComplex`.
 - `LongWay/FromTheTop/` holds the four laws restated from one budget at the top: `StationFromTop`, `StationPlanck`, `StationHalf`, `StationSymmetry`, `CavityFromTop`, `CavityIsStation`, `TickIsStation`, `InverseSquareFromTop`, `FluidIsStation`, `FieldFromTop`, `ShellFromTop`, `HalfInstances`, and `EntropyConservation`, whose `entropyConservation_proved` cites one law at every station. These restatements are built in the same long way as the four proofs.
 - `LongWay/Complexity/CNFIsStation.lean` reads a CNF formula as a count and its clauses as a station: `books`, `formula_from_record`, `formula_price`, `complexity_instance`.
 - `LongWay/Traditional/` holds the standard-dress files whose imports reach this package: the Riemann zeta readings (`ZetaIsSource`, `ZetaIsStation`, `EntropyConservationZeta`, `Reflection`, `StandingWave`, `WallTerms`, `Leftover`, `LeftoverStrip`, `RideSeries`, `PlanckSphere`, `BudgetHalf`, `OwnPrimesAtPoint`, `SourceRate`, `SourceShare`, `SourceLeftover`, `ZeroObject`), the physics readings (`DifferentialForm`, `FieldReal`, `PlanckJoin`, `TextbookForm`) and two number readings (`EntropyComplexTie`, `SourceDistribution`). Their statements print `Classical.choice`; `axioms.lean` lists none of them.
-- `LongWay/Transport/` holds `CNFIsStation.lean` (the reading of the formula's tape through the UTM's time complexity) and `RealReading.lean` (the reals are the bit streams up to equal reading, `entropyRealReadEquiv`). Their statements print `Classical.choice`; `axioms.lean` lists none of them.
+- `LongWay/Transport/` holds `CNFIsStation.lean` (the reading of the formula's tape through the UTM's time complexity) and `RealReading.lean` (the reader of a stream into ℝ is onto, and one-to-one on the streams up to equal value, `entropyRealReadEquiv`: a statement about the formatter, not the hierarchy's `EntropyReal ≃ ℝ`). Their statements print `Classical.choice`; `axioms.lean` lists none of them.
 - `CORE_MODULES.txt` lists the modules of this package that are free of choice and import only listed modules (of this list or `../../EGPT/CORE_MODULES.txt`) and Lean or Mathlib. `tools/check_core.sh` checks both lists.
 
 ## Edits to the library this tree needs

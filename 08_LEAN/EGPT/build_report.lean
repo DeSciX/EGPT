@@ -47,6 +47,8 @@ A clean run (exit code 0) with no `sorry` in the output confirms:
 -- ═══════════════════════════════════════════════════════════════
 -- EntropyNumber/PrimeAtoms: Fundamental Theorem of Arithmetic
 -- ═══════════════════════════════════════════════════════════════
+#print axioms InformationTheory.evalEntropyRealAsNat
+#print axioms InformationTheory.entropyRealCollapse
 #print axioms InformationTheory.PrimeAtoms.factorial_information_decomposition
 #print axioms InformationTheory.PrimeAtoms.factorial_information_increment
 
@@ -162,12 +164,6 @@ A clean run (exit code 0) with no `sorry` in the output confirms:
 #print axioms InformationTheory.walkComplexity_upper_bound
 
 -- ═══════════════════════════════════════════════════════════════
--- Bridge: time = information complexity
--- ═══════════════════════════════════════════════════════════════
-#print axioms InformationTheory.nSquared_time_complexity_is_information_complexity
-#print axioms InformationTheory.walk_nSquared_bound_is_time_and_information
-
--- ═══════════════════════════════════════════════════════════════
 -- Complexity/SetRFL: P = NP definitional identity (Chain 2)
 -- ═══════════════════════════════════════════════════════════════
 #print axioms InformationTheory.L_SAT_Canonical
@@ -205,17 +201,6 @@ A clean run (exit code 0) with no `sorry` in the output confirms:
 #print axioms InformationTheory.information_content_le_nSquared
 #print axioms InformationTheory.three_layer_meets_proof_chain
 #print axioms InformationTheory.walk_time_eq_information
-
--- ═══════════════════════════════════════════════════════════════
--- Complexity/StandardComplexity: P = NP standard vocabulary
--- (Chain 3). The capstone P_eq_NP_info_standard reduces to
--- P_eq_NP_info by one rewrite — closure {propext, Quot.sound}.
--- The L_SAT_in_*_standard membership lemmas still carry
--- Classical.choice via the binary decoder.
--- ═══════════════════════════════════════════════════════════════
-#print axioms InformationTheory.P_eq_NP_info_standard
-#print axioms InformationTheory.L_SAT_in_P_standard
-#print axioms InformationTheory.L_SAT_in_NP_standard
 
 -- ═══════════════════════════════════════════════════════════════
 -- CNFPolynomialSystem: CNF ⇄ polynomial system (sorry-free, choice-free)
@@ -314,3 +299,66 @@ A clean run (exit code 0) with no `sorry` in the output confirms:
 -- Physics/PhysicsDist: Photonic cellular automata
 -- ═══════════════════════════════════════════════════════════════
 #print axioms InformationTheory.Physics.PhysicsDist.be_system_has_equivalent_program
+
+-- ═══════════════════════════════════════════════════════════════
+-- Physics/WaveParticle: Bose-Einstein states coded by programs of the information length
+-- ═══════════════════════════════════════════════════════════════
+#print axioms InformationTheory.Physics.WaveParticle.waveParticleDualityDisproved
+#print axioms InformationTheory.Physics.WaveParticle.symFinEquivFin
+#print axioms InformationTheory.Physics.WaveParticle.fixedWidthCode_injective
+#print axioms InformationTheory.Physics.WaveParticle.waveParticleDualityDisproved_omegaUD
+
+-- ═══════════════════════════════════════════════════════════════
+-- Translations 1–7: the bijection-chain capstones (Isomorphisms/).
+-- T1 cnfPolyEquiv, T2 cnfEquivEntropyNat and T3 allRoots_entropy_equiv_cnf
+-- are printed in their sections above.
+-- ═══════════════════════════════════════════════════════════════
+#print axioms InformationTheory.Translation4.denseFromEntropyNat_toEntropyNat
+#print axioms InformationTheory.Translation4.denseToEntropyNatViaValueRep_eq_denseToEntropyNat
+#print axioms InformationTheory.Translation5.gemmInputEquivEntropyNatPair
+#print axioms InformationTheory.Translation6.realMatrixToPrimeFactorization
+#print axioms InformationTheory.Translation6.matrixFromEncodedNat_round_trip
+#print axioms InformationTheory.Translation6.densePolyReal_proj_round_trip
+#print axioms InformationTheory.Translation7.gemmPrimeFactorization
+#print axioms InformationTheory.Translation7.gemmRootMultiset
+
+-- ═══════════════════════════════════════════════════════════════
+-- Isomorphisms (the translations): every Equiv and every there-and-back
+-- pair of Isomorphisms/ and Transport/Isomorphisms/ not printed above.
+-- ═══════════════════════════════════════════════════════════════
+#print axioms InformationTheory.polynomialListFromList_toList
+#print axioms InformationTheory.polynomialListParse_toList
+#print axioms InformationTheory.PolynomialRat.equivEntropyNat
+#print axioms InformationTheory.PolynomialRat.ofEntropyNat_toEntropyNat
+#print axioms InformationTheory.polyListEquivEntropyNat
+#print axioms InformationTheory.polyListFromEntropyNat_toEntropyNat
+#print axioms InformationTheory.matrixEquivEntropyNat
+#print axioms InformationTheory.matrixFromEntropyNat_toEntropyNat
+#print axioms InformationTheory.Translation6RealMatrix.equivEntropyReal
+#print axioms InformationTheory.DensePolyReal.equivEntropyReal
+#print axioms InformationTheory.DensePolyReal.ofEntropyReal_toEntropyReal
+#print axioms InformationTheory.densePolyRealListFromList_toList
+#print axioms InformationTheory.densePolyRealListParse_toList
+#print axioms InformationTheory.densePolyRealListFromEntropyRealFuel_toList
+#print axioms InformationTheory.densePolyRealListFromEntropyRealFuel_ge_toList
+#print axioms InformationTheory.StandardDensePolyReal.realCoeffEquivEntropyReal
+#print axioms InformationTheory.StandardDensePolyReal.listRealEquivDensePolyReal
+#print axioms InformationTheory.StandardDensePolyReal.equivReal
+#print axioms InformationTheory.StandardRealMatrix.listRealMatrixEquivRealMatrix
+#print axioms InformationTheory.StandardRealMatrix.equivReal
+#print axioms InformationTheory.RoundTrip.toQ_injective
+#print axioms InformationTheory.RoundTrip.toQ_zero
+#print axioms InformationTheory.RoundTrip.toQ_one
+#print axioms InformationTheory.RoundTrip.toQ_add
+#print axioms InformationTheory.RoundTrip.toQ_sub
+#print axioms InformationTheory.RoundTrip.toQ_mul
+#print axioms InformationTheory.RoundTrip.toQ_inv
+#print axioms InformationTheory.RoundTrip.toQ_ofNat
+#print axioms InformationTheory.RoundTrip.toQ_eval
+#print axioms InformationTheory.RoundTrip.toPoly_fromValueRep_toValueRep
+#print axioms InformationTheory.RoundTrip.toQ_div
+#print axioms InformationTheory.RoundTrip.toQ_eq
+#print axioms InformationTheory.RoundTrip.toQ_mk
+#print axioms InformationTheory.RoundTrip.toQ_neg
+#print axioms InformationTheory.RoundTrip.toQ_samplePoint
+#print axioms InformationTheory.RoundTrip.toQ_samplePoint'

@@ -502,7 +502,7 @@ theorem fermi_odd (x : ℝ) : fermi x - 1 / 2 = -(fermi (-x) - 1 / 2) := by
 
 /-! ## The pair on Planck's integral, and the sum over the board's zeros
 
-The one-level board is zero at ±(2m + 1)·π·i (`BoardPairs.zeros_written`); the heights are (2m + 1)·π.
+The one-level board is zero at ±(2m + 1)·π·i; the heights are (2m + 1)·π.
 PI18: the sum over the board's zeros, each height at the weight height^(−w), right of 1, is
       π^(−w) · (1 − 2^(−w)) · ζ(w).
 PI19: THE PAIR on Planck's integral in the strip: the integral at 1 − s is the integral at s times

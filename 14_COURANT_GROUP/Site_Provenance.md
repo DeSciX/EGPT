@@ -482,9 +482,9 @@ The EGPT community's press release of 1 April 2026
 
 The proof tree is [`../08_LEAN/`](../08_LEAN/README.md), mirrored byte for byte from the public
 repository eabadir/EGPT-Lean, branch `lean-archive-proofs`. The three capstones:
-[`P_eq_NP`](../08_LEAN/EGPT/InformationTheory/Complexity/SetRFL.lean#L501),
-[`P_eq_NP_info`](../08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean#L815),
-[`P_eq_NP_info_standard`](../08_LEAN/EGPT/InformationTheory/Complexity/StandardComplexity.lean#L185).
+[`P_eq_NP`](../08_LEAN/EGPT/InformationTheory/Complexity/SetRFL.lean#L416),
+[`P_eq_NP_info`](../08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean#L505),
+[`P_eq_NP_info_standard`](../08_LEAN/dev/Chain3/StandardComplexity.lean#L86).
 [`../08_LEAN/PROOF_CHAINS.md`](../08_LEAN/PROOF_CHAINS.md) explains the three chains:
 
 > "Each chain approaches the same mathematical fact from a different angle, and all three compile

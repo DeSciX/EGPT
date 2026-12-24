@@ -9,7 +9,7 @@
 with the `List PolynomialRat → ℕ` encoder built here, then with
 `entropyNatEquivNat.symm`.
 
-Closure target: `{propext, Quot.sound}` — the same bar as the three P=NP
+Closure target: `{propext, Quot.sound}` — the same bar as the P=NP
 chains. No `Classical.choice`, no `noncomputable`, no `native_decide`,
 no `sorry`. The §2.4 connector `cnf_sat_iff_walkEntropy_zero` cites
 `ndmEntropyWalk_determines_sat` (whose LHS uses noncomputable
@@ -59,9 +59,11 @@ glue, plus the connector to the SAT decider — that's logically
 
 * `polynomialListFromNat_toNat`  — round-trip for the list encoder.
 * `cnfEquivEntropyNat_roundTrip` — round-trip for the capstone.
-* `cnf_sat_iff_walkEntropy_zero` — Prop-level connector:
-  the existing `ndmEntropyWalk_determines_sat` decides SAT on
-  encoded inputs.
+
+## The transport side
+
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.Isomorphisms.CNF.CNFAsEntropyNat`, which lists them. This file is free of choice.
 -/
 
 @[expose] public section
@@ -276,10 +278,6 @@ def cnfEquivEntropyNat (k : ℕ) :
     -- Substitute e = entropyNatEquivNat.symm (cnfToNat cnf), then use Equiv.apply_symm_apply
     -- to reduce entropyNatEquivNat (entropyNatEquivNat.symm _) to identity, then cnfFromNat_toNat.
     rw [← hcnf, Equiv.apply_symm_apply, cnfFromNat_toNat cnf]
-
-/-- Surface lemma: the forward map of `cnfEquivEntropyNat`. -/
-@[simp] theorem cnfEquivEntropyNat_apply {k : ℕ} (cnf : SyntacticCNF k) :
-    (cnfEquivEntropyNat k cnf).val = entropyNatEquivNat.symm (cnfToNat cnf) := rfl
 
 /-- Round-trip on the capstone equiv. -/
 theorem cnfEquivEntropyNat_roundTrip {k : ℕ} (cnf : SyntacticCNF k) :

@@ -39,13 +39,10 @@ count `ρ = Π₀ + Π₁ + Π₂` (`countF`).
   (F2) are one statement, rewritten one into the other (`tie_momentum`, `tie_flux`;
   `field_law_from_compiled` reads (F2) off the compiled law through the tie).
 * (F5) THE LEVEL. `Field` is, by currying, `(Fin 3 → ℤ) × Hop → Bool`: a Bool-valued reading on
-  the channels, the `powerset` step of `TypeTheoryConstructible` (in `EGPTNumberSystem`) over the
+  the channels, the `powerset` step of `TypeTheoryConstructible` (`InformationTheory.EntropyNumber.ContinuumHypothesis`) over the
   channels, as `Nat_L (n + 1) = Nat_L n → Bool` is over `Nat_L n`. The statement
-  `TypeTheoryConstructible Field` is not made here: `EGPTNumberSystem` is not a module and imports
-  `Mathlib.Analysis.Real.Cardinality` (Mathlib's reals), so it cannot be imported by this module
-  or, under the no-reals rule, by a transport file; and no Equiv between the channels and
-  `EntropyNat` is on the books (one needs `ℤ ≃ ℕ` and a pairing of `ℕ` with itself, carried to
-  `(Fin 3 → ℤ) × Hop`).
+  `TypeTheoryConstructible Field` is not made here; it is `field_constructible` in
+  `LongWay.Further.FieldConstructible`, which imports this module.
 
 No limit, real number or derivative is used. No statement here uses `Classical.choice`.
 

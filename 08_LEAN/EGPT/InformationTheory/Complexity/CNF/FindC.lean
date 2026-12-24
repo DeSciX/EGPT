@@ -75,8 +75,4 @@ protected theorem findC_spec : p (Nat.findC H) := (Nat.findXC H).property.left
 protected theorem findC_min : ∀ {m : ℕ}, m < Nat.findC H → ¬p m :=
   @(Nat.findXC H).property.right
 
-/-- `Nat.findC H` is at most any witness (peer of `Nat.find_min'`). -/
-protected theorem findC_min' {m : ℕ} (h : p m) : Nat.findC H ≤ m :=
-  Nat.le_of_not_gt fun l => Nat.findC_min H l h
-
 end Nat

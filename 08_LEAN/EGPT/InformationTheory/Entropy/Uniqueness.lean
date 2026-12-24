@@ -286,14 +286,6 @@ theorem entropyUniform₀_mono
 
 /-! ### Independent-distribution helpers -/
 
-/-- `P(i,j) = prior(i) * q_const(j)` using `dependentPairDistSigma`. -/
-@[nolint unusedArguments]
-noncomputable def dependentPairDistSigma_of_independent
-    {N M : ℕ} [NeZero N] [NeZero M]
-    (prior : Fin N → NNReal) (q_const : Fin M → NNReal) :
-    (Σ _ : Fin N, Fin M) → NNReal :=
-  dependentPairDistSigma prior (fun _ => M) (fun _ => q_const)
-
 /-- If weights `w` sum to `1`, then `∑ w i * C = C`. -/
 lemma sum_weighted_constant {β : Type*} [Fintype β]
     {C_val : NNReal} {w : β → NNReal}
@@ -335,33 +327,6 @@ lemma cond_add_for_independent_distributions
     hH_P_cond_M_map_zero_is_zero_for_sigma]
   rw [add_left_cancel_iff]
   exact sum_weighted_constant hprior_sum_1
-
-/-- The joint of two independent uniforms is the sigma-type uniform. -/
-lemma joint_uniform_is_sigma_uniform
-    {N M : ℕ} (hN_pos : N > 0) (hM_pos : M > 0) :
-    haveI : NeZero N := NeZero.of_pos hN_pos
-    haveI : NeZero M := NeZero.of_pos hM_pos
-    let unif_N_dist := uniformDist
-      (by simp only [Fintype.card_fin]; exact hN_pos :
-        0 < Fintype.card (Fin N))
-    let unif_M_dist := uniformDist
-      (by simp only [Fintype.card_fin]; exact hM_pos :
-        0 < Fintype.card (Fin M))
-    let joint_dist :=
-      dependentPairDistSigma_of_independent unif_N_dist unif_M_dist
-    let sigma_uniform_dist := uniformDist
-      (by simp only [Fintype.card_sigma, Fintype.card_fin,
-            Finset.sum_const, Finset.card_univ];
-          exact Nat.mul_pos hN_pos hM_pos :
-        0 < Fintype.card (Σ _ : Fin N, Fin M))
-    joint_dist = sigma_uniform_dist := by
-  funext sigma_pair
-  rcases sigma_pair with ⟨i, j⟩
-  simp only [dependentPairDistSigma_of_independent,
-    dependentPairDistSigma, uniformDist]
-  simp only [Fintype.card_fin, Fintype.card_sigma,
-    Finset.sum_const, Finset.card_univ]
-  simp [Nat.cast_mul, mul_comm]
 
 /-! ### Multiplicativity of uniform entropy -/
 
@@ -516,15 +481,6 @@ theorem entropyUniform₀_pow
 
 /-! ### Non-triviality lemmas -/
 
-/-- `entropyUniform₀ H n ≥ 0` as `ℝ`. -/
-private lemma entropyUniform₀_nonneg
-    {H_func : ∀ {α : Type} [Fintype α],
-      (α → NNReal) → NNReal}
-    (hH_axioms : HasRotaEntropyAxioms H_func) {n : ℕ}
-    (_hn_ge1 : n ≥ 1) :
-    ((entropyUniform₀ hH_axioms n) : ℝ) ≥ 0 :=
-  NNReal.coe_nonneg _
-
 /-- If `entropyUniform₀ H b = 0` for `b ≥ 2`, then
 `entropyUniform₀ H 2 = 0`. -/
 private lemma entropyUniform₀_two_eq_zero_of_base
@@ -612,18 +568,6 @@ lemma entropyUniform₀_pos_of_nontrivial
     entropyUniform₀_eq_zero_of_pow2_zero hH_axioms
       h_all_f0_pow2_zero hn'_ge1
   exact h_f0_n'_neq_0 h_f0_n'_eq_0
-
-/-- If `entropyUniform₀ H n ≠ 0` for `n > 0`, then `H` is
-non-trivial. -/
-private lemma nontrivial_of_entropyUniform₀_ne_zero
-    {H_func : ∀ {α : Type} [Fintype α],
-      (α → NNReal) → NNReal}
-    (hH_axioms : HasRotaEntropyAxioms H_func)
-    {n : ℕ}
-    (hf0n_ne_0 : entropyUniform₀ hH_axioms n ≠ 0)
-    (hn_pos : n > 0) :
-    ∃ n' ≥ 1, entropyUniform₀ hH_axioms n' ≠ 0 := by
-  use n; exact ⟨Nat.one_le_of_lt hn_pos, hf0n_ne_0⟩
 
 /-- `0 < entropyUniform₀ H b` as `NNReal` if `H` is non-trivial
 and `b ≥ 2`. -/
@@ -963,32 +907,12 @@ structure EntropyFunction where
   /-- Proof that `H_func` satisfies all seven Rota entropy axioms. -/
   (props : HasRotaEntropyAxioms H_func)
 
-/-- Evaluate an `EntropyFunction` and get a `ℝ` value. -/
-noncomputable def evalEntropyFunction {ef : EntropyFunction}
-    {α : Type} [Fintype α] (p : α → NNReal) : ℝ :=
-  (ef.H_func p : ℝ)
-
 /-- The Rota constant associated with an `EntropyFunction`. -/
 noncomputable def rotaConstant_of_EntropyFunction
     (ef : EntropyFunction) : ℝ :=
   rotaConstant ef.props
 
 /-! ### Helpers for the rational-distribution case -/
-
-/-- Helper: `M ≠ 0` contradicts `M = 0`. -/
-private lemma H_func_of_cond_dist_on_empty_from_false
-    {H_func : ∀ {α : Type} [Fintype α],
-      (α → NNReal) → NNReal}
-    {N M : ℕ} [hM_is_nonzero : NeZero M]
-    (q_const : Fin M → NNReal)
-    (_i_idx : Fin N)
-    (h_M_eq_0 :
-      (fun (_ : Fin N) => M) _i_idx = 0) :
-    H_func ((fun (_ : Fin N) => q_const) _i_idx) = 0 := by
-  simp only at h_M_eq_0
-  have h_M_ne_zero : M ≠ 0 := NeZero.ne M
-  exfalso
-  exact h_M_ne_zero h_M_eq_0
 
 /-- Core conditional distribution definition. If `val = 0`, the
 distribution is on `Fin 0`; if `val = k + 1`, it is uniform
@@ -1041,19 +965,6 @@ private lemma sum_P_cond_sigma_def_eq_one_of_pos {n : ℕ}
   | succ k =>
       simp only [h_ai_cases]
       exact sum_uniformDist (Fintype.card_fin_pos (Nat.succ_pos k))
-
-@[simp] private lemma P_cond_sigma_def_core_eval
-    {val : ℕ} :
-    (P_cond_sigma_def_core val) =
-      (match val with
-        | 0 => Fin.elim0
-        | m + 1 => fun _j => ((m + 1 : NNReal)⁻¹)) := by
-  cases val with
-  | zero => simp [P_cond_sigma_def_core]
-  | succ m =>
-      funext j
-      simp [P_cond_sigma_def_core, uniformDist,
-        Fintype.card_fin]
 
 @[simp] private lemma uniform_sigma_eval
     {n : ℕ} {a : Fin n → ℕ} {N : ℕ}

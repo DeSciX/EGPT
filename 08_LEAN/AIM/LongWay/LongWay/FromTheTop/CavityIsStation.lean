@@ -99,27 +99,6 @@ theorem cavity_tower_family_weight (C : List ℕ) (n m : ℕ) :
       ((cavity C n).tower m).weight p = ((cavity C n).tower m).famWeight (((cavity C n).tower m).box p) :=
   (cavity C n).tower_family_weight (cavity_uniform C n) m
 
-/-- (G6')(ii) at every level of the cavity's tower: level `m + 1` read from above -/
-theorem cavity_tower_family_pinned (C : List ℕ) (n m : ℕ) (Φ : List ℕ)
-    (hΦ : Φ ∈ ((cavity C n).tower (m + 1)).fams) :
-    Φ ∈ ((cavity C n).tower m).pinned (((cavity C n).tower (m + 1)).famWeight Φ) :=
-  (cavity C n).tower_family_pinned (cavity_uniform C n) m Φ hΦ
-
-/-- (G6')(iii) at every level of the cavity's tower -/
-theorem cavity_tower_pinned_iff_family (C : List ℕ) (n m e : ℕ) (Φ : List ℕ) :
-    Φ ∈ ((cavity C n).tower m).pinned e
-      ↔ Φ ∈ ((cavity C n).tower (m + 1)).fams.filter
-          (fun Ψ => decide (((cavity C n).tower (m + 1)).famWeight Ψ = e)) :=
-  (cavity C n).tower_pinned_iff_family (cavity_uniform C n) m e Φ
-
-/-- (G3) at every level of the cavity's tower -/
-theorem cavity_tower_heldFam_slot (C : List ℕ) (n m : ℕ) (F : List ℕ) (j : ℕ)
-    (hj : j < ((cavity C n).tower m).size F) (E : ℕ) :
-    ((cavity C n).tower m).heldFam (E + (j + 1) • ((cavity C n).tower m).famWeight F) F j
-      = ((((cavity C n).tower m).drop F (j + 1)).pinned E).length :=
-  ((cavity C n).tower m).heldFam_slot
-    (((cavity C n).tower m).uniform_of_family_weight (cavity_tower_family_weight C n m)) F j hj E
-
 /-- (G5) at every level of the cavity's tower -/
 theorem cavity_tower_books (C : List ℕ) (n m E : ℕ) :
     (((cavity C n).tower m).pinned E).length • E

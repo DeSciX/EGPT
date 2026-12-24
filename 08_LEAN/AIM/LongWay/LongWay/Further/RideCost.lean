@@ -493,21 +493,6 @@ theorem whole_station {M : Type} [AddCommMonoid M] (E : ℕ) (n : ℕ+) (c : ℕ
   ⟨whole_ways E n n.pos hnE, divisorsC_nodup n, divisors_station n c⟩
 
 
-/-- (D3) THE DIVISORS WITH THEIR COSTS, ONE LEVEL UP: in the station of `n`'s prime atoms weighed
-in their constructive logarithms, `d` divides `n` exactly when some record occupies atoms whose
-product is `d`, and that record weighs the constructive logarithm of `d` -/
-theorem divisors_log (n : ℕ+) (d : ℕ) :
-    d ∈ divisorsC n ↔ ∃ p ∈ (number n fun q => LogRatio.log q.toPNat').lift.window,
-      (occ (number n fun q => LogRatio.log q.toPNat').window p).prod = d
-        ∧ (number n fun q => LogRatio.log q.toPNat').lift.weight p = LogRatio.log d.toPNat' := by
-  rw [divisors_station n (fun q => LogRatio.log q.toPNat') d]
-  constructor
-  · rintro ⟨p, hp, hd⟩
-    exact ⟨p, hp, hd, by
-      rw [Station.number_weight n _ Station.logCost_atom_add p, hd]⟩
-  · rintro ⟨p, hp, hd, _⟩
-    exact ⟨p, hp, hd⟩
-
 /-! ## (D4) The leftover on the platform -/
 
 section Leftover
@@ -595,46 +580,6 @@ theorem number_mirror {M : Type} [AddCancelCommMonoid M] (n : ℕ+) (c : ℕ →
     weight_mirror _ p hp]
   show sum c (factorListC n) = c n
   rw [sum_cost c hc _ (factorListC_primes n), factorListC_prod n.pos]
-
-/-- (D5) EVERY DIVISOR AGAINST ITS CO-DIVISOR: a divisor `d` of `n` is occupied by a record one level
-up whose mirror occupies `n / d`, and their costs add to the cost of `n` -/
-theorem divisor_mirror {M : Type} [AddCancelCommMonoid M] (n : ℕ+) (c : ℕ → M)
-    (hc : ∀ a b, 0 < a → 0 < b → c (a * b) = c a + c b) (d : ℕ) (hd : d ∈ divisorsC n) :
-    ∃ p ∈ (number n c).lift.window, (occ (number n c).window p).prod = d
-      ∧ (occ (number n c).window (mirror p)).prod = n / d ∧ c d + c (n / d) = c n := by
-  obtain ⟨p, hp, hpd⟩ := (divisors_station n c d).1 hd
-  refine ⟨p, hp, hpd, ?_, ?_⟩
-  · rw [← hpd]; exact mirror_codivisor n c p hp
-  · rw [← hpd]; exact number_mirror n c hc p hp
-
-/-- (D5) THE ONE-UNIT LINE IN THE CONSTRUCTIVE LOGARITHM: for every divisor `d` of `n`,
-`log d + log (n / d) = log n` -/
-theorem divisor_log_mirror (n : ℕ+) (d : ℕ) (hd : d ∈ divisorsC n) :
-    LogRatio.log d.toPNat' + LogRatio.log (n / d : ℕ).toPNat' = LogRatio.log n := by
-  obtain ⟨_, _, _, _, h⟩ := divisor_mirror n (fun q => LogRatio.log q.toPNat') logCost_atom_add d hd
-  exact h.trans (congrArg LogRatio.log (PNat.coe_toPNat' n))
-
-/-- (D5) THE POPULATION OF A NUMBER'S DIVISORS: over all the records one level up (each record
-once, so a divisor occupied by several records is counted once for each), for a ring-valued cost
-that adds on products, `N² × covariance(cost d, cost (n / d)) = −N² × variance(cost d)` -/
-theorem divisor_covariance {R : Type} [CommRing R] (n : ℕ+) (c : ℕ → R)
-    (hc : ∀ a b, 0 < a → 0 < b → c (a * b) = c a + c b) :
-    cov (fun p => c (occ (number n c).window p).prod)
-        (fun p => c (n / (occ (number n c).window p).prod)) (number n c).lift.window
-      = -var (fun p => c (occ (number n c).window p).prod) (number n c).lift.window := by
-  have h1 : ∀ p ∈ (number n c).lift.window,
-      c (occ (number n c).window p).prod = (number n c).lift.weight p :=
-    fun p _ => (number_weight n c hc p).symm
-  have h2 : ∀ p ∈ (number n c).lift.window,
-      c (n / (occ (number n c).window p).prod) = (number n c).lift.weight (mirror p) := by
-    intro p hp
-    rw [← mirror_codivisor n c p hp]
-    exact (number_weight n c hc (mirror p)).symm
-  have hv : var (fun p => c (occ (number n c).window p).prod) (number n c).lift.window
-      = var (number n c).lift.weight (number n c).lift.window :=
-    cov_congr_mem _ _ _ _ _ h1 h1
-  rw [cov_congr_mem _ _ _ _ _ h1 h2, hv]
-  exact mirror_covariance _
 
 end Mirror
 

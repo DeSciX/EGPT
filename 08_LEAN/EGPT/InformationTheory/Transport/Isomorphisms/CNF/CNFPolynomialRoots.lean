@@ -105,7 +105,7 @@ theorem allRoots_equiv_satisfyingAssignments {k : ℕ}
 This theorem is a structural identity between two operations from
 standard mathematics:
   - solving a polynomial equation over `ℚ` (Mathlib Rat) — the
-    EntropyRat ≃ ℚ bijection (`entropyRatEquivRat` in `EntropyNumber/Rat.lean`)
+    EntropyRat ≃ ℚ bijection (`entropyRatEquivRat` in `EntropyNumber/Rat.lean`, free of `Classical.choice`)
     plus the constructive EntropyNat ≃ ℕ bijection
     (`entropyNatEquivNat` in `EntropyNumber/Basic.lean`) place
     `cnfPolynomial cnf` and its roots squarely inside Mathlib's

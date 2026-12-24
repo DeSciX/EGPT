@@ -11,6 +11,7 @@ public import InformationTheory.Entropy.SourceCoding
 public import InformationTheory.EntropyNumber.Factorization
 public import InformationTheory.Transport.EntropyNumber.Hierarchy
 public import InformationTheory.EntropyNumber.LogarithmBijective
+public import InformationTheory.Isomorphisms.Polynomial.PolynomialRoundTrip
 
 
 
@@ -105,8 +106,9 @@ whose properties are **fully proven** (not assumed). In particular,
   - `shannonEntropyNNReal_maxUniform`
 
 This completes the modernization of Rota's result: the uniqueness
-theorem now stands on fully proven foundations, axiom-free and
-sorry-free. The scaling by a positive constant `C` also enables
+theorem now stands on fully proven foundations, with no `axiom` declared and
+no `sorry`. (Its statements are in Mathlib's reals, so `#print axioms` lists
+`propext`, `Classical.choice` and `Quot.sound`.) The scaling by a positive constant `C` also enables
 base-of-logarithm changes (e.g., nats to bits) without re-proving
 each axiom.
 -/
@@ -309,11 +311,11 @@ applications, where the bit is the fundamental unit of information.
 -/
 theorem entropy_of_fair_coin_is_one_bit :
     let coin_flip_dist :=
-      canonicalUniformDist 2 (by norm_num)
+      canonicalUniformDist 2 Nat.two_pos
     shannonEntropyLog2 coin_flip_dist = 1 := by
 
   let coin_flip_dist :=
-    canonicalUniformDist 2 (by norm_num)
+    canonicalUniformDist 2 Nat.two_pos
   simp only [shannonEntropyLog2, coin_flip_dist,
     canonicalUniformDist]
 
@@ -345,9 +347,20 @@ noncomputable def empirical_frequency
     let prefix_tape := List.ofFn
       (fun i : Fin n => egpt_real (EntropyNat.ofNat i.val))
     let p_count := prefix_tape.count true
-    mkRat p_count n
+    -- the canonical form of `p_count / n`, read by `ℚ`'s constructor (`mkRat` prints
+    -- `Classical.choice`); the same number as `mkRat p_count n` (`empirical_frequency_eq_mkRat`)
+    (EntropyRat.mk true p_count n).toRat
   else
     0
+
+/-- `empirical_frequency` is `mkRat` of the count of heads over the prefix length. -/
+theorem empirical_frequency_eq_mkRat (egpt_real : EntropyReal) (n : ℕ) (hn : 0 < n) :
+    empirical_frequency egpt_real n =
+      mkRat ((List.ofFn fun i : Fin n => egpt_real (EntropyNat.ofNat i.val)).count true) n := by
+  rw [empirical_frequency, dif_pos hn]
+  show RoundTrip.toQ (EntropyRat.mk true _ n) = _
+  rw [RoundTrip.toQ_mk _ _ _ hn, Rat.mkRat_eq_div]
+  simp
 
 /--
 `get_bias_of_source` returns the asymptotic bias (frequency of
@@ -406,14 +419,12 @@ noncomputable def empirical_sample
       p_param := p,
       q_param := q,
       num_sub_samples := 1,
-      h_is_nontrivial := by {
-        simp [p, q]
-        by_cases h : true ∈ prefix_tape
-        · left; exact h
-        · right
-          simp [List.count_eq_zero_of_not_mem h]
-          exact hn_pos
-      }
+      h_is_nontrivial := by
+        -- the heads are at most the prefix, so heads + tails is the prefix length
+        have hle : p ≤ n := List.length_ofFn (f := fun i : Fin n => egpt_real (EntropyNat.ofNat i.val)) ▸ List.count_le_length
+        show 0 < p + (n - p)
+        rw [Nat.add_sub_cancel' hle]
+        exact hn_pos
     }
   else
     none

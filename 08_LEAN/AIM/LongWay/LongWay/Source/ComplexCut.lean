@@ -62,12 +62,6 @@ def intHalving : ℤ ≃ ℤ ⊕ ℤ where
         have h' : (2 * k + 1) / 2 = k := by omega
         simp only [if_neg h, h']
 
-/-- the even side reads as the double -/
-theorem intHalving_even (k : ℤ) : intHalving.symm (Sum.inl k) = 2 * k := rfl
-
-/-- the odd side, the carry, reads as the double plus one -/
-theorem intHalving_odd (k : ℤ) : intHalving.symm (Sum.inr k) = 2 * k + 1 := rfl
-
 /-- THE HALVING OF THE SIGNED COUNTS: every signed count is a doubled one (the same population one
 level on) or a doubled one plus one (the carry) -/
 def EntropyInt.halving : EntropyInt ≃ EntropyInt ⊕ EntropyInt :=

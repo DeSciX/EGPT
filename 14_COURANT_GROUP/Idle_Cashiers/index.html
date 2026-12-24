@@ -1,0 +1,472 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Idle Cashiers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a case read one step at a time. A numbered rail of eight steps, one step on screen, each with one picture and the few numbers that matter. */
+:root{
+  --bg:#f2f4f7; --panel:#ffffff; --ink:#15202d; --ink2:#465364; --muted:#6f7c8c; --line:#d3dae2; --soft:#e8ecf1; --accent:#1c4673;
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eb6834; --s4:#eda100; --s5:#6250d6; --good:#0b7a3b;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f141a; --panel:#171e27; --ink:#e7ecf2; --ink2:#b4bfcb; --muted:#8793a2; --line:#2b3542; --soft:#1f2833; --accent:#8db8ea;
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#c98500; --s5:#9085e9; --good:#49c78a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f141a; --panel:#171e27; --ink:#e7ecf2; --ink2:#b4bfcb; --muted:#8793a2; --line:#2b3542; --soft:#1f2833; --accent:#8db8ea;
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#c98500; --s5:#9085e9; --good:#49c78a; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-size:32px;line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;font-weight:600;margin:0;text-wrap:balance}
+h3{font-size:16px;font-weight:600;margin:0}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:18px;color:var(--ink2)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+.rail{display:flex;flex-wrap:wrap;gap:6px}
+.rail button{font:inherit;font-size:13.5px;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.rail button b{font-family:var(--mono);font-weight:500;color:var(--muted)}
+.rail button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--bg)} .rail button[aria-current="step"] b{color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.step .n{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.06em}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav button{font:inherit;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer}
+.nav button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.nav button:disabled{opacity:.4;cursor:default}
+.scroll{overflow-x:auto} svg{display:block;max-width:100%;height:auto} svg text{font-family:var(--sans);fill:var(--ink)}
+figure{margin:0;display:flex;flex-direction:column;gap:8px} figcaption{font-size:13.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi b{font-family:var(--mono);font-weight:500;font-size:26px;line-height:1.15} .kpi b.good{color:var(--good)} .kpi span{font-size:13.5px;color:var(--ink2)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bar{display:flex;gap:2px;height:22px;width:100%;background:var(--soft);border-radius:4px;overflow:hidden} .bar i{display:block;height:100%;min-width:0}
+.k1{background:var(--s1)} .k2{background:var(--s2)} .k3{background:var(--s3)} .k4{background:var(--s4)} .k5{background:var(--s5)} .kg{background:var(--muted)}
+.axis{position:relative;height:18px;font-family:var(--mono);font-size:11.5px;color:var(--muted)} .axis span{position:absolute;top:2px;white-space:nowrap;transform:translateX(-50%)} .axis span:first-child{transform:none} .axis span:last-child{transform:translateX(-100%)}
+.rowbar{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:14px} .rowbar .v{font-family:var(--mono);text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink2)} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:13px} td.r,th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.q{border-left:3px solid var(--accent);padding:2px 0 2px 14px;font-size:18px;font-weight:500;max-width:60ch}
+a{color:var(--accent)}
+.foot{font-size:13px;color:var(--muted);max-width:none}
+table.thw th{white-space:normal;vertical-align:bottom;min-width:92px}
+.rowbar.wide{grid-template-columns:150px minmax(0,1fr) 230px} .rowbar.lad{grid-template-columns:170px minmax(0,1fr) 230px}
+@media (max-width:720px){ .kpis,.cols{grid-template-columns:1fr} h1{font-size:26px} h2{font-size:21px} .step{padding:18px} .rowbar{grid-template-columns:96px minmax(0,1fr) 104px} .rowbar.wide,.rowbar.lad{grid-template-columns:1fr;gap:4px} .rowbar.wide .v,.rowbar.lad .v{text-align:left} }
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">A business case · operations management</span>
+  <h1>The Idle Cashiers</h1>
+  <p class="lead">You run a chain of stores that sells one product, and you cannot make enough of it. Your budget is fixed and already committed. Read the nine steps, then decide how you would run the chain.</p>
+</header>
+<nav class="rail" id="rail" aria-label="Steps"></nav>
+<main id="steps">
+
+<section class="step" id="step-1" data-title="The business">
+  <span class="n">STEP 1 OF 9</span><h2>You sell tokens, and the world wants all you can make</h2>
+  <p>Your product is the <b>AI token</b>: one word, or piece of a word, written by an AI model. Customers think it is the greatest thing since sliced bread. For this case, demand is unlimited: every token you can make, you can sell.</p>
+  <p>You make tokens in <b>stores</b>, which your engineers call machines. A store is laid out like any other:</p>
+  <figure><div class="scroll"><div id="d1" style="min-width:700px"></div></div>
+  <figcaption>One store. A customer hands a cashier an order. The pieces are fetched, the cashier assembles them, and the customer leaves with one token.</figcaption></figure>
+  <p>Think of each token as a <b>custom jigsaw puzzle</b>. The cashier fits the pieces together, sands any piece that does not sit flush, and weighs the finished puzzle. The weight goes on the receipt: it is the answer the customer came for. You are paid per token, not by weight. Every customer's puzzle is different, but they are all built from the same catalogue of pieces, and each customer is back for the next one 80 thousandths of a second later.</p>
+  <div class="kpis" id="k1"></div>
+  <p class="small muted">The catalogue is the AI model itself: 671 GB of numbers. Making one token means fitting together about 37 GB of them: the basic pieces every puzzle needs, plus eight categories of pieces in each of 58 aisles.</p>
+</section>
+
+<section class="step" id="step-2" data-title="The budget" hidden>
+  <span class="n">STEP 2 OF 9</span><h2>Your budget is <span class="bud"></span> a year, and it is already spent</h2>
+  <p>A useful rule of thumb: <b>one watt, running for a year, costs one dollar.</b> So a budget in dollars is also a size in watts.</p>
+  <div class="card">
+    <label for="bud" style="display:block;margin-bottom:6px"><b>Your annual budget, in millions of dollars</b></label>
+    <input type="number" id="bud" value="200" min="1" step="1" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:140px">
+    <p style="margin:10px 0 0"><span class="bud"></span> a year runs <b><span class="mw"></span></b>. Change the figure and every step of the case follows it.</p>
+  </div>
+  <h3>Where the dollar comes from</h3>
+  <div id="split2"></div>
+  <p>Electricity is about three quarters of it: 8.65 cents a kilowatt-hour, around the clock, is 76 cents for one watt-year. The remaining quarter stands for the other costs of running the site, such as staff, maintenance and network. The contract is signed: you pay it whether the stores are busy or not. The buildings and the stores are bought and paid for.</p>
+  <h3>Where the power goes</h3>
+  <div id="d2"></div>
+  <p>Not all of it reaches a store. Cooling and power conversion take their share first, and what is left runs the stores. Each kind of store has its own running cost:</p>
+  <div class="scroll"><table id="t2"></table></div>
+  <p class="small muted">The electricity price is the US industrial average for October 2025 from the Energy Information Administration. The other quarter is an assumption chosen to round the total to one dollar; it is not a sourced figure. The rule assumes the full power is drawn all year. Real contracts usually fix 80% to 90% of the bill and leave the rest to vary with use.</p>
+  <p>You may trade in the market: sell stores, buy other kinds, swap. What you cannot do is spend more than <span class="bud"></span>, or spend less.</p>
+</section>
+
+<section class="step" id="step-3" data-title="The analyst report" hidden>
+  <span class="n">STEP 3 OF 9</span><h2>The analyst report: four levels for one store</h2>
+  <p>Your analyst put four numbers side by side for each kind of store. They run from what a store sells today to the most it could ever hand out.</p>
+  <ul>
+    <li><b>Today.</b> What one store sells now.</li>
+    <li><b>The analyst's recommendation.</b> Rearranged shelves and specialist cashiers, made possible by a method called the FAT. Steps 7 and 8 explain both. This is the number you are asked to beat.</li>
+    <li><b>A single-category store.</b> Suppose every customer wanted the same category of pieces. One trip to the warehouse stocks every counter, nobody waits, and every cashier assembles all day.</li>
+    <li><b>The Super Bowl.</b> Suppose every customer wanted the very same finished puzzle. You make it once and send everyone a copy, the way a broadcaster sends one live game to every home. Only the line out of the store limits you.</li>
+  </ul>
+  <h3>The Super Bowl number</h3>
+  <div class="kpis" id="k3" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+  <p class="small muted">This one is too large to draw beside the others. It is the outer edge of the business, not a plan.</p>
+  <figure><div id="d3" style="display:flex;flex-direction:column;gap:20px"></div>
+  <figcaption>Tokens a second from one store, drawn to scale.</figcaption></figure>
+  <p class="q" id="q3"></p>
+  <div class="scroll"><table id="t3"></table></div>
+  <p class="small muted">Tokens a second from one store, and what a million tokens cost at that rate at one dollar for one watt for a year.</p>
+  <p>Real customers sit between these levels. They do not all want the same thing, and they are not all different either: a tenth of the categories take a third or more of the visits. Think of it as one dial, the share of the work that is already done or already within reach when the customer arrives.</p>
+  <div class="card">
+    <h3>Turn the dial</h3>
+    <label for="h3" style="display:block;margin-bottom:6px">Share of customers asking for a token that has already been made: <b class="num" id="h3v"></b></label>
+    <input type="range" id="h3" min="0" max="7" step="1" value="0" style="width:100%">
+    <div class="scroll"><table id="t3b" style="margin-top:10px"></table></div>
+    <p class="small muted" style="margin-bottom:0">A token already made is only delivered. The rest are made the usual way. The line out of the store is the cap.</p>
+  </div>
+  <p class="small muted">The single-category figure is the store's peak assembly speed divided by the pieces one token needs. The Super Bowl figure assumes one full network packet (1,500 bytes) per token per customer on the store's own ports. Both ignore reading the customer's request. They are yardsticks, not targets.</p>
+</section>
+
+<section class="step" id="step-4" data-title="Where the day goes" hidden>
+  <span class="n">STEP 4 OF 9</span><h2>Your cashiers spend almost the whole day waiting</h2>
+  <p>The counters are not empty. There is nearly always a customer standing at each one. But the cashier is not assembling. The cashier is waiting for a runner to come back from the warehouse with the pieces.</p>
+  <figure><div class="scroll"><div id="d4" style="min-width:700px"></div></div>
+  <figcaption id="c4"></figcaption></figure>
+  <div class="cols" id="k4"></div>
+  <p>Your store reports say the counters are busy all day, because a counter with a customer at it counts as busy. That number tells you nothing. The number that matters is how much of the day a cashier spends actually assembling.</p>
+  <p id="p4"></p>
+</section>
+
+<section class="step" id="step-5" data-title="Batching" hidden>
+  <span class="n">STEP 5 OF 9</span><h2>Batching: one trip to the warehouse for everyone at the counter</h2>
+  <p>Your stores already use one trick. Instead of the runner fetching the box of candy pieces for one customer, taking it back, and fetching it again for the next, a group of customers stands at the counter together. The box comes once and the cashier uses it for whoever in the group needs candy pieces.</p>
+  <figure><div class="scroll"><div id="d5" style="min-width:700px"></div></div>
+  <figcaption>Batching groups customers by when they arrive. Whoever is in the store at the same moment shares the runner's trips.</figcaption></figure>
+  <div class="scroll"><table id="t5"></table></div>
+  <p>Batching has two limits. Everyone in the group waits for everyone else, and you have promised each customer a token every 80 thousandths of a second, so the group cannot grow forever. And customers want different things: the basics are shared by the whole group, but a rarely wanted category is still fetched for the one or two people who asked for it.</p>
+</section>
+
+<section class="step" id="step-6" data-title="Where the money goes" hidden>
+  <span class="n">STEP 6 OF 9</span><h2>Almost none of your money pays for assembly</h2>
+  <p>Take one dollar spent running a store and follow it.</p>
+  <div class="legend"><span><i class="k1"></i>Assembling pieces (the arithmetic)</span><span><i class="k3"></i>The runner (fetching pieces from the warehouse)</span><span><i class="kg"></i>Keeping the store open while cashiers wait</span></div>
+  <div id="d6" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div class="scroll"><table id="t6"></table></div>
+  <p class="small muted">The runner's share and the assembly share are the analyst's estimates from published figures for memory and arithmetic energy. The rest is what the store draws just for being open with customers waiting.</p>
+</section>
+
+<section class="step" id="step-7" data-title="The analyst's ideas" hidden>
+  <span class="n">STEP 7 OF 9</span><h2>The analyst's first ideas</h2>
+  <p>The analyst borrowed from retail. <b>Put the most-used pieces beside the cashiers. Give each cashier a category of pieces. Send each customer to the cashiers who have the pieces they need.</b></p>
+  <figure><div class="scroll"><div id="d7" style="min-width:700px"></div></div>
+  <figcaption>Batching grouped customers by when they arrive. This groups them by what they want. Everyone who needs candy pieces goes to the candy counter, from whichever store, so even a rarely wanted category gets a queue and its pieces can stay on the shelf.</figcaption></figure>
+  <ul>
+    <li><b>One catalogue across many stores.</b> A cashier's own shelf is tiny and one store's shelves hold a fraction of a percent of the catalogue. Join stores on a fast network and their shelves add up.</li>
+    <li><b>Counters follow demand.</b> When the candy counter is swamped and the next counter is idle, the idle cashier is given candy pieces too. It is a one-time restock, the way a just-in-time shop works.</li>
+    <li><b>One condition.</b> A customer's puzzle is now put together at several counters, in whatever order the pieces arrive, and it has to come out identical every time. The recommendation relies on a method called the FAT for that. The next step explains why this is hard.</li>
+  </ul>
+  <div id="d7b" style="display:flex;flex-direction:column;gap:18px"></div>
+  <div class="scroll"><table id="t7"></table></div>
+  <p id="p7"></p>
+</section>
+
+<section class="step" id="step-8" data-title="Why it's difficult" hidden>
+  <span class="n">STEP 8 OF 9</span><h2>Why nobody has done this already</h2>
+  <p>The analyst's ideas sound like common sense. Two things have stopped every chain from acting on them, and they are really one problem seen twice.</p>
+
+  <h3>1. The order of assembly</h3>
+  <p>A cashier builds the puzzle one piece at a time, sanding each piece to sit flush against what is already on the board. What gets sanded off depends on what was placed first, so the finished weight depends on the order. Here is a scale that shows three digits, weighing the same four pieces in two orders.</p>
+  <div class="cols" id="r8"></div>
+  <p>Two cashiers who assemble in different orders hand over puzzles of different weights for the same order. And your customers must receive the identical token every time.</p>
+  <ul>
+    <li><b>One customer, one cashier, start to finish.</b> A half-built puzzle cannot be split across specialist counters or handed to the next cashier.</li>
+    <li><b>No finishing elsewhere.</b> Another store sands in a different order, and so does the customer's phone. Its pieces will not sit flush against yours.</li>
+    <li><b>So the pieces must come to the cashier.</b> The customer cannot go to where the pieces are, and that is why the runner sets the pace.</li>
+  </ul>
+  <p class="small muted">This is observed, not theoretical. One public engine that runs large models on ordinary processors reports the same model giving different tokens on two processor families, and had to fix the order of its sums to combine work from several machines. Its whole-number sums came out identical everywhere.</p>
+
+  <h3>2. The FAT, and what it costs</h3>
+  <p>The analyst's recommendation relies on a method your engineers call the <b>FAT</b> (Faster Abadir Transformer). It cuts every piece exactly, so nothing is sanded. A puzzle can then be assembled in any order, by any cashier, at any store, and the work runs on simpler, cheaper tools. Take it as given that it works. Designing it is not your job. Your job is to decide whether you can do more with it than the analyst did.</p>
+  <p>It has a price. Today's cashiers are not equipped for it. An exact fit made from scratch takes about <b>three motions where sanding takes one</b>. Each motion uses about a third of the energy, so with nothing reused the saving is cancelled and the cashiers assemble a third as fast. The FAT pays only when work is reused: pieces already on the cashier's shelf, a trip shared with other customers, a section already assembled.</p>
+  <div class="scroll"><table id="t8f" class="thw"></table></div>
+  <p id="p8f"></p>
+
+  <h3>3. Guess ahead, or react</h3>
+  <p>Without the freedom to assemble in any order, you have to guess what customers will want, stock each store's shelves in advance, and send customers where you think their pieces are. Operations people call this push. When the guess is wrong, it costs a trip to the warehouse.</p>
+  <ul>
+    <li>Guessing one step ahead, a public engine was right 71.6% of the time. Guessing from the customer's previous token, 41.3%.</li>
+    <li>A pre-stocked set of popular pieces covered 70% of visits for the customers it was built from and 57.7% for new customers.</li>
+    <li id="l8p"></li>
+  </ul>
+  <p>With order freedom you can react instead: see what the customer wants now and send them to the counter that already has the pieces. That is pull. It does not remove every decision. Someone still chooses what sits on which shelf, and routed customers walk the network between stores.</p>
+
+  <h3>Three smaller walls</h3>
+  <ul>
+    <li><b>The network between stores.</b> The analyst's recommendation is already limited by it at both kinds of store.</li>
+    <li><b>The promise to each customer.</b> A token every 80 thousandths of a second limits how long anyone can wait for a shared trip.</li>
+    <li id="l8w"></li>
+  </ul>
+</section>
+<section class="step" id="step-9" data-title="Your move" hidden>
+  <span class="n">STEP 9 OF 9</span><h2>How would you spend the <span class="bud"></span>?</h2>
+  <div class="scroll"><table id="t8"></table></div>
+  <p class="q">You are spending the money either way. What is the most you can sell with it, and how do you know?</p>
+  <ul>
+    <li><b>Can you beat the analyst at one store?</b> Rearrange the shelves, change who stands where, guide customers as they come in. The analyst's plan still leaves most of the assembly capacity unused at the best stores. What is in the way, and what would move it?</li>
+    <li><b>Is the best store still the best?</b> You gave up on the processor stores because their cashiers were idle 99.9% of the day. Under the analyst's plan a dollar spent there sells more than a dollar spent at the GPU stores. Would you sell some of one to buy the other?</li>
+    <li><b>Could customers finish the job at home?</b> Every customer carries a small store in their pocket, paid for and powered by them. A phone makes about <span class="num" id="ph8"></span> tokens a second on a small catalogue today. What if you sold partly assembled puzzles and let the phone finish them?</li>
+    <li><b>Something else entirely.</b> Everything is on the table.</li>
+  </ul>
+  <h3>The rules</h3>
+  <ul>
+    <li>You spend <span class="bud"></span> a year, no more and no less. What is built is paid for.</li>
+    <li>You may sell, buy and swap stores. New GPU stores of the best kind cannot be bought this year. Processor stores are cheap and plentiful.</li>
+    <li>The customer must receive exactly the same token they would have received before. Not nearly the same: identical.</li>
+    <li>Every customer still gets a token every 80 thousandths of a second.</li>
+    <li>You may rely on the FAT as described in step 8, with its price: three motions for one unless work is reused.</li>
+  </ul>
+  <h3>What a good answer shows</h3>
+  <ul>
+    <li>The maximum your arrangement could sell, what it sells today, and how much of that gap your plan closes.</li>
+    <li>What is in the way of the rest, and the lever that would move it.</li>
+    <li>Every number you relied on, where it came from, and how you reasoned from it to your estimate.</li>
+  </ul>
+  <p class="foot">The numbers in this case come from a worked model: the companion page Granite Rapids Memory Map and the spreadsheet Memory Map Model, which hold the assumptions, sources and formulas. They are an aid, not the answer.</p>
+</section>
+</main>
+<div class="nav"><button id="back" type="button">Back</button><button id="all" type="button">Show all steps</button><button id="next" class="primary" type="button">Next</button></div>
+</div>
+<script>
+// ---- model (pure) ----
+const SHAPE = { experts: 256, topk: 8, sharedShare: 16.5 / 671, hidden: 16384 };
+const SKEW = { measured: [["hot", 0.1, 4], ["warm", 0.3, 4 / 3], ["cold", 0.6, 1 / 3]], uniform: [["all", 1, 1]] };
+const PLAT = [
+  { id: "gnr", ports: 2, name: "Granite Rapids server", sub: "2 × Xeon 6980P · 256 cores", unit: "server", cashier: "processor core", pooled: true, B: 1, mac: 5.243e14, watts: 1398,
+    pub: { rate: 14.7, A: 36.953125e9, what: "DeepSeek-R1 (671 billion weights) at 8-bit integer on this server, one request at a time: 67.99 ms per token (LMSYS, 14 Jul 2025)" },
+    model: { M: 671e9, min: 100, max: 1000, step: 1, dense: false, layers: 58 }, halls: { n: 2, cols: 16, rows: 8, label: "Xeon 6980P processor · 128 cashiers (cores)" },
+    tiers: [{ k: "shelf", store: "Cashier's shelf", mach: "core cache (L2)", each: 2e6, count: 256, per: "per core", cost: 1.75, cache: 1 },
+      { k: "stock", store: "Stockroom", mach: "shared cache (L3)", each: 504e6, count: 2, per: "per processor", cost: 10, est: 1, cache: 1 },
+      { k: "ware", store: "Warehouse", mach: "DRAM", each: 1152e9, count: 2, per: "per processor", cost: 160, road: 1.21e12 }],
+    src: "Packet figures (GRANITE_RAPIDS.md, figures.json): MLPerf v6.1 systems with 12 x 96 GB MRDIMM-8800 per processor; memory road 1,210 GB/s measured (1,690 at peak); 1,049 trillion 8-bit operations/s; 1,185 to 1,398 W at full load. Caches: 48 KB and 2 MB per core, 504 MB shared. One customer at a time, because every published run of a model this size on this server is single-stream; no batched figure exists. Packet cross-check: the factory floor is 0.17% busy on a 70-billion-weight model one request at a time, 2.9% on the best batched run of an 8-billion-weight model." },
+  { id: "spr", ports: 2, name: "Sapphire Rapids Max server", sub: "2 × Xeon Max 9480 · 112 cores · fast memory", unit: "server", cashier: "processor core", pooled: true, B: 1, mac: 2.18e14, watts: 1036,
+    pub: null,
+    model: { M: 671e9, min: 100, max: 1000, step: 1, dense: false, layers: 58 }, halls: { n: 2, cols: 14, rows: 4, label: "Xeon Max 9480 processor · 56 cashiers (cores)" },
+    tiers: [{ k: "shelf", store: "Cashier's shelf", mach: "core cache (L2)", each: 2e6, count: 112, per: "per core", cost: 1.75, cache: 1 },
+      { k: "stock", store: "Stockroom", mach: "shared cache (L3)", each: 112.5e6, count: 2, per: "per processor", cost: 10, est: 1, cache: 1 },
+      { k: "fast", store: "Back room", mach: "fast memory (HBM)", each: 64e9, count: 2, per: "per processor", cost: 31, main: 1, road: 1.446e12 },
+      { k: "ware", store: "Warehouse", mach: "DRAM", each: 512e9, count: 2, per: "per processor", cost: 160, road: 0.522e12 }],
+    src: "Packet figures (BASELINE_MACHINES.md, figures.json): 64 GB of HBM2e per processor; roads 1,446 GB/s on fast memory and 522 GB/s on DRAM; 218 trillion 8-bit operations/s per processor; 1,036 W at full load on the sister part. 1 TB of DRAM is the published MLPerf system for this processor. Caches: 2 MB per core, 112.5 MB shared. No output is published for a model of this size on this server, so today is the model's own memory-road estimate." },
+  { id: "h200", ports: 8, name: "H200 GPU machine", sub: "8 × NVIDIA H200 · 141 GB each", unit: "machine", cashier: "GPU processing block (SM)", pooled: true, B: 356, mac: 7.916e15, watts: 10200,
+    pub: { rate: 4448, A: 36.953125e9, what: "DeepSeek-R1 (671 billion weights) on 8 x H200, MLPerf v5.1 Server at 80 ms per token: 556 tokens/s per GPU (NVIDIA; row not verified by MLCommons)" },
+    model: { M: 671e9, min: 100, max: 1000, step: 1, dense: false, layers: 58 }, halls: { n: 8, cols: 22, rows: 6, label: "H200 GPU · 132 cashiers (SMs)" },
+    tiers: [{ k: "shelf", store: "Cashier's shelf", mach: "GPU L1 and shared memory", each: 256e3, count: 1056, per: "per SM", cost: 1.4, est: 1, cache: 1 },
+      { k: "stock", store: "Stockroom", mach: "GPU L2 cache", each: 50e6, count: 8, per: "per GPU", cost: 10, est: 1, cache: 1 },
+      { k: "ware", store: "Warehouse", mach: "GPU memory (HBM)", each: 141e9, count: 8, per: "per GPU", cost: 55, road: 38.4e12 }],
+    src: "Packet figures (BASELINE_MACHINES.md, figures.json): 141 GB and 4.8 TB/s per GPU, 1,979 trillion 8-bit operations/s per GPU, rated 10.2 kW. Caches from the NVIDIA Hopper tuning guide and Hot Chips 2022 (132 SMs, 256 KB per SM, 50 MB L2; H100 documents, assumed the same on H200). 356 customers at once is 4,448 tokens/s at 80 ms per token. Packet cross-check: the factory floor is 29.2% busy at the 33,071 tokens/s run of a 70-billion-weight model." },
+  { id: "iphone", ports: 0, name: "iPhone 17 Pro", sub: "A19 Pro · 12 GB unified memory", unit: "phone", cashier: "CPU, GPU or Neural Engine", pooled: false, B: 1, mac: 1.75e13, watts: 10,
+    pub: { rate: 17.2, A: 3e9, what: "Llama 3.2 3B on an iPhone 17 Pro, measured on the CPU (Software Mansion benchmark). Apple reports 30 for its own 3-billion-weight model on an iPhone 15 Pro" },
+    model: { M: 3e9, min: 1, max: 12, step: 1, dense: true, layers: 28 }, halls: { n: 1, cols: 6, rows: 1, label: "A19 Pro · 2 fast and 4 small CPU cores, with a GPU and Neural Engine on the same chip" },
+    tiers: [{ k: "shelf", store: "Cashier's shelf", mach: "core-cluster cache (L2)", each: 11e6, count: 2, per: "per cluster, average", cost: 2.6, est: 1, cache: 1 },
+      { k: "stock", store: "Stockroom", mach: "system-level cache", each: 32e6, count: 1, per: "per chip", cost: 10, est: 1, cache: 1 },
+      { k: "ware", store: "Warehouse", mach: "unified memory (LPDDR5X)", each: 12e9, count: 1, per: "per phone", cost: 160, est: 1, road: 75.8e9 }],
+    src: "Cache sizes (16 MB and 6 MB cluster caches, 32 MB system cache) and 12 GB of LPDDR5X at about 76 GB/s are from a secondary page citing Wikipedia. Apple does not publish the Neural Engine's rate for this chip; 35 trillion operations/s is that page's figure (Apple gives 38 trillion for the M4). Apple's Metal documentation: the CPU and GPU share system memory. The warehouse cost is the generic DRAM figure and is probably too high for a phone. 10 W is the sustained draw measured on older phones (8.5 to 13.8 W)." }];
+function compute(pl, p) {
+  const { M, B, S, skew, group, sw, ports } = p, T = pl.tiers, n = T.length, dense = pl.model.dense;
+  const Sh = dense ? M : M * SHAPE.sharedShare, Ex = M - Sh, kE = SHAPE.topk / SHAPE.experts;
+  const A = Sh + Ex * kE, expertBytes = dense ? 0 : Ex / (pl.model.layers * SHAPE.experts);
+  const cap1 = T.map(t => t.each * t.count), cacheCap = T.reduce((s, t, i) => s + (t.cache ? cap1[i] : 0), 0);
+  function layout(pool, ideal) {
+    const tokens = pool * B;
+    const cls = [{ id: "shared", bytes: Sh, m: tokens, fixed: true }].concat(dense ? [] : SKEW[skew].map(([id, f, mult]) => ({ id, bytes: Ex * f, m: tokens * kE * mult })));
+    const free = cap1.map(c => c * pool), e = T.map(() => 0), held = T.map(() => 0), hauled = T.map(() => 0);
+    let todayShare = null;
+    if (!ideal) { let rem = M; todayShare = T.map((t, i) => { if (i === n - 1) return rem / M; if (!t.main) return 0; const x = Math.min(cap1[i], rem); rem -= x; return x / M; }); }
+    for (const k of cls) {
+      k.b = T.map(() => 0); let rem = k.bytes;
+      for (let i = 0; i < n; i++) { const x = i === n - 1 ? rem : ideal ? Math.min(rem, free[i]) : k.bytes * todayShare[i]; k.b[i] = x; free[i] -= x; rem -= x; }
+      k.v = k.fixed ? 1 : 1 - Math.exp(-k.m);
+      let fetch = 0;
+      for (let i = 0; i < n; i++) { held[i] += k.b[i]; if (i > 0) { const x = k.b[i] * T[i].cost * k.v; e[i] += x; fetch += x; hauled[i] += k.b[i] * k.v; } }
+      e[0] += k.bytes * T[0].cost * k.m;
+      k.perUse = fetch / (k.bytes * k.m) + T[0].cost; k.uses = k.fixed ? k.m : k.m / k.v;
+    }
+    const picks = dense ? 1 : SHAPE.topk + 1, g = pool / pl.model.layers;   // stops per aisle; machines holding one aisle
+    const stops = group === "aisle" ? (g > 1 ? g * (1 - Math.pow(1 - 1 / g, picks)) : 1) : picks;
+    const netHops = ideal ? pl.model.layers * stops * (1 - 1 / pool) : 0;
+    const r = { cls, tokens, e: e.map(x => x / tokens), share: held.map(x => x / M), hauled: hauled.map(x => x / tokens) };
+    const hostPorts = pool * ports;   // one switch, then leaf and spine, then three layers
+    r.swHops = pool <= 1 ? 0 : hostPorts <= sw.ports ? 1 : hostPorts <= sw.ports * sw.ports / 2 ? 3 : 5;
+    r.netCost = (r.swHops * sw.pj + 2 * sw.end) * 8;   // pJ per byte: switches crossed plus the adapter and optics at each end
+    r.netHops = netHops; r.netBytes = netHops * 2 * SHAPE.hidden; r.moveNet = r.netBytes * r.netCost;
+    r.moveIn = ideal ? (A / T[0].each) * SHAPE.hidden * T[1].cost : 0; r.move = r.moveIn + r.moveNet;
+    r.total = r.e.reduce((a, b) => a + b, 0) + r.move;
+    r.ceiling = pl.mac / A; r.roadTok = Infinity;
+    T.forEach((t, i) => { if (t.road && r.hauled[i] > 0) r.roadTok = Math.min(r.roadTok, t.road / r.hauled[i]); });
+    r.netTok = r.netBytes > 0 ? ports * sw.gbps * 1e9 / 8 / r.netBytes : Infinity; r.powerTok = pl.watts / ((r.total + A * 0.32) * 1e-12);   // the power supply divided by the energy to fetch and scan one word (scanning at 0.32 pJ per multiply-add)
+    r.limit = Math.min(r.roadTok, r.netTok, r.ceiling, r.powerTok);
+    r.laneRate = pl.mac / T[0].count / T[0].each;   // words a second one lane can serve for the block on its shelf
+    r.fixed = Math.min(r.limit, r.laneRate / pool);    // fixed lanes: the lane holding a block every word needs sets the pace
+    r.lanes = cls.map(k => { const share = k.bytes * (k.fixed ? 1 : k.m / tokens) / A, need = share * pool * T[0].count, one = k.bytes / T[0].each; return { id: k.id, share, need, one, copies: one > 0 ? need / one : 0 }; });
+    r.hauledFar = r.hauled.reduce((s, x, i) => s + (T[i].cache ? 0 : x), 0); r.inCache = r.share.reduce((s, x, i) => s + (T[i].cache ? x : 0), 0);
+    return r;
+  }
+  const fitPool = Math.ceil(M / cacheCap), today = layout(1, false);
+  let headPool = 1;   // the pool size with the largest saving, searched up to 2,000 machines
+  if (pl.pooled) { let best = Infinity; const cand = [fitPool]; for (let k = 0; k <= 80; k++) cand.push(Math.max(1, Math.round(Math.pow(2000, k / 80))));
+    for (const c of cand) { if (c > 2000) continue; const x = layout(c, true).total; if (x < best - 1e-9) { best = x; headPool = c; } } }
+  const pubRate = pl.pub ? pl.pub.rate * pl.pub.A / A : null, todayRate = pubRate === null ? today.limit : pubRate;   // published output, scaled by the weights one word uses
+  return { pubRate, todayRate, Sh, Ex, A, expertBytes, cap1, cacheCap, fitPool, headPool, today, ideal: layout(S, true), ideal1: layout(1, true), head: layout(headPool, true), arithInt: A * 0.10, layout };
+}
+
+// ---- page ----
+(function () {
+  const $ = id => document.getElementById(id);
+  const PRICE = 0.0865, ENERGY_WY = PRICE * 8.76, WY = 1, PJ = WY / 31536000, PUE = 1.56;   // $ per kWh (EIA US industrial average, Oct 2025); electricity for one watt-year; rule of thumb: $1 all-in per watt-year; $ per joule; power in per watt delivered
+  let BUDGET = 200e6, FEED_W, STORE_W, STORE_SHARE;   // annual budget in dollars; the feed it runs; what reaches the stores
+  const nf = (x, d = 0) => x.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const sig = x => x >= 100 ? nf(x) : x >= 10 ? nf(x, 1) : x >= 0.1 ? nf(x, 2) : nf(x, 4);
+  const big = x => x >= 1e9 ? sig(x / 1e9) + " billion" : x >= 1e6 ? sig(x / 1e6) + " million" : sig(x);
+  const pct = x => (x > 0.99 && x < 1 ? nf(x * 100, 1) : x >= 0.1 ? nf(x * 100) : x >= 0.01 ? nf(x * 100, 1) : x >= 0.0001 ? nf(x * 100, 2) : nf(x * 100, 3)) + "%";
+  const usd = x => "$" + (x >= 1000 ? nf(x) : x >= 1 ? nf(x, 2) : x >= 0.01 ? nf(x, 3) : x >= 0.0001 ? nf(x, 5) : Number(x.toPrecision(2)).toFixed(Math.max(0, 1 - Math.floor(Math.log10(x)))));
+  const PACKET = 1500, FLOAT = 0.32, INT = 0.10;   // bytes sent per delivered token (assumed); pJ per multiply-add (Jouppi 2021, 7 nm)
+  const sw = { ports: 64, gbps: 400, pj: 1945.3 / (64 * 400e9) * 1e12, end: 33.9 / 400e9 * 1e12 };
+  const P = id => PLAT.find(p => p.id === id);
+  const run = pl => compute(pl, { M: pl.model.M, B: pl.B, S: 1, skew: "measured", group: "scattered", sw, ports: pl.ports });
+  const whole = v => Math.abs(v - Math.round(v)) < 1e-9 ? nf(v) : sig(v);
+  function render() {
+  FEED_W = BUDGET / WY; STORE_W = FEED_W / PUE; STORE_SHARE = STORE_W * WY;
+  const S = {};
+  [["gpu", "h200", "GPU store", "8 × H200"], ["cpu", "gnr", "Processor store", "2 × Xeon 6980P"], ["phone", "iphone", "Customer's phone", "iPhone 17 Pro"]].forEach(([k, id, name, kit]) => {
+    const pl = P(id), r = run(pl), h = r.head;
+    S[k] = { pl, r, name, kit, cashiers: pl.tiers[0].count, watts: pl.watts, today: r.todayRate, max: r.today.ceiling, plan: h.limit, pool: r.headPool, fetch: r.today.total * 1e-12, arith: r.arithInt * 1e-12,
+      storeJ: pl.watts / r.todayRate, stores: Math.round(STORE_W / pl.watts), way: h.limit >= h.ceiling ? "nothing: every cashier assembling" : h.limit >= h.netTok ? "the network between stores" : "the runner", B: pl.B,
+      planFetch: h.total * 1e-12, bowl: pl.ports * sw.gbps * 1e9 / (PACKET * 8), bowlJ: PACKET * (sw.pj + 2 * sw.end) * 8e-12, rare: r.today.cls[r.today.cls.length - 1].uses, A: r.A, hauled: r.today.hauledFar, shelf: pl.tiers[0].each, cache: r.cacheCap, M: pl.model.M };
+  });
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 13}" ${o.mid ? 'text-anchor="middle"' : o.end ? 'text-anchor="end"' : ""} ${o.bold ? 'font-weight="600"' : ""} ${o.mono ? 'font-family="IBM Plex Mono, ui-monospace, monospace"' : ""} style="fill:var(${o.col || "--ink"})">${s}</text>`;
+  function arrow(x1, y1, x2, y2, col, w, dash) {
+    const h = w * 2 + 5, dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1), ex = x2 - dx * h, ey = y2 - dy * h;
+    const head = dx ? `${x2},${y2} ${ex},${y2 - h * 0.6} ${ex},${y2 + h * 0.6}` : `${x2},${y2} ${x2 - h * 0.6},${ey} ${x2 + h * 0.6},${ey}`;
+    return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" style="stroke:var(${col})" stroke-width="${w}" ${dash ? 'stroke-dasharray="5 5"' : ""}/><polygon points="${head}" style="fill:var(${col})"/>`;
+  }
+  const box = (x, y, w, h, col, op) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="fill:var(${col});fill-opacity:${op};stroke:var(${col})" stroke-width="1.5"/>`;
+  const people = (x, y, n, r = 9) => Array.from({ length: n }, (_, k) => `<circle cx="${x + k * (r * 2 + 5)}" cy="${y}" r="${r}" style="fill:var(--s4)"/>`).join("");
+  const g = S.gpu, c = S.cpu, ph = S.phone;
+
+  // step 1
+  $("d1").innerHTML = `<svg viewBox="0 0 900 250" role="img" aria-label="A store: customers at a cashier with a small shelf of their own, a stockroom behind, and a large warehouse reached by a runner">` +
+    people(30, 120, 3) + T(60, 152, "Customers", { mid: 1, bold: 1 }) + T(60, 169, "each wants one token", { mid: 1, size: 11.5, col: "--ink2" }) + arrow(110, 120, 178, 120, "--ink2", 2) +
+    `<rect x="184" y="62" width="190" height="118" rx="8" style="fill:var(--soft);stroke:var(--line)"/>` + T(279, 86, "Cashier", { mid: 1, bold: 1 }) + T(279, 102, "a processor core", { mid: 1, size: 11.5, col: "--ink2" }) +
+    `<rect x="200" y="114" width="158" height="20" rx="3" style="fill:var(--s1);fill-opacity:.3;stroke:var(--s1)" stroke-width="1.5"/>` + T(279, 152, "Cashier's own shelf: within reach", { mid: 1, size: 11.5 }) + T(279, 168, "the core's own cache", { mid: 1, size: 11.5, col: "--ink2" }) +
+    box(420, 80, 150, 82, "--s2", 0.18) + T(495, 108, "Stockroom", { mid: 1, bold: 1 }) + T(495, 126, "a few steps away", { mid: 1, size: 11.5 }) + T(495, 142, "shared cache", { mid: 1, size: 11.5, col: "--ink2" }) +
+    box(640, 30, 240, 190, "--s3", 0.12) + T(760, 60, "Warehouse", { mid: 1, bold: 1 }) + T(760, 78, "holds the whole catalogue", { mid: 1, size: 11.5 }) + T(760, 94, "main memory", { mid: 1, size: 11.5, col: "--ink2" }) +
+    ["Candy", "Batteries", "Chargers", "Phone cases"].map((n, k) => `<rect x="${656 + (k % 2) * 108}" y="${110 + Math.floor(k / 2) * 44}" width="100" height="34" rx="4" style="fill:var(--panel);stroke:var(--s3)"/>` + T(706 + (k % 2) * 108, 131 + Math.floor(k / 2) * 44, n, { mid: 1, size: 11.5 })).join("") +
+    arrow(636, 206, 380, 206, "--s3", 5) + T(508, 196, "The runner fetches what the cashier lacks", { mid: 1, size: 12, bold: 1 }) + T(508, 234, "the memory road", { mid: 1, size: 11.5, col: "--ink2" }) + `</svg>`;
+  $("k1").innerHTML = [[nf(g.stores), "GPU stores in your chain today"], [nf(g.today), "tokens a second from each store"], [big(g.stores * g.today), "tokens a second across the chain"]].map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+
+  // step 2
+  $("d2").innerHTML = `<div class="bar" style="height:30px"><i class="k1" style="width:${STORE_SHARE / BUDGET * 100}%"></i><i class="kg" style="width:${(1 - STORE_SHARE / BUDGET) * 100}%"></i></div><div class="legend" style="margin-top:8px"><span><i class="k1"></i>Runs the stores: $${nf(STORE_SHARE / 1e6, 1)} million</span><span><i class="kg"></i>Cooling and power conversion: $${nf((BUDGET - STORE_SHARE) / 1e6, 1)} million</span></div>`;
+  $("t2").innerHTML = `<thead><tr><th>Kind of store</th><th class="r">Cashiers</th><th class="r">Running cost a year</th><th class="r">Stores your budget runs</th><th>Where you stand</th></tr></thead><tbody>` +
+    [[g, "Every store you own today. No new ones can be bought this year."], [c, "You sold yours. They are cheap to buy back."]].map(([s, w]) => `<tr><td><b>${s.name}</b><br><span class="small muted">${s.kit}</span></td><td class="r">${nf(s.cashiers)}</td><td class="r">$${nf(s.watts * WY)}</td><td class="r">${nf(s.stores)}</td><td>${w}</td></tr>`).join("") +
+    `<tr><td><b>${ph.name}</b><br><span class="small muted">${ph.kit}</span></td><td class="r">a few</td><td class="r">$0 to you</td><td class="r">not yours</td><td>The customer bought it and pays to charge it.</td></tr></tbody>`;
+
+  // step 3
+  const versus = (s, rows) => { const top = Math.max(...rows.map(r => r[1])); return `<div><h3 style="margin-bottom:8px">${s.name} <span class="muted" style="font-weight:400">· ${s.kit}</span></h3>` + rows.map(r => `<div class="rowbar" style="margin-top:6px"><span>${r[0]}</span><div class="bar"><i class="${r[2]}" style="width:${Math.max(0.3, r[1] / top * 100)}%"></i></div><span class="v">${sig(r[1])} a second</span></div>`).join("") + `</div>`; };
+  const mult = (v, s) => { const m = v / s.today; return m < 10 ? nf(m, 1) : m >= 1e6 ? Number((m / 1e6).toPrecision(2)) + " million" : nf(Number(m.toPrecision(2))); };
+  const ladder = s => `<div><h3 style="margin-bottom:8px">${s.name} <span class="muted" style="font-weight:400">· ${s.kit}</span></h3>` +
+    [["Single-category store", s.max, "k2"], ["Analyst's recommendation", s.plan, "k4"], ["Today", s.today, "k1"]].map(r => `<div class="rowbar lad" style="margin-top:6px"><span>${r[0]}</span><div class="bar"><i class="${r[2]}" style="width:${Math.max(0.3, r[1] / s.max * 100)}%"></i></div><span class="v">${sig(r[1])}${r[1] === s.today ? "" : " · " + mult(r[1], s) + "× today"}</span></div>`).join("") + `</div>`;
+  $("k3").innerHTML = [g, c].map(s => `<div class="kpi"><b>${big(s.bowl)}</b><span>${s.name}: tokens a second if every customer wanted the same token. ${mult(s.bowl, s)}× today.</span></div>`).join("");
+  $("d3").innerHTML = ladder(g) + ladder(c);
+  $("q3").textContent = `Your best store sells ${pct(g.today / g.max)} of what it would if every customer wanted the same category of pieces. The analyst's recommendation gets it to ${pct(g.plan / g.max)}.`;
+  const cpm = (s, v) => usd(s.watts / v * 1e6 * PJ);
+  $("t3").innerHTML = `<thead><tr><th>Level and what limits the store</th><th class="r">GPU store</th><th class="r">Cost per million</th><th class="r">Processor store</th><th class="r">Cost per million</th></tr></thead><tbody>` +
+    [["The Super Bowl", "the line out of the store", "bowl"], ["Single-category store", "how fast the cashiers assemble", "max"], ["Analyst's recommendation", "the network between stores", "plan"], ["Today", "the runner", "today"]].map(r => `<tr><td><b>${r[0]}</b><br><span class="small muted">${r[1]}</span></td><td class="r">${big(g[r[2]])}</td><td class="r">${cpm(g, g[r[2]])}</td><td class="r">${r[2] === "today" ? sig(c.today) : big(c[r[2]])}</td><td class="r">${cpm(c, c[r[2]])}</td></tr>`).join("") + `</tbody>`;
+  const stops = [0, 0.5, 0.9, 0.99, 0.999, 0.9999, 0.99999, 1], dial = () => { const h = stops[+$("h3").value], at = (s, base) => Math.min(h === 1 ? Infinity : base / (1 - h), s.bowl);
+    $("h3v").textContent = h === 0 ? "none" : h === 1 ? "all of them" : (h * 100) + "%";
+    $("t3b").innerHTML = `<thead><tr><th>Store</th><th class="r">From today's store</th><th class="r">Cost per million</th><th class="r">From the analyst's recommendation</th><th class="r">Cost per million</th></tr></thead><tbody>` +
+      [g, c].map(s => `<tr><td><b>${s.name}</b></td><td class="r">${big(at(s, s.today))}</td><td class="r">${cpm(s, at(s, s.today))}</td><td class="r">${big(at(s, s.plan))}</td><td class="r">${cpm(s, at(s, s.plan))}</td></tr>`).join("") + `</tbody>`; };
+  $("h3").oninput = dial; dial();
+
+  // step 4
+  $("d4").innerHTML = `<svg viewBox="0 0 900 300" role="img" aria-label="Customers wait at a cashier whose shelf is nearly bare while a runner hauls the pieces from the warehouse">` +
+    people(26, 150, 4) + T(70, 184, "Customers", { mid: 1, bold: 1 }) + T(70, 201, nf(g.B) + " at a time", { mid: 1, size: 11.5, col: "--ink2" }) + arrow(132, 150, 232, 150, "--ink2", 2) + T(182, 136, "each hands over a list", { mid: 1, size: 11.5, col: "--ink2" }) +
+    `<rect x="238" y="92" width="186" height="118" rx="8" style="fill:var(--soft);stroke:var(--line)"/>` + T(331, 116, "Cashier", { mid: 1, bold: 1 }) + `<rect x="254" y="130" width="154" height="20" rx="3" style="fill:var(--panel);stroke:var(--s1)" stroke-width="1.5"/><rect x="254" y="130" width="4" height="20" style="fill:var(--s1)"/>` +
+    T(331, 170, "own shelf: almost bare", { mid: 1, size: 11.5, col: "--ink2" }) + T(331, 192, "waiting", { mid: 1, size: 13, bold: 1, col: "--s3" }) +
+    box(590, 30, 290, 230, "--s3", 0.12) + T(735, 56, "Warehouse", { mid: 1, bold: 1 }) + T(735, 74, "the whole 671 GB catalogue", { mid: 1, size: 11.5, col: "--ink2" }) +
+    ["Candy", "Batteries", "Phone cases", "Flashlights", "Chargers", "…"].map((n, k) => `<rect x="${604 + (k % 3) * 90}" y="${90 + Math.floor(k / 3) * 46}" width="82" height="36" rx="4" style="fill:var(--panel);stroke:var(--s3)"/>` + T(645 + (k % 3) * 90, 112 + Math.floor(k / 3) * 46, n, { mid: 1, size: 11.5 })).join("") +
+    T(735, 204, "14,848 categories of pieces", { mid: 1, size: 11.5, col: "--ink2" }) + T(735, 222, "and the basics everyone needs", { mid: 1, size: 11.5, col: "--ink2" }) +
+    arrow(586, 138, 430, 138, "--s3", 7) + T(508, 118, "the runner hauls the pieces", { mid: 1, bold: 1, size: 12.5 }) + arrow(430, 172, 584, 172, "--muted", 1.5, 1) + T(508, 192, "and goes back for more", { mid: 1, size: 11.5, col: "--muted" }) +
+    T(508, 226, sig(g.hauled / 1e9) + " GB", { mid: 1, mono: 1, size: 18 }) + T(508, 244, "hauled for every token", { mid: 1, size: 11.5, col: "--ink2" }) + `</svg>`;
+  $("c4").textContent = `Your GPU store today. One cashier's own shelf holds ${nf(g.shelf / 1e3)} KB. All the shelves and stockrooms in the store together hold ${pct(g.cache / g.M)} of the catalogue, so nearly everything comes from the warehouse.`;
+  $("k4").innerHTML = [g, c].map(s => `<div class="card"><h3>${s.name}</h3><div class="bar"><i class="k1" style="width:${Math.max(0.6, s.today / s.max * 100)}%"></i><i class="k3" style="width:${(1 - s.today / s.max) * 100}%"></i></div><div class="legend"><span><i class="k1"></i>Assembling: ${pct(s.today / s.max)}</span><span><i class="k3"></i>Waiting: ${pct(1 - s.today / s.max)}</span></div></div>`).join("");
+  $("p4").textContent = `At the GPU store a cashier assembles for ${pct(g.today / g.max)} of the day and waits for the other ${pct(1 - g.today / g.max)}. At the processor store it was ${pct(1 - c.today / c.max)} waiting, which is why you sold them.`;
+
+  // step 5
+  const panel = (x0, title, n, trips, note) => `<rect x="${x0}" y="10" width="420" height="230" rx="10" style="fill:none;stroke:var(--line)"/>` + T(x0 + 210, 36, title, { mid: 1, bold: 1, size: 14 }) +
+    people(x0 + 28, 130, n) + `<rect x="${x0 + 122}" y="92" width="96" height="76" rx="8" style="fill:var(--soft);stroke:var(--line)"/>` + T(x0 + 170, 134, "Cashier", { mid: 1, size: 12 }) +
+    box(x0 + 318, 70, 84, 120, "--s3", 0.12) + T(x0 + 360, 134, "Warehouse", { mid: 1, size: 11.5 }) +
+    Array.from({ length: trips }, (_, k) => arrow(x0 + 314, 108 + k * 22 + (3 - trips) * 11, x0 + 224, 108 + k * 22 + (3 - trips) * 11, "--s3", 4)).join("") + T(x0 + 210, 216, note, { mid: 1, size: 12.5 });
+  $("d5").innerHTML = `<svg viewBox="0 0 900 250" role="img" aria-label="Left: three customers served one at a time need three trips to the warehouse for the same box. Right: three customers batched share one trip">` +
+    panel(20, "One customer at a time", 1, 3, "3 customers who need candy pieces: 3 trips for the same box") + panel(460, "Batched", 3, 1, "3 customers who need candy pieces: 1 trip") + `</svg>`;
+  $("t5").innerHTML = `<thead><tr><th>Store</th><th class="r">Cashiers</th><th class="r">Customers served at once</th><th class="r">Customers sharing a trip for the basics</th><th class="r">Customers sharing a trip for a rarely wanted category</th></tr></thead><tbody>` +
+    [g, c].map(s => `<tr><td><b>${s.name}</b></td><td class="r">${nf(s.cashiers)}</td><td class="r">${nf(s.B)}</td><td class="r">${nf(s.B)}</td><td class="r">${s.rare < 1.5 ? "1" : "about " + nf(s.rare)}</td></tr>`).join("") + `</tbody>`;
+
+  // step 6
+  $("d6").innerHTML = [g, c].map(s => { const a = s.arith / s.storeJ, f = s.fetch / s.storeJ; return `<div class="rowbar wide"><span><b>${s.name}</b></span><div class="bar"><i class="k1" style="width:${Math.max(0.4, a * 100)}%"></i><i class="k3" style="width:${f * 100}%"></i><i class="kg" style="width:${(1 - a - f) * 100}%"></i></div><span class="v">${pct(a)} · ${pct(f)} · ${pct(1 - a - f)}</span></div>`; }).join("");
+  const perM = j => j * 1e6 * PJ;
+  $("t6").innerHTML = `<thead><tr><th>Store</th><th class="r">Running cost per million tokens</th><th class="r">of which the runner</th><th class="r">of which assembly</th><th class="r">With the building's share added</th></tr></thead><tbody>` +
+    [g, c].map(s => `<tr><td><b>${s.name}</b></td><td class="r">${usd(perM(s.storeJ))}</td><td class="r">${usd(perM(s.fetch))}</td><td class="r">${usd(perM(s.arith))}</td><td class="r">${usd(perM(s.storeJ) * BUDGET / STORE_SHARE)}</td></tr>`).join("") + `</tbody>`;
+
+  // step 7
+  $("d7").innerHTML = `<svg viewBox="0 0 900 300" role="img" aria-label="Four specialist cashiers each keep one category of pieces on their shelf and customers walk from counter to counter">` +
+    [["Basics counter", "pieces every puzzle needs"], ["Candy counter", "one category of pieces"], ["Batteries counter", "one category of pieces"], ["Phone cases counter", "one category of pieces"]].map(([n, sub], k) => { const x = 30 + k * 215;
+      return `<rect x="${x}" y="20" width="195" height="116" rx="8" style="fill:var(--soft);stroke:var(--line)"/>` + T(x + 97, 44, n, { mid: 1, bold: 1 }) + T(x + 97, 61, sub, { mid: 1, size: 11.5, col: "--ink2" }) + `<rect x="${x + 14}" y="74" width="167" height="20" rx="3" style="fill:var(--s1)"/>` + T(x + 97, 114, "pieces on the cashier's shelf", { mid: 1, size: 11.5, col: "--ink2" }) + arrow(x + 97, 188, x + 97, 140, "--s4", 2); }).join("") +
+    people(14, 188, 2) + arrow(58, 188, 880, 188, "--s4", 3) + T(450, 216, "The customer walks from counter to counter carrying only the half-built puzzle. The pieces stay where they are.", { mid: 1 }) +
+    `<rect x="30" y="236" width="840" height="40" rx="6" style="fill:var(--s3);fill-opacity:.10;stroke:var(--s3)" stroke-dasharray="5 4"/>` + T(450, 261, "Warehouse: visited only for what no shelf holds", { mid: 1, size: 12.5 }) + `</svg>`;
+  $("d7b").innerHTML = versus(g, [["Single-category store", g.max, "k2"], ["Analyst's recommendation", g.plan, "k4"], ["Today", g.today, "k1"]]) + versus(c, [["Single-category store", c.max, "k2"], ["Analyst's recommendation", c.plan, "k4"], ["Today", c.today, "k1"]]);
+  $("t7").innerHTML = `<thead><tr><th>Store</th><th class="r">Today</th><th class="r">Analyst's recommendation</th><th class="r">Single-category store</th><th class="r">Recommendation as a share of it</th><th class="r">Stores sharing one catalogue</th><th>What is still in the way</th></tr></thead><tbody>` +
+    [g, c].map(s => `<tr><td><b>${s.name}</b></td><td class="r">${sig(s.today)}</td><td class="r">${nf(s.plan)}</td><td class="r">${nf(s.max)}</td><td class="r">${pct(s.plan / s.max)}</td><td class="r">${nf(s.pool)}</td><td>${s.way}</td></tr>`).join("") + `</tbody>`;
+  $("p7").innerHTML = `Per dollar of running cost, a GPU store sells <span class="num">${sig(g.today / g.watts / WY)}</span> tokens a second today and <span class="num">${sig(g.plan / g.watts / WY)}</span> under the plan. A processor store sells <span class="num">${sig(c.today / c.watts / WY)}</span> today and <span class="num">${sig(c.plan / c.watts / WY)}</span> under the plan.`;
+
+  // step 8: why it is difficult
+  const FATX = 3, pw = (s, pj) => Math.min(s.max, s.watts / (s.A * pj * 1e-12 + s.planFetch));
+  const receipt = (title, lines, total, note) => `<div class="card"><h3>${title}</h3><div class="num" style="line-height:1.9">${lines.map(l => `<div style="display:flex;justify-content:space-between"><span>${l[0]}</span><span class="muted">scale shows ${l[1]}</span></div>`).join("")}<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:4px;padding-top:4px"><b>Total</b><b>${total}</b></div></div><p class="small muted" style="margin:8px 0 0">${note}</p></div>`;
+  $("r8").innerHTML = receipt("Big piece first", [["100", "100"], ["+ 0.4", "100"], ["+ 0.4", "100"], ["+ 0.4", "100"]], "100", "Each 0.4 is rounded away as it is added.") +
+    receipt("Small pieces first", [["0.4", "0.4"], ["+ 0.4", "0.8"], ["+ 0.4", "1.2"], ["+ 100", "101"]], "101", "The small pieces add up before the big one is weighed.");
+  $("t8f").innerHTML = `<thead><tr><th>Store</th><th class="r">Assembly energy per token, today's arithmetic</th><th class="r">With the FAT, nothing reused</th><th class="r">Fastest the cashiers can assemble, today's arithmetic</th><th class="r">With the FAT, nothing reused</th><th class="r">Analyst's recommendation</th><th class="r">Reuse the recommendation needs</th></tr></thead><tbody>` +
+    [g, c].map(s => { const need = Math.max(0, 1 - s.max / FATX / s.plan); return `<tr><td><b>${s.name}</b></td><td class="r">${sig(s.A * FLOAT * 1e-9)} mJ</td><td class="r">${sig(s.A * INT * FATX * 1e-9)} mJ</td><td class="r">${nf(s.max)}</td><td class="r">${nf(s.max / FATX)}</td><td class="r">${nf(s.plan)}</td><td class="r">${need > 0 ? "at least " + pct(need) : "none"}</td></tr>`; }).join("") + `</tbody>`;
+  const needC = Math.max(0, 1 - c.max / FATX / c.plan);
+  $("p8f").textContent = `With nothing reused, the FAT lets the processor store's cashiers assemble ${nf(c.max / FATX)} tokens a second. The analyst's recommendation for that store is ${nf(c.plan)}, so it already counts on at least ${pct(needC)} of the work being reused. At any store the FAT matches today's assembly speed once two of every three fits are reused, and beats it beyond that.`;
+  const pre = s => s.today * s.r.ideal1.limit / s.r.today.limit;
+  $("l8p").innerHTML = `Stocking one store's own shelves as well as possible, with nothing else changed, moves a GPU store from <span class="num">${nf(g.today)}</span> to about <span class="num">${nf(pre(g))}</span> tokens a second and a processor store from <span class="num">${sig(c.today)}</span> to about <span class="num">${sig(pre(c))}</span>. One store's shelves hold a fraction of a percent of the catalogue, so even a perfect guess has almost nowhere to put the pieces.`;
+  $("l8w").innerHTML = `<b>The power bill.</b> Each store has a fixed power supply. Once the waiting is fixed, the energy to fetch and assemble one token caps a GPU store near <span class="num">${nf(Number(pw(g, FLOAT).toPrecision(2)))}</span> tokens a second and a processor store near <span class="num">${nf(Number(pw(c, FLOAT).toPrecision(2)))}</span>, however many cashiers are free. Every joule saved per token is spent twice: more tokens in the same store, and more stores on the same budget.`;
+
+  // step 9: your move
+  $("t8").innerHTML = `<thead><tr><th>If every store dollar went to one kind of store</th><th class="r">Stores</th><th class="r">Chain sells today, tokens a second</th><th class="r">Under the analyst's recommendation</th><th class="r">If every store had one category</th></tr></thead><tbody>` +
+    [g, c].map(s => `<tr><td><b>${s.name}s</b></td><td class="r">${nf(s.stores)}</td><td class="r">${big(s.stores * s.today)}</td><td class="r">${big(s.stores * s.plan)}</td><td class="r">${big(s.stores * s.max)}</td></tr>`).join("") + `</tbody>`;
+  $("ph8").textContent = sig(ph.today);
+
+  document.querySelectorAll(".bud").forEach(e => { e.textContent = "$" + whole(BUDGET / 1e6) + " million"; });
+
+  document.querySelectorAll(".mw").forEach(e => { e.textContent = whole(FEED_W / 1e6) + " megawatts"; });
+  $("split2").innerHTML = `<div class="bar" style="height:14px"><i class="k4" style="width:${ENERGY_WY / WY * 100}%"></i><i class="kg" style="width:${(1 - ENERGY_WY / WY) * 100}%"></i></div><div class="legend" style="margin-top:8px"><span><i class="k4"></i>Electricity: ${nf(ENERGY_WY * 100)} cents</span><span><i class="kg"></i>Everything else it takes to run the site: ${nf((WY - ENERGY_WY) * 100)} cents</span></div>`;
+  }
+  render();
+  $("bud").addEventListener("change", () => { const v = Math.max(1, Math.min(100000, parseFloat($("bud").value) || 200)); $("bud").value = v; BUDGET = v * 1e6; render(); });
+
+  // wizard
+  const steps = [...document.querySelectorAll(".step")]; let cur = 0, all = false;
+  steps.forEach((s, k) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<b>${k + 1}</b>${s.dataset.title}`; b.addEventListener("click", () => go(k, true)); $("rail").appendChild(b); });
+  function go(k, scroll) {
+    cur = Math.max(0, Math.min(steps.length - 1, k));
+    steps.forEach((s, n) => { s.hidden = !all && n !== cur; });
+    [...$("rail").children].forEach((b, n) => { if (n === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    $("back").disabled = cur === 0; $("next").disabled = cur === steps.length - 1; $("next").textContent = cur === steps.length - 2 ? "Your move" : "Next";
+    try { history.replaceState(null, "", "#" + steps[cur].id); } catch (e) { }
+    if (scroll) (all ? steps[cur] : $("rail")).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  $("back").addEventListener("click", () => go(cur - 1, true)); $("next").addEventListener("click", () => go(cur + 1, true));
+  $("all").addEventListener("click", () => { all = !all; $("all").textContent = all ? "Show one step at a time" : "Show all steps"; go(cur, false); });
+  addEventListener("hashchange", () => { const k = steps.findIndex(s => "#" + s.id === location.hash); if (k >= 0 && k !== cur) go(k, false); });
+  go(Math.max(0, steps.findIndex(s => "#" + s.id === location.hash)), false);
+})();
+</script>
+
+</body></html>

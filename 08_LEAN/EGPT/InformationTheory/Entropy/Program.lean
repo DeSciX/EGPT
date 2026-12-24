@@ -16,16 +16,13 @@ public import InformationTheory.EntropyNumber.Int
 
 This file defines the `Program` type — an initial state paired with a
 `ComputerTape` of instructions — together with the key type aliases
-used throughout the information-theory library, and the RECT / IRECT
-bridge between programs and entropy.
+used throughout the information-theory library.
 
 ## Main definitions
 
 * `Program` — a state plus a `ComputerTape` of instructions.
 * `ComputationalDescription` — alias for `Program`.
-* `InformationContentR` / `InformationContent` /
-  `CanonicalInformation` — type aliases for clarity.
-* `programToEntropy` — IRECT: a program has an information content.
+* `InformationContent` / `CanonicalInformation` — type aliases for clarity.
 * `equivProgramToCanonicalInfo` — canonical equivalence
   `Program ≃ CanonicalInformation`.
 
@@ -33,10 +30,11 @@ bridge between programs and entropy.
 
 * `exists_program_of_complexity` — for any `L`, there is a program of
   complexity `L`.
-* `exists_program_of_entropy` — RECT: any entropy value has a
-  corresponding program.
-* `program_entropy_inverse` — RECT/IRECT round-trip: complexity and
-  entropy agree.
+
+## The transport side
+
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.Entropy.Program`, which lists them. This file is free of choice.
 
 ## Tags
 
@@ -78,10 +76,6 @@ structure Program where
   current_state : ℤ
   /-- The instruction tape. -/
   tape : ComputerTape
-
-/-- Helper to create a new program at a starting position. -/
-def Program.mk' (initial_pos : Int) : Program :=
-  { tape := [], current_state := initial_pos }
 
 namespace Program
 

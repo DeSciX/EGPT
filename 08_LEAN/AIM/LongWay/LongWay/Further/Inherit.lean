@@ -15,9 +15,6 @@ public import LongWay.Emc2.MassShell
 
 `Further/Partition.lean` states, for any population with two readings in any commutative ring,
 what conditional additivity gives at any partition and down to one unit. Here two results read it.
-The inverse square reads it in its own module: `Physics.OneArrangement.cov_eq_between` and
-`down_to_one` are stated with `Partition.between`, and `OneArrangement` uses `Partition`'s
-`cov_const_left` and `cov_halves`; `Physics.UnequalWindows` uses `Partition.rep`.
 
 ## Main statements
 * (I2) THE TICK. `Inherit.within_is_var`: `within t = Σ_a var (comp a) t`;
@@ -86,13 +83,6 @@ theorem board_cut (B : R) (g : α → R) (t u : List α) :
       = (cnt t + cnt u) * (cnt u * cov (fun x => B - g x) g t + cnt t * cov (fun x => B - g x) g u)
         - (cnt t * sum g u - cnt u * sum g t) ^ 2 := by
   rw [cov_append, sum_left, sum_left]; ring
-
-/-- (I3 i) the same with each part's covariance read as minus its variance -/
-theorem board_cut_var (B : R) (g : α → R) (t u : List α) :
-    cnt t * cnt u * cov (fun x => B - g x) g (t ++ u)
-      = -((cnt t + cnt u) * (cnt u * var g t + cnt t * var g u)
-        + (cnt t * sum g u - cnt u * sum g t) ^ 2) := by
-  rw [board_cut, cov_left, cov_left]; ring
 
 /-- (I3 ii) THE BOARD DOWN TO ONE UNIT. For `2^t` units, modes against quanta is minus the
 between total of the quanta, one square per join. -/

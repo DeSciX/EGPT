@@ -21,7 +21,7 @@ on the EntropyNat side, then proves the *homomorphism property*: for any
 
 (and likewise for `mul`, `neg`). Each is a one-line consequence of
 `PolynomialRat.ofNat'_toNat'`, so the closure stays at `{propext,
-Quot.sound}` — same bar as the three P=NP capstones.
+Quot.sound}` — same bar as the P=NP capstones.
 
 The system-level bijection `List PolynomialRat ≃ EntropyNat` is supplied
 by `InformationTheory.Isomorphisms.CNF.CNFAsEntropyNat.polynomialListToNat` /
@@ -156,36 +156,6 @@ is the diagram-commutes statement: `(constructor) ; toEntropyNat` equals
 Each proof is a one-liner: `unfold` the lifted op, then rewrite by
 `ofEntropyNat_toEntropyNat` on each input. Closure `{propext,
 Quot.sound}`. -/
-
-/-- **Add transport.** Polynomial addition is a derived natural-number
-operation under the encoding. -/
-theorem add_eq_addEntropyNat (p q : PolynomialRat) :
-    PolynomialRat.toEntropyNat (PolynomialRat.add p q)
-      = PolynomialRat.addEntropyNat
-          (PolynomialRat.toEntropyNat p)
-          (PolynomialRat.toEntropyNat q) := by
-  unfold PolynomialRat.addEntropyNat
-  rw [PolynomialRat.ofEntropyNat_toEntropyNat p,
-      PolynomialRat.ofEntropyNat_toEntropyNat q]
-
-/-- **Mul transport.** Polynomial multiplication is a derived
-natural-number operation under the encoding. -/
-theorem mul_eq_mulEntropyNat (p q : PolynomialRat) :
-    PolynomialRat.toEntropyNat (PolynomialRat.mul p q)
-      = PolynomialRat.mulEntropyNat
-          (PolynomialRat.toEntropyNat p)
-          (PolynomialRat.toEntropyNat q) := by
-  unfold PolynomialRat.mulEntropyNat
-  rw [PolynomialRat.ofEntropyNat_toEntropyNat p,
-      PolynomialRat.ofEntropyNat_toEntropyNat q]
-
-/-- **Neg transport.** Polynomial negation is a derived natural-number
-operation under the encoding. -/
-theorem neg_eq_negEntropyNat (p : PolynomialRat) :
-    PolynomialRat.toEntropyNat (PolynomialRat.neg p)
-      = PolynomialRat.negEntropyNat (PolynomialRat.toEntropyNat p) := by
-  unfold PolynomialRat.negEntropyNat
-  rw [PolynomialRat.ofEntropyNat_toEntropyNat p]
 
 /-! # §4 — Capstone: every polynomial IS a natural number
 

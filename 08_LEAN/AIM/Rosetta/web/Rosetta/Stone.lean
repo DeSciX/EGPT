@@ -18,14 +18,14 @@ namespace Stone
 inductive Term : Type
   /-- the total, in units: the flip's two values to the stone's folds -/
   | iidEventsTotal
-  /-- the total in flips: the stone's folds times the information of one flip -/
-  | information
+  /-- the total in flips: the stone's folds times the depth-cost of one flip -/
+  | binaryTreeDepth
   /-- the total's prime factors: the sum, over its prime classes, of the factors on each class -/
   | primeFactors
 /-- **THE SLOTS OF THE STONE'S FORMS**: the stone's own names -/
 inductive Slot : Type
-  /-- the information of a count: the cost the member `information` is generic in -/
-  | informationOf
+  /-- the additive cost of a count: the cost the member `binaryTreeDepth` is generic in -/
+  | binaryTreeDepthOf
   /-- the sum over the total's prime classes -/
   | sumOver
   /-- the factors on a class: an entry of the source's list of that name -/
@@ -34,7 +34,7 @@ open Tex in
 /-- **THE STONE'S TEXT FOR EACH TERM**, written once, on the stone, for every lexicon -/
 def form : Term → Tex Term Slot
   | .iidEventsTotal => eq (ref .iidEventsTotal) (pow (num .flip) (num .folds))
-  | .information => eq (ref .information) (mul (num .folds) (call .informationOf (num .flip)))
+  | .binaryTreeDepth => eq (ref .binaryTreeDepth) (mul (num .folds) (call .binaryTreeDepthOf (num .flip)))
   | .primeFactors => eq (ref .primeFactors) (call .sumOver (var .primeFactorsPerClass))
 end Stone
 

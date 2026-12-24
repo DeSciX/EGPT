@@ -52,9 +52,6 @@ theorem read_add (c : PNat → R) (hc : ∀ a b, c (a * b) = c a + c b) (a b : L
     read c (add a b) = read c a + read c b := by
   simp only [read, add_up, add_down, hc]; ring
 
-theorem read_neg (c : PNat → R) (a : LogRatio) : read c (neg a) = - read c a := by
-  simp only [read, neg]; ring
-
 /-- the same number has the same reading -/
 theorem read_same (c : PNat → R) (hc : ∀ a b, c (a * b) = c a + c b) {a b : LogRatio}
     (h : Same a b) : read c a = read c b := by

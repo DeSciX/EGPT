@@ -40,7 +40,7 @@ Its question: Is EGPT the theory they were looking for?
 Three proof chains the Lean kernel checks, and the debate that tested them.
 
 - Start with:
-  - P = NP: Three Proof Chains: `08_LEAN/PROOF_CHAINS.md`
+  - P = NP: The Compiled Proof Chains: `08_LEAN/PROOF_CHAINS.md`
   - P Probably Equals NP: `10_PAPERS/PPNP_Paper/PprobablyEqualsNP_formal.pdf` (PDF)
   - 09_DEBATE — the 18.313x debate record, through Exchange 34: `09_DEBATE/README.md`
   - Lean Zulip — "Request for Feedback: Lean 4 Proof related to P=NP": `06_LEAN_MATHLIB/lean-zulip-2025-04-request-for-feedback-p-eq-np.md`
@@ -54,7 +54,7 @@ A Lean library that reads a law as a translation: the guide, the deck, the long 
   - Rosetta: `08_LEAN/AIM/Rosetta/README.md`
   - Rosetta: the working guide: `08_LEAN/AIM/Rosetta/GUIDE.md`
   - Rosetta: the playbook: `08_LEAN/AIM/Rosetta/PLAYBOOK.md`
-  - The Champollion Method: `08_LEAN/AIM/RosettaDeck/index.html` (HTML)
+  - From Circuits to Bose-Einstein: 18.313 Successor Course Module: `08_LEAN/AIM/RosettaDeck/index.html` (HTML)
   - Blackbody Bus Station: `www/BlackbodyBusStation/index.html` (HTML)
   - LongWay: `08_LEAN/AIM/LongWay/README.md`
 - Reading lists: Rosetta: the Champollion method
@@ -148,6 +148,12 @@ Giving open source an economic model and rewarding creators.
   - Make money: `guide/make-money.md`
   - 15_GAME_THEORY — the documents of the token economy, in order: `15_GAME_THEORY/README.md`
   - Courant Group, LLC: business plan, public version: `14_COURANT_GROUP/Business_Plan.md`
+  - report: `14_COURANT_GROUP/Stranded_Capital/report.pdf` (PDF)
+  - Stranded capital after the midterms: `14_COURANT_GROUP/Stranded_Capital/deck/index.html` (HTML)
+  - Get 10X From the Data Center You Have: `14_COURANT_GROUP/Get_10X/index.html` (HTML)
+  - The Idle Cashiers: `14_COURANT_GROUP/Idle_Cashiers/index.html` (HTML)
+  - Dedicated Lanes: `14_COURANT_GROUP/Dedicated_Lanes/index.html` (HTML)
+  - report: `14_COURANT_GROUP/Swarm_Pays/report.pdf` (PDF)
 - Reading lists: Make money
 - Folders: The token economy (`15_GAME_THEORY/`); Courant Group (`14_COURANT_GROUP/`)
 - Outside the library: Courant Group, https://egpt-courantgroup.descix.net (Commercial licensing.)
@@ -254,7 +260,7 @@ Drawn from 18.313x: The Constructive Proof: `09_DEBATE/COURSE_PLAN.md`.
 14. **The debate record and the proofs**
    - 09_DEBATE — the 18.313x debate record, through Exchange 34: `09_DEBATE/README.md`
    - P=NP Debate — Accumulated State: `09_DEBATE/DEBATE_STATE.md`
-   - P = NP: Three Proof Chains: `08_LEAN/PROOF_CHAINS.md`
+   - P = NP: The Compiled Proof Chains: `08_LEAN/PROOF_CHAINS.md`
 
 ### Rosetta: the Champollion method
 
@@ -268,8 +274,8 @@ Drawn from Rosetta: `08_LEAN/AIM/Rosetta/README.md`.
    - Rosetta: the playbook: `08_LEAN/AIM/Rosetta/PLAYBOOK.md`
 2. **The showcase**
    - RosettaShowcase: `08_LEAN/AIM/RosettaShowcase/README.md`
-3. **The deck**
-   - The Champollion Method: `08_LEAN/AIM/RosettaDeck/index.html` (HTML)
+3. **MIT 18.313x**
+   - From Circuits to Bose-Einstein: 18.313 Successor Course Module: `08_LEAN/AIM/RosettaDeck/index.html` (HTML)
 4. **The Black-Body Bus Station**
    - Blackbody Bus Station: `www/BlackbodyBusStation/index.html` (HTML)
 5. **The long way**
@@ -306,7 +312,7 @@ You are here to learn the math and physics of Einstein and von Neumann instead o
 6. **08_LEAN — the Lean source**: `08_LEAN/README.md`
 7. **SetRFL**: `08_LEAN/EGPT/InformationTheory/Complexity/SetRFL.lean`
 8. **PPNP.lean**: `08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean`
-9. **StandardComplexity**: `08_LEAN/EGPT/InformationTheory/Traditional/Complexity/StandardComplexity.lean`
+9. **StandardComplexity**: `08_LEAN/dev/Chain3/StandardComplexity.lean`
 10. **Maxi's bedtime stories**: `13_MAXI/bedtime_stories/README.md`
 11. **10_PAPERS — the papers**: `10_PAPERS/README.md`
 
@@ -525,6 +531,7 @@ the Lean source, mirrored byte-for-byte from the public repository DeSciX/egpt-l
 - The three sorry-free proof chains: `08_LEAN/PROOF_CHAINS.md`
 - PPNP.lean: `08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean`
 - Basic.lean: IIDParticleSource: `08_LEAN/EGPT/InformationTheory/Basic.lean`
+- MIT 18.313x: `08_LEAN/AIM/RosettaDeck/index.html` (HTML)
 
 ### The 18.313x debate (`09_DEBATE/`)
 

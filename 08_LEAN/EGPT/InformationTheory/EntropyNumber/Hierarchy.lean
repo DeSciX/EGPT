@@ -22,9 +22,10 @@ the other types as aliases (`abbrev`) of `Nat_L`.
 1.  A **Recursive Type Generator**: `Nat_L` is the core recursive
     definition. `Real_L n` is simply an alias for `Nat_L (n+1)`.
 
-2.  A **Generalized Proof**: A single theorem, proven by induction,
-    that proves the cardinalities of these generated types match the
-    Beth sequence (ℶₙ, ℶₙ, ℶₙ₊₁) for any level `n`.
+2.  A **Generalized Proof**: a single theorem, proven by induction,
+    that the cardinalities of these generated types match the
+    Beth sequence (ℶₙ, ℶₙ, ℶₙ₊₁) for any level `n`. It is stated in Mathlib's
+    cardinals and is in the transport file (`cardinal_of_level`).
 
 ## Main definitions
 
@@ -33,11 +34,10 @@ the other types as aliases (`abbrev`) of `Nat_L`.
 * `Rat_L` — level-dependent "rational number" type (`Nat_L n × Nat_L n`).
 * `InterLevelOperator` — functions between real spaces of two levels.
 
-## Main results
+## The transport side
 
-* `cardinal_of_level` — cardinalities follow the Beth sequence.
-* `cardinal_L0_operator` — the L0-to-L0 operator space has
-  cardinality `ℶ₂`.
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.EntropyNumber.Hierarchy`, which lists them. This file is free of choice.
 -/
 
 @[expose] public section
@@ -104,31 +104,5 @@ the particle universe (particles are discrete and countable).
 `Nat_L 1` is the next coarser partition consisting of functions as
 the new fundamental objects -- that is, functions at L1 are
 manipulated in the same way as particles at L0. Etc. -/
-
-/-- The quantum dimension level (level 0). -/
-def QuantumDimension := 0
-/-- The Newtonian classical dimension level (level 1). -/
-def NewtonianClassicalDimension := 1
-/-- The Einstein general-relativity dimension level (level 2). -/
-def EinsteinGRDimension := 2
-/-- 2D spacetime: the real space at the quantum level. -/
-def SpaceTime2D := Real_L QuantumDimension
-/-- 3D spacetime: the real space at the Newtonian level. -/
-def SpaceTime3D := Real_L NewtonianClassicalDimension
-/-- 4D spacetime: the real space at the Einstein GR level. -/
-def SpaceTime4D := Real_L EinsteinGRDimension
-/-- Discrete combinatorics: the natural space at the quantum
-level. -/
-def DiscreteCombinatorics := Nat_L QuantumDimension
-/-- Calculus: the real space at the quantum level. -/
-def Calculus := Real_L QuantumDimension
-/-- Ordinary differential equations: the real space at the
-Newtonian level. -/
-def OrdinaryDifferentialEquations := Real_L NewtonianClassicalDimension
-/-- Partial differential equations: the real space at the Einstein
-GR level. -/
-def PartialDifferentialEquations := Real_L EinsteinGRDimension
-/-- S3 tensor calculus: the real space at the Einstein GR level. -/
-def S3TensorCalculus := Real_L EinsteinGRDimension
 
 end InformationTheory

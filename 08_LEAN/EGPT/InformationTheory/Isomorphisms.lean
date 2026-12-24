@@ -1,6 +1,8 @@
 -- Aggregator: bijection-chain tour (CNF → Polynomial → Matrix legs).
 -- Load-bearing P=NP capstones do not require this module; import it for
--- the full `{propext, Quot.sound}` Equiv tower and operational fixtures.
+-- the Equiv tower. The tower prints `propext` and
+-- `Quot.sound` only, except its two faces in Mathlib's reals
+-- (`StandardRealPolynomialAsReal`, `StandardRealMatrixAsReal`), which print `Classical.choice`.
 import InformationTheory.Isomorphisms.CNF.CNFPolynomialSystem
 import InformationTheory.Isomorphisms.CNF.CNFAsEntropyNat
 import InformationTheory.Isomorphisms.CNF.CNFPolynomialRoots
@@ -18,4 +20,3 @@ import InformationTheory.Isomorphisms.Matrix.PolynomialMatrixAsNat
 import InformationTheory.Isomorphisms.Matrix.GemmInputAsNatPair
 import InformationTheory.Isomorphisms.Matrix.RealMatrixPrimeFactorization
 import InformationTheory.Isomorphisms.Matrix.MatrixPolynomialRoots
-import InformationTheory.Isomorphisms.BijectionFixtures

@@ -391,12 +391,6 @@ theorem placed_append (φ : Field) (w₁ w₂ : List (Fin 3 → ℤ)) :
   rw [Station.placed_filter, Station.placed_filter, Station.placed_filter, List.flatMap_append,
     List.filter_append]
 
-theorem placed_flatten (φ : Field) :
-    ∀ ws : List (List (Fin 3 → ℤ)), placed φ ws.flatten = (ws.map (placed φ)).flatten
-  | [] => rfl
-  | v :: ws => by
-      rw [List.flatten_cons, placed_append, placed_flatten φ ws, List.map_cons, List.flatten_cons]
-
 theorem hops_append (φ : Field) (w₁ w₂ : List (Fin 3 → ℤ)) :
     Stress.hops (placed φ (w₁ ++ w₂)) = Stress.hops (placed φ w₁) ++ Stress.hops (placed φ w₂) := by
   show List.map Prod.snd (placed φ (w₁ ++ w₂))

@@ -182,6 +182,6 @@ def formCheck (forms iface member : Name) (slots : List (Name × Name)) (folds :
         throwError "form check READS: the term {c} has an equation for its form, and {name} is neither a member nor a derived definition of {iface}"
   logInfo m!"form check: {ti.ctors.length} forms of {forms}, read against {iface}: {said}"
 
-run_cmd formCheck ``Rosetta.Stone.forms ``Rosetta.Source.Interface ``Rosetta.Source.Member [(``Rosetta.Stone.Slot.informationOf, .anonymous), (``Rosetta.Stone.Slot.sumOver, ``List.sum), (``Rosetta.Stone.Slot.primeFactorsPerClass, ``Rosetta.Source.Interface.primeFactorsPerClass)] ``Rosetta.Source.Interface.information
+run_cmd formCheck ``Rosetta.Stone.forms ``Rosetta.Source.Interface ``Rosetta.Source.Member [(``Rosetta.Stone.Slot.binaryTreeDepthOf, .anonymous), (``Rosetta.Stone.Slot.sumOver, ``List.sum), (``Rosetta.Stone.Slot.primeFactorsPerClass, ``Rosetta.Source.Interface.primeFactorsPerClass)] ``Rosetta.Source.Interface.binaryTreeDepth
 end Rosetta
 -- web:skip-end

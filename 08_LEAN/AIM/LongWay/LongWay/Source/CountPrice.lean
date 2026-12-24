@@ -63,8 +63,6 @@ def priceEquiv : PosEntropyNat ≃ ConstructibleLog where
   left_inv m := Subtype.ext (toNat_ofNat m.1)
   right_inv a := log_ext (PNat.eq (ofNat_toNat a.src.val))
 
-theorem priceEquiv_apply (m : PosEntropyNat) : priceEquiv m = price m := rfl
-
 /-! ### (B2) The price adds over masses -/
 
 /-- `k` equal masses of `b`, for positive counts `k` and `b`. -/
@@ -164,13 +162,6 @@ def oneMoreUnit : EntropyNat ≃ PosEntropyNat where
       have hx : x = true := hL x List.mem_cons_self
       subst hx
       rfl
-
-/-- **THE SOURCE OF THE COUNTS** of budget `2^t`: at place `n` it gives the count of `n` units with
-one unit more, every positive count once. As an instance of `IIDParticleSource` it carries the
-covariance computed from its budget (`IIDParticleSource.covariance`); each of its counts presents
-its own primes (`givesItsOwnPrimes`). -/
-instance countSource (t : ℕ) : IIDParticleSource PosEntropyNat t where
-  stream n := oneMoreUnit (entropyNatEquivNat.symm n)
 
 /-- **THE POSITIVE COUNTS ARE CONSTRUCTIBLE**: the base, one unit more. -/
 theorem posEntropyNat_constructible : TypeTheoryConstructible PosEntropyNat :=

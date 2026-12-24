@@ -22,6 +22,8 @@ where the `EntropyNat` component encodes the magnitude and the `Bool` encodes th
 * `EntropyInt` — the type `EntropyNat × Bool`.
 * `intEquivNatProdBool` — a helper equivalence `ℤ ≃ ℕ × Bool`.
 * `entropyIntEquivInt` — the bundled equivalence `EntropyInt ≃ ℤ`.
+* `ParticlePosition` — a particle position, an `EntropyInt`.
+* `calcParticlePosition`, `randomWalkFromPosition` — the position after a walk; a position as a walk.
 
 ## Main results
 
@@ -64,5 +66,36 @@ def intEquivNatProdBool : ℤ ≃ ℕ × Bool :=
 /-- The canonical equivalence `EntropyInt ≃ ℤ`. -/
 def entropyIntEquivInt : EntropyInt ≃ ℤ :=
   (Equiv.prodCongr entropyNatEquivNat (Equiv.refl Bool)).trans intEquivNatProdBool.symm
+
+/-! ### The position of a particle
+
+A position is an `EntropyInt`: a count with its sign bit. The walk's arithmetic is done in `ℤ`
+through `entropyIntEquivInt`, and the result is the `EntropyInt` of that integer. -/
+
+/-- A particle position: an `EntropyInt`. -/
+abbrev ParticlePosition := EntropyInt
+
+/-- The position of a particle after walking a path from an initial position: the ones step up,
+the zeros step down, from the initial position's integer. -/
+def calcParticlePosition (initial_pos : ParticlePosition) (p_path : RandomWalkPath) :
+    ParticlePosition :=
+  let z := entropyIntEquivInt initial_pos
+  let ones := numOnes p_path
+  let path_len := p_path.length
+  let zeros := path_len - ones
+  let mag_initial := Int.natAbs z
+  let (ones', zeros') :=
+    if z >= 0 then
+      (ones + mag_initial, zeros)
+    else
+      (ones, zeros + mag_initial)
+  entropyIntEquivInt.symm ((ones' : ℤ) - (zeros' : ℤ))
+
+/-- The random-walk encoding of a particle position: its sign bit, then its magnitude in unary. -/
+def randomWalkFromPosition (pos : ParticlePosition) : RandomWalkPath :=
+  let z := entropyIntEquivInt pos
+  let sign_bit := decide (z >= 0)
+  let magnitude := Int.natAbs z
+  List.append [sign_bit] (List.replicate magnitude true)
 
 end InformationTheory

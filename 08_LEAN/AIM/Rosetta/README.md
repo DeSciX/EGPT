@@ -47,7 +47,7 @@ The sum is the total (`Rosetta/Interface.lean::Source.Interface.primeFactorsPerC
 Read that equality in a ring with `Rosetta/Foundation/Board.lean::units_ofRow`.
 
 The weight is the number of prime factors on the prime class. The reading is its index
-(`Rosetta/Foundation/Board.lean::ofRow`). Its complement is taken against `information N`
+(`Rosetta/Foundation/Board.lean::ofRow`). Its complement is taken against `binaryTreeDepth N`
 (`Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`).
 The general check of contract ownership is `Rosetta/Conformance.lean::conformance`.
 `Rosetta/RowCheck.lean::checkRowBoard` checks indexing and `Rosetta/RowCheck.lean::checkRowCall`
@@ -122,7 +122,7 @@ The members and their contracts (this table is written by `tools/doc_lists.py` f
 | Member | Signature | Contracts |
 |---|---|---|
 | `iidEventsTotal` | none | `iidEventsTotal` |
-| `information` | `information` | `information_spec`, `information_ofCost` |
+| `binaryTreeDepth` | `binaryTreeDepth` | `binaryTreeDepth_spec`, `binaryTreeDepth_ofCost` |
 | `primeFactorsPerClass` | `primeFactorsPerClass` | `primeFactorsPerClass_spec`, `primeFactorsPerClass_units` |
 | `primeClassAndFactorCovariance` | none | `primeClassAndFactorCovariance` |
 | `entropyInFolds` | `entropyInFolds` | `entropyInFolds_spec` |
@@ -140,15 +140,15 @@ The interface, field by field, then the definitions derived on it (written by
 <!-- interface:begin -->
 | Name | Kind | Its docstring (`Rosetta/Interface.lean`) | In `Rosetta/Implementation.lean` |
 |---|---|---|---|
-| `information` | signature | the total's folds: the length of its entropy budget, in flips | `Nat.log2 N` |
+| `binaryTreeDepth` | signature | the binary tree depth (folds) of `2 ^ y` events: `binaryTreeDepth (2 ^ y) = y` | `Nat.log2 N` |
 | `primeFactorsPerClass` | signature | THE DISTRIBUTION, one list: the prime factors on each prime class, in the classes' order | `multichooseRow (Nat.log2 N)` |
 | `entropyInFolds` | signature | the folds of a kind of number at the total: the scale of the kind's object there | `((Obj.ofKind k).space (Nat.log2 N)).scale` |
-| `information_spec` | contract | a total of `2 ^ y` events has an entropy budget of `y` folds | `Entropy.log2_two_pow'` |
-| `information_ofCost` | contract | MANDATE, ONE RATE: a cost that adds when counts multiply reads the total of `2 ^ y` as the total's `information` times its reading of one flip | `Entropy.cost_two_pow_log2 c add y` |
+| `binaryTreeDepth_spec` | contract | a total of `2 ^ y` events has binary tree depth `y` folds | `Entropy.log2_two_pow'` |
+| `binaryTreeDepth_ofCost` | contract | MANDATE, ONE RATE: a cost that adds when counts multiply reads the total of `2 ^ y` as the total's `binaryTreeDepth` times its reading of one flip | `Entropy.cost_two_pow_log2 c add y` |
 | `primeFactorsPerClass_spec` | contract | MANDATE, THE MULTICHOOSE: THE DISTRIBUTION IS THE MULTICHOOSE'S ROW. On a total of `2 ^ y` events the list is the row of the multichoose at `y` (`Foundation/Basics.lean::multichooseRow`) | `Entropy.multichooseRow_log2` |
 | `primeFactorsPerClass_units` | contract | The sum of the distribution at a total of `2 ^ y` is that total (`Foundation/Boxes.lean::rowTotal`). | `Entropy.multichooseRow_units` |
-| `primeClassAndFactorCovariance` | contract | MANDATE, STRICT CONSERVATION: on the distribution of the total, the entry at position b weighs b against the remaining information. The covariance is minus the variance, cleared of denominators (`Foundation/Board.lean::ofRow`). | `Board.covariance_is_minus_variance (Nat.log2 N : R) _` |
-| `entropyInFolds_spec` | contract | THE FOLDS OF THE KINDS, FROM THE FOLDS OF THE COUNTS, at a total of `2 ^ y`. The counts' folds are the total's `information`. A signed count has one fold more; a ratio is a signed count twice; a level-one stream has a fold at every count; the top form is a count beside a stream | `scaleOfKind (Nat.log2 (2 ^ y))` |
+| `primeClassAndFactorCovariance` | contract | MANDATE, STRICT CONSERVATION: on the distribution of the total, the entry at position b weighs b against the remaining binary tree depth. The covariance is minus the variance, cleared of denominators (`Foundation/Board.lean::ofRow`). | `Board.covariance_is_minus_variance (Nat.log2 N : R) _` |
+| `entropyInFolds_spec` | contract | THE FOLDS OF THE KINDS, FROM THE FOLDS OF THE COUNTS, at a total of `2 ^ y`. The counts' folds are the total's `binaryTreeDepth`. A signed count has one fold more; a ratio is a signed count twice; a level-one stream has a fold at every count; the top form is a count beside a stream | `scaleOfKind (Nat.log2 (2 ^ y))` |
 | `binaryAddress` | contract | UNARY TO BINARY: the events of a total of `2 ^ y` are the binary names of `y` places, one for one | `marksSegment_nonempty` |
 | `infoTransportIsIdentity` | contract | SAME ENTROPY, SAME CELLS: two spaces of the same folds correspond, each thing at its own cell of the row | `Space.infoTransportIsIdentity` |
 | `iidEventsTotal` | contract | THE TOTAL IS `2 ^ y` THINGS: the addresses of depth `y` number `2 ^ y` | `ShortestCode.allAddr_length` |
@@ -198,6 +198,7 @@ table of `GUIDE.md`, "What to call".
 | `Rosetta/Foundation/RingStep.lean` | `RExpr.toExpr`, `RExpr.toSrc`, `leafIndex`, `reify`, `proveEq` |
 | `Rosetta/Foundation/Rows.lean` | `fin_le`, `fin_count`, `Cells`, `Cells.over`, `Cells.over_length` |
 | `Rosetta/Foundation/ShortestCode.lean` | `Addr`, `allAddr`, `allAddr_length`, `mem_allAddr`, `allAddr_nodup`, `shorter`, `mem_shorter`, `shorter_count`, `take_out`, `nodup_length_le`, `nodup_map_on`, `no_shorter_code` |
+| `Rosetta/Foundation/Table.lean` | `Held`, `Left`, `heldOrLeft`, `left_empty_iff` |
 | `Rosetta/Implementation.lean` | `Source.implementation` |
 | `Rosetta/Interface.lean` | `Source.Interface`, `primeClass`, `primeFactors` |
 | `Rosetta/InterfaceNames.lean` | `memberOfContract`, `derivedOn` |

@@ -6,11 +6,14 @@ import Rosetta
 WHAT THIS SAMPLE SHOWS: a law whose objects are the budget folded, declared by its constructions
 (`Lean/AIM/Rosetta/GUIDE.md`, "A law whose objects are the budget folded"), starting at the count
 and written up to the top form by the join. By the steps of the playbook
-(`Lean/AIM/Rosetta/PLAYBOOK.md`, "Form the stone; write no other code"): step 1, one budget (a text
-`counts.say f` and an object `(built.obj w).space f` are read at one budget of `f` folds; on the
-stone `FromCounts C t`, `f` is `C * t`); step 2, the words are the law's own (`Word`), each with
-its object (`built`); step 3, every word produced. To write your own: copy this file and change
-the words, their objects and the script.
+(`Lean/AIM/Rosetta/PLAYBOOK.md`, "Form the stone; write no other code"): step 1, one budget: the
+law is a `Built`, tied to the budget by the constructor's own field
+(`Lean/AIM/Rosetta/Rosetta/Built.lean::Built.budgetIsBudget`: the object of the budget's word,
+`built.obj .count`, is `Rosetta.Obj.budget`, by the field's default `rfl`). This file states
+nothing at `C * t` and reads no member of the source: the class `FromCounts C t` names the budget
+and `stone` is its one object; step 2, the words are the law's own (`Word`), each with its object
+(`built`); step 3, every word produced. To write your own: copy this file and change the words,
+their objects and the script.
 
 THE WORDS, set down first. The script's words are the core's words for three kinds of number
 (`Lean/AIM/Rosetta/Rosetta/Foundation/Objects.lean::NumberKind`, the docstrings of its cases `nat`,

@@ -195,15 +195,6 @@ theorem after_unique [IsCancelMulZero R] (t : ℕ) (A A' : Fin 3 → Fin 3 → R
   funext c b
   exact mul_left_cancel₀ ht ((h c b).trans (h' c b).symm)
 
-/-- The sample's count does not vanish: `count (t + 1) = 6 · count t`, `count 0 = 1`. -/
-theorem count_ne_zero : ∀ t : ℕ, CubicSample.count t ≠ 0
-  | 0 => by decide
-  | t + 1 => by rw [CubicSample.count_succ]; exact Int.mul_ne_zero (by decide) (count_ne_zero t)
-
-/-- `v` does not vanish in `ℤ`. -/
-theorem pushCoeff_ne_zero (t : ℕ) : pushCoeff t ≠ 0 :=
-  Int.mul_ne_zero (Int.mul_ne_zero (by decide) (count_ne_zero t)) (count_ne_zero t)
-
 /-- THE RESPONSE TO THE PUSH THE SAMPLE CARRIES. If `A` is the push read after the tick,
 `(t + 1)·A = identity`, then `t + 1` times the sample's first-order response `cubicForm v 0 0` to
 `A` is its first-order response to the identity push, which is `2·v·δ`; and the coefficients that
@@ -261,11 +252,6 @@ theorem lagrange_after (c : Fin 3) (t : ℕ) :
   have h := lagrange_split c c (placedAfter t)
   rw [eq_comm, ← eq_sub_iff_add_eq'] at h
   rw [h, position_after, virial_after, stress_after, CubicSample.δ_self]; ring
-
-/-- A fixture beside the general statements: at one tick, `v = 432` and the remainder is
-`2·432³`. -/
-theorem fixture_lagrange : var (residual 0 0 (placedAfter 1)) (placedAfter 1) = 2 * 432 * 432 * 432 := by
-  rw [lagrange_after]; decide
 
 end MeasuredPush
 end Physics

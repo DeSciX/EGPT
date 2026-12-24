@@ -53,7 +53,7 @@
    "id": "idea.readings",
    "section": "idea",
    "title": "The id has three readings: the stone's three terms (`Lean/AIM/Rosetta/Rosetta/Stone.lean::Stone.Term`)",
-   "need": "The stone's terms are the count of events, its information, and its prime factors: the sum, over its prime classes, of the factors on each class. A formatter's object adds up when it comes to one of them.",
+   "need": "The stone's terms are the count of events, its binary tree depth, and its prime factors: the sum, over its prime classes, of the factors on each class. A formatter's object adds up when it comes to one of them.",
    "lean": [
     [
      "Stone",
@@ -158,7 +158,7 @@
    ],
    "accept": [
     "each read on a stone by one call of `Lean/AIM/Rosetta/Rosetta/RosettaStone.lean::RosettaStone.holds`",
-    "The covariance mandate reads the distribution at the total’s information (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`)."
+    "The covariance mandate reads the distribution at the total’s binary tree depth (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`)."
    ],
    "plain": "No one-to-one coding of the total is shorter than its folds, and a map of the rows that keeps every halving moves no cell (the contracts `noShorterCode` and `onlyOneEquiv` of `Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`). Each address has a place in exactly one box. The sizes of the boxes add to the original total (`Lean/AIM/Rosetta/Rosetta/Foundation/Boxes.lean::rowAddresses`, `rowTotal`).",
    "frame": "The list of the mandates is written from the Lean: `Lean/AIM/Rosetta/GUIDE.md`, the block `mandates`."

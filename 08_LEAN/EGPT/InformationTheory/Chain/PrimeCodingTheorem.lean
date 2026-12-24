@@ -13,6 +13,7 @@ public import Mathlib.Data.Nat.Factorization.Defs
 public import Mathlib.NumberTheory.Chebyshev
 public import InformationTheory.EntropyNumber.Basic
 public import InformationTheory.Transport.EntropyNumber.LFTA
+import InformationTheory.Complexity.CNF.Prime
 
 /-!
 # The prime coder
@@ -255,7 +256,7 @@ end Coder
 theorem not_prime_zero' : ¬ Nat.Prime 0 := Nat.not_prime_zero
 
 theorem prime_unbounded : ∀ a : ℕ, ∃ p, a < p ∧ Nat.Prime p := fun a =>
-  let ⟨p, hle, hp⟩ := Nat.exists_infinite_primes (a + 1)
+  let ⟨p, hle, hp⟩ := InformationTheory.exists_prime_ge_C (a + 1)
   ⟨p, hle, hp⟩
 
 /-- The prime coder's emissions ≃ the tree's `EntropyNat`. -/

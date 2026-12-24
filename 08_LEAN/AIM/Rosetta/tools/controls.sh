@@ -140,30 +140,30 @@ none=0; for n in one viaDef viaId twoBudgets halfBudget powBudget shifted depth 
 if [ $rc -eq 1 ] && [ $ok -eq 1 ] && [ "$(grep -c 'NOT REVIEWED' $V/control.out.txt)" = 4 ] && [ $none -eq 0 ]; then echo "control level_scan_recursions: refused (exit $rc): $(grep -c 'NOT REVIEWED' $V/control.out.txt) declarations listed, not reviewed (byInduction, byRec, total, halve); lines that list one of viaDef, viaId, twoBudgets, halfBudget, powBudget, shifted, depth, Walk.plus: $none"
 else echo "  FAIL: control level_scan_recursions (exit $rc)"; fail=1; fi
 if [ $rt -eq 0 ] && grep -qF "0 candidates" $V/twin.out.txt; then echo "  twin of level_scan_recursions: passes (exit 0): the seven statements and the module under Foundation, 0 candidates"; else echo "  FAIL: the twin of level_scan_recursions (exit $rt)"; fail=1; fi
-# CONTROL: the documents' lists (`tools/doc_lists.py --conformance`) | a build log whose line `conformance reads:` gives the contract `information_ofCost` to the member `iidEventsTotal` | doc lists: the members' contracts are not as the conformance check read them
+# CONTROL: the documents' lists (`tools/doc_lists.py --conformance`) | a build log whose line `conformance reads:` gives the contract `binaryTreeDepth_ofCost` to the member `iidEventsTotal` | doc lists: the members' contracts are not as the conformance check read them
 C=$G/conformance_reads; mkdir -p $C
 grep "conformance reads:" $D/build.log | head -1 | sed 's/.*conformance reads:/conformance reads:/' > $C/twin.log
-sed -e 's/information: information_spec, information_ofCost/information: information_spec/' -e 's/iidEventsTotal: iidEventsTotal/iidEventsTotal: iidEventsTotal, information_ofCost/' $C/twin.log > $C/control.log
+sed -e 's/binaryTreeDepth: binaryTreeDepth_spec, binaryTreeDepth_ofCost/binaryTreeDepth: binaryTreeDepth_spec/' -e 's/iidEventsTotal: iidEventsTotal/iidEventsTotal: iidEventsTotal, binaryTreeDepth_ofCost/' $C/twin.log > $C/control.log
 python3 "$HERE/tools/doc_lists.py" "$HERE" --conformance $C/control.log > $C/control.out.txt 2>&1; rc=$?
 python3 "$HERE/tools/doc_lists.py" "$HERE" --conformance $C/twin.log > $C/twin.out.txt 2>&1; rt=$?
 want='doc lists: the members'"'"' contracts are not as the conformance check read them'
 if [ $rc -ne 0 ] && grep -qF "$want" $C/control.out.txt; then echo "control conformance_reads: refused (exit $rc) by: $want"
 else echo "  FAIL: control conformance_reads (exit $rc) is not refused by: $want"; fail=1; fi
 if [ $rt -eq 0 ]; then echo "  twin of conformance_reads: passes (exit 0)"; else echo "  FAIL: the twin of conformance_reads (exit $rt)"; fail=1; fi
-# the member-use check, both ways, on a package of one law that draws `information` and `dimensions`
+# the member-use check, both ways, on a package of one law that draws `binaryTreeDepth` and `dimensions`
 # CONTROL: the member-use check (`tools/member_use.py`) | a law's entry of `MEMBERUSE.json` that lists a member the law leaves out | does not draw Source.Member.noShorterCode
 # CONTROL: the member-use check (`tools/member_use.py`) | a law that draws a member its entry of `MEMBERUSE.json` leaves out | draws Source.Member.dimensions, which its entry does not list
 P=$G/memberuse; mkdir -p $P/Ctl
 echo 'import Ctl.Law' > $P/Ctl.lean
-printf 'def law : Source.Law where\n  members := [.information, .dimensions]\n' > $P/Ctl/Law.lean
+printf 'def law : Source.Law where\n  members := [.binaryTreeDepth, .dimensions]\n' > $P/Ctl/Law.lean
 mu() { # $1 name, $2 the list, $3 the exit wanted, $4 the words wanted
   echo "{\"Law:law\": $2}" > $P/MEMBERUSE.json
   python3 "$HERE/tools/member_use.py" $P "$HERE" > $G/memberuse_$1.out.txt 2>&1; rc=$?
   if [ $rc -eq $3 ] && grep -qF "$4" $G/memberuse_$1.out.txt; then echo "member use $1: exit $rc: $(head -1 $G/memberuse_$1.out.txt)"
   else echo "  FAIL: member use $1: exit $rc"; fail=1; fi
 }
-mu listed_not_drawn '["information", "dimensions", "noShorterCode"]' 1 'does not draw Source.Member.noShorterCode'
-mu drawn_not_listed '["information"]' 1 'draws Source.Member.dimensions, which its entry does not list'
-mu twin '["information", "dimensions"]' 0 '1 declarations listed, 0 not passing'
+mu listed_not_drawn '["binaryTreeDepth", "dimensions", "noShorterCode"]' 1 'does not draw Source.Member.noShorterCode'
+mu drawn_not_listed '["binaryTreeDepth"]' 1 'draws Source.Member.dimensions, which its entry does not list'
+mu twin '["binaryTreeDepth", "dimensions"]' 0 '1 declarations listed, 0 not passing'
 [ $fail -eq 0 ] && echo "controls: all refused, all twins pass" || echo "CONTROLS FAILED"
 exit $fail

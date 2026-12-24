@@ -23,6 +23,10 @@
     {
       "file": "EGPT/InformationTheory/Basic.lean",
       "label": "Basic.lean: IIDParticleSource"
+    },
+    {
+      "file": "AIM/RosettaDeck/index.html",
+      "label": "MIT 18.313x"
     }
   ],
   "subsections": "auto"

@@ -36,40 +36,40 @@ clause() {
   lake -d $D env lean $G/clause_$1_twin.lean > $G/clause_$1_twin.out.txt 2>&1; rc=$?
   echo "  twin of $1 exit $rc (must be 0)"; [ $rc -eq 0 ] || fail=1
 }
-clause statement "acceptance STATEMENT: $W.RiemannHypothesisWN is not, at every total, the statements of" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass] [] [] [] []" < /dev/null
-clause proof "acceptance PROOF: $W.Ctl.other does not have $W.RiemannHypothesisWN as its type" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [(\`$W.Ctl.other, \`$W.RiemannHypothesisWN)] [] [] []" <<X
+clause statement "acceptance STATEMENT: $W.RiemannHypothesisWN is not, at every total, the statements of" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass] [] [] [] []" < /dev/null
+clause proof "acceptance PROOF: $W.Ctl.other does not have $W.RiemannHypothesisWN as its type" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [(\`$W.Ctl.other, \`$W.RiemannHypothesisWN)] [] [] []" <<X
 theorem $W.Ctl.other : $W.law.MembersStmt 0 := $W.riemannHypothesisWN_proved 0
 X
-clause one_call "acceptance ONE CALL: $W.Ctl.long is not one call of Rosetta.Source.Law.membersHold: its term calls 3 theorems" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [(\`$W.Ctl.long, \`\`Rosetta.Source.Law.membersHold)] [] []" <<X
+clause one_call "acceptance ONE CALL: $W.Ctl.long is not one call of Rosetta.Source.Law.membersHold: its term calls 3 theorems" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [(\`$W.Ctl.long, \`\`Rosetta.Source.Law.membersHold)] [] []" <<X
 theorem $W.Ctl.long : $W.RiemannHypothesisWN := fun t =>
-  ⟨@Rosetta.Source.Member.holds .information t {}, @Rosetta.Source.Member.holds .primeFactorsPerClass t {},
+  ⟨@Rosetta.Source.Member.holds .binaryTreeDepth t {}, @Rosetta.Source.Member.holds .primeFactorsPerClass t {},
     @Rosetta.Source.Member.holds .primeClassAndFactorCovariance t {}⟩
 X
-clause one_call_beta "acceptance ONE CALL: $W.Ctl.wrapped is not one call of Rosetta.Source.Law.membersHold: its term calls 2 theorems" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [(\`$W.Ctl.wrapped, \`\`Rosetta.Source.Law.membersHold)] [] []" <<X
+clause one_call_beta "acceptance ONE CALL: $W.Ctl.wrapped is not one call of Rosetta.Source.Law.membersHold: its term calls 2 theorems" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [(\`$W.Ctl.wrapped, \`\`Rosetta.Source.Law.membersHold)] [] []" <<X
 theorem $W.Ctl.helper (t : Nat) : $W.law.MembersStmt t :=
-  ⟨@Rosetta.Source.Member.holds .information t {}, @Rosetta.Source.Member.holds .primeFactorsPerClass t {},
+  ⟨@Rosetta.Source.Member.holds .binaryTreeDepth t {}, @Rosetta.Source.Member.holds .primeFactorsPerClass t {},
     @Rosetta.Source.Member.holds .primeClassAndFactorCovariance t {}⟩
 theorem $W.Ctl.wrapped : $W.RiemannHypothesisWN := fun t =>
   (fun _ => $W.Ctl.helper t) (@Rosetta.Source.Law.membersHold $W.law t {})
 X
-clause one_call_rfl "acceptance ONE CALL: $W.Ctl.notRfl is not one \`rfl\`: its term calls 1 theorems" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [(\`$W.Ctl.notRfl, \`\`rfl)] [] []" <<X
+clause one_call_rfl "acceptance ONE CALL: $W.Ctl.notRfl is not one \`rfl\`: its term calls 1 theorems" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [(\`$W.Ctl.notRfl, \`\`rfl)] [] []" <<X
 theorem $W.Ctl.notRfl : type_of% RosettaSamples.NapierSame.oneObject := RosettaSamples.NapierSame.oneObject
 X
-clause proved "acceptance PROVED: $W.Ctl.assumed depends on [sorryAx]" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [(\`$W.Ctl.assumed, \`$W.RiemannHypothesisWN)] [] [] []" <<X
+clause proved "acceptance PROVED: $W.Ctl.assumed depends on [sorryAx]" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [(\`$W.Ctl.assumed, \`$W.RiemannHypothesisWN)] [] [] []" <<X
 theorem $W.Ctl.assumed : $W.RiemannHypothesisWN := sorry
 X
-clause object "acceptance OBJECT: $W.wholeNumbersStone is not the object of the class $W.RiemannZeta" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [(\`$W.wholeNumbersStone, \`$W.RiemannZeta)] []" < /dev/null
+clause object "acceptance OBJECT: $W.wholeNumbersStone is not the object of the class $W.RiemannZeta" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [(\`$W.wholeNumbersStone, \`$W.RiemannZeta)] []" < /dev/null
 # the BOTH clause: a round trip written with the first law's map on both sides, named as if its
 # outer map were the second law's; then the sample's own round trip, named with the two laws in
 # the other order
-clause both_one_law "acceptance BOTH: the outer map of the statement of RosettaSamples.NapierSame.Ctl.oneSided does not name RosettaSamples.NapierFromTopForm.built alone of the two" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`RosettaSamples.NapierSame.Ctl.oneSided, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<X
+clause both_one_law "acceptance BOTH: the outer map of the statement of RosettaSamples.NapierSame.Ctl.oneSided does not name RosettaSamples.NapierFromTopForm.built alone of the two" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`RosettaSamples.NapierSame.Ctl.oneSided, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<X
 theorem RosettaSamples.NapierSame.Ctl.oneSided (f : Nat)
     (n : Rosetta.Segment ((RosettaSamples.NapierFromCounts.built.obj .top).space f).scale) :
     ((RosettaSamples.NapierFromCounts.built.obj .top).space f).toSegment
       (((RosettaSamples.NapierFromCounts.built.obj .top).space f).toSegment.symm n) = n :=
   Rosetta.Equiv.apply_symm_apply ((RosettaSamples.NapierFromCounts.built.obj .top).space f).toSegment n
 X
-clause both_other_order "acceptance BOTH: the outer map of the statement of RosettaSamples.NapierSame.foldedThenUnfolded does not name RosettaSamples.NapierFromCounts.built alone of the two" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`RosettaSamples.NapierSame.foldedThenUnfolded, \`RosettaSamples.NapierFromCounts.built, \`RosettaSamples.NapierFromTopForm.built)]" < /dev/null
+clause both_other_order "acceptance BOTH: the outer map of the statement of RosettaSamples.NapierSame.foldedThenUnfolded does not name RosettaSamples.NapierFromCounts.built alone of the two" "run_cmd acceptSamples \`$W.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`RosettaSamples.NapierSame.foldedThenUnfolded, \`RosettaSamples.NapierFromCounts.built, \`RosettaSamples.NapierFromTopForm.built)]" < /dev/null
 # 3. the controls of controls/ and their twins
 for c in "$HERE"/controls/*.lean; do
   b=$(basename $c .lean)
@@ -84,14 +84,14 @@ for c in "$HERE"/controls/*.lean; do
 done
 
 # Semantic occurrence controls: unused expressions and type arguments are not maps.
-clause both_dead "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.dead, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
+clause both_dead "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.dead, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
 open Rosetta RosettaSamples
 theorem Plant.dead (f : Nat) (n : Segment ((Obj.ofKind .complex).space f).scale) :
     (Function.const (Built NapierFromTopForm.Word) ((Obj.ofKind .complex).space f).toSegment NapierFromTopForm.built)
       (Function.const (Built NapierFromCounts.Word) (((Obj.ofKind .complex).space f).toSegment.symm n) NapierFromCounts.built) = n :=
   Equiv.apply_symm_apply _ n
 ASTRA_CONTROL
-clause both_typeArg "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.typeArg, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
+clause both_typeArg "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.typeArg, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
 open Rosetta RosettaSamples
 theorem Plant.typeArg (f : Nat) (n : Segment ((Obj.ofKind .complex).space f).scale) :
     @Equiv.toFun ((NapierFromTopForm.built.obj .top).space f).Carrier (Segment ((NapierFromTopForm.built.obj .top).space f).scale)
@@ -100,7 +100,7 @@ theorem Plant.typeArg (f : Nat) (n : Segment ((Obj.ofKind .complex).space f).sca
         ((Obj.ofKind .complex).space f).toSegment.symm n) = n :=
   Equiv.apply_symm_apply _ n
 ASTRA_CONTROL
-clause both_letDead "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.letDead, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
+clause both_letDead "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.letDead, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
 open Rosetta RosettaSamples
 theorem Plant.letDead (f : Nat) (n : Segment ((Obj.ofKind .complex).space f).scale) :
     ((NapierFromTopForm.built.obj .top).space f).toSegment
@@ -108,7 +108,7 @@ theorem Plant.letDead (f : Nat) (n : Segment ((Obj.ofKind .complex).space f).sca
   Equiv.apply_symm_apply _ n
 ASTRA_CONTROL
 
-clause both_nested "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.information, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.nested, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
+clause both_nested "acceptance BOTH:" "run_cmd acceptSamples \`RosettaSamples.WholeNumberRH.RiemannHypothesisWN [\`\`Rosetta.Source.Member.binaryTreeDepth, \`\`Rosetta.Source.Member.primeFactorsPerClass, \`\`Rosetta.Source.Member.primeClassAndFactorCovariance] [] [] [] [(\`Plant.nested, \`RosettaSamples.NapierFromTopForm.built, \`RosettaSamples.NapierFromCounts.built)]" <<'ASTRA_CONTROL'
 open Rosetta RosettaSamples
 def Plant.fake {A B : Type} (a : A) (b : B) : B := Function.const A b a
 theorem Plant.nested (f : Nat) (n : Segment ((Obj.ofKind .complex).space f).scale) :

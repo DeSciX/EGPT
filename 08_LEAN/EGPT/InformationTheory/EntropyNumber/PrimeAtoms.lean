@@ -11,23 +11,17 @@ public import InformationTheory.EntropyNumber.Factorization
 /-!
 # Prime Information Atoms
 
-Incremental factorial information identities mirroring Legendre's formula,
-expressed in terms of `Real.logb 2`.
+The collapse of an `EntropyReal` to a list of primes, by its zero-point evaluation.
 
 ## Main definitions
 
-* `primeAtomSum` -- sum of `v_p(m) * logb 2 p` over the prime support of `m`.
-* `factorialPrimeAtomSum` -- `primeAtomSum` applied to `n!`.
+* `evalEntropyRealAsNat` -- an `EntropyReal` as an `EntropyNat`, by its zero-point evaluation.
+* `entropyRealCollapse` -- that count's prime list (`factorListC`).
 
-## Main results
+## The transport side
 
-* `primeAtomSum_eq_logb` -- `primeAtomSum m = logb 2 m` for positive `m`.
-* `factorialPrimeAtomSum_eq_logb` -- `factorialPrimeAtomSum n = logb 2 (n!)`.
-* `logb_factorial_succ` -- `logb 2 ((n+1)!) = logb 2 (n+1) + logb 2 (n!)`.
-* `logb_factorial_increment` -- `logb 2 ((n+1)!) - logb 2 (n!) = logb 2 (n+1)`.
-* `factorial_information_decomposition` -- `logb 2 (n!)` decomposes as a sum
-  over prime atoms.
-* `factorial_information_increment` -- `logb 2 ((n+1)!) = logb 2 (n!) + logb 2 (n+1)`.
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.EntropyNumber.PrimeAtoms`, which lists them. This file is free of choice.
 -/
 
 @[expose] public section

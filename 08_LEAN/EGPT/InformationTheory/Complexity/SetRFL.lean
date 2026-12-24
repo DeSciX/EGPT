@@ -5,7 +5,6 @@
 -- Provided WITHOUT ANY WARRANTY. See the DCSL for details.
 
 module
-public import InformationTheory.Complexity.Core
 public import InformationTheory.Complexity.Tableau
 public import InformationTheory.EntropyNumber.Polynomial
 
@@ -14,19 +13,23 @@ public import InformationTheory.EntropyNumber.Polynomial
 /-!
 # P = NP via Verifier-Only Definitions
 
-Both P and NP are stated in verifier-only language: the verifier
-(`evalCNF`) accepts on the finite domain (`Vector Bool k`), with
-the CNF's information content polynomially bounded. Neither
-definition mentions "witnesses", "walk records", or "satisfying assignments".
+`NP_def` is the textbook form: the verifier (`evalCNF`) applied to an existential witness on the
+finite domain (`Vector Bool k`). `P_def` is the verifier's result, `verifierAccepts`, and
+`verifierAccepts` is defined as that same existential, so the two are one predicate.
+`informationBounded` is a separate condition on the problem statement (the CNF's information
+content polynomially bounded); the witness does not feed it.
 
-The proof of `P_def = NP_def` is `Iff.rfl` — the definitions are
-literally identical. This is NOT a tautology. It is the end result
+The proof of `P_def = NP_def` is `Iff.rfl` after unfolding
+`verifierAccepts`: `NP_def` binds `∃ witness : Vector Bool k` and
+`P_def` names that same existential, so the two definitions are
+definitionally equal. This is NOT a tautology. It is the end result
 of a chain of proven bijections and bounds showing that the
 "witness" was never a separate concept from the "verifier's
 accepting input":
 
-- `EntropyNat ≃ ℕ` — numbers are maximally compressed paths.
-- `SyntacticCNF ≃ EntropyNat` — problems are paths.
+- `entropyNatEquivNat : EntropyNat ≃ ℕ` — numbers are maximally compressed paths.
+- `cnfEquivEntropyNat : SyntacticCNF k ≃ {e : EntropyNat // ∃ cnf, …}` —
+  problems are paths (onto the image of the encoding).
 - `verifierAccepts` — the verifier decides SAT on the finite domain.
 - `informationBounded` — the CNF's structural complexity bounds cost.
 - `verifierAccepts_iff_walkBounded` — the verifier's acceptance implies
@@ -79,7 +82,6 @@ set_option linter.unusedDecidableInType false
 namespace InformationTheory
 
 open InformationTheory InformationTheory.EntropyNat
-open InformationTheory.Complexity
 
 /-!
 ### Section 1: The Canonical Problem Representation
@@ -94,13 +96,6 @@ before class closure.
 def AllSatisfyingAssignments {k : ℕ}
     (cnf : SyntacticCNF k) : Set (Vector Bool k) :=
   { assignment | evalCNF cnf assignment = true }
-
-/-- Membership in `AllSatisfyingAssignments` is definitional
-satisfiability. -/
-@[simp] lemma mem_AllSatisfyingAssignments {k : ℕ}
-    (cnf : SyntacticCNF k) (assignment : Vector Bool k) :
-    assignment ∈ AllSatisfyingAssignments cnf ↔
-      evalCNF cnf assignment = true := Iff.rfl
 
 /-- Nonemptiness of `AllSatisfyingAssignments` is equivalent to
 SAT existence form. -/
@@ -119,32 +114,9 @@ bijectively equivalent to standard mathematics (ℕ, ℤ, ℚ, ℝ).
 def L_SAT_Canonical (k : ℕ) : Set (CanonicalCNF k) :=
   { ccnf | (AllSatisfyingAssignments ccnf.val).Nonempty }
 
-/--
-Canonical SAT input, viewed as a machine-readable
-`ComputerProgram`.
--/
-def canonicalInputProgram {k : ℕ}
-    (input_ccnf : CanonicalCNF k) : ComputerProgram :=
-  encodeCanonicalCNFAsProgram input_ccnf
-
-/-- Program size is encoded CNF size by definition. -/
-@[simp] lemma canonicalInputProgram_length {k : ℕ}
-    (input_ccnf : CanonicalCNF k) :
-    (canonicalInputProgram input_ccnf).length =
-      (encodeCNF input_ccnf.val).length := rfl
-
 /-!
 ### Section 2: The Unified Complexity Classes
 -/
-
-/--
-The universal polynomial bound: P(n) = n².
-
-The walk through a CNF with |cnf| clauses and k variables costs
-at most |cnf| × k. Since both |cnf| ≤ n and k ≤ n (where
-n = |encodeCNF cnf|), the total cost is bounded by n × n = n².
--/
-def canonical_poly (n : ℕ) : ℕ := n * n
 
 /-- The canonical polynomial P(n) = n², as a native
 `EntropyNat.Polynomial`. -/
@@ -275,56 +247,6 @@ lemma canonical_n_squared_bound {k : ℕ}
     rw [eval_canonical_np_poly]
   rw [← h2]
   exact h1
-
-/--
-**Constructing all polynomial-bounded assignments from a CNF.**
-
-Given only a `CanonicalCNF`, this theorem proves that the
-existence of a satisfying assignment (the semantic criterion) is
-equivalent to the existence of a satisfying assignment whose
-`walkCNFPaths` construction has complexity within the n² bound.
-
-No pre-existing certificate is required as input — the theorem
-takes only a `CanonicalCNF`. The forward direction (`→`) assumes
-the solution set is nonempty (SAT) and uses `walkCNFPaths` to
-construct a walk whose cost is bounded by |cnf| × k ≤ n². The
-reverse direction (`←`) extracts the assignment from the
-satisfying assignment, witnessing nonemptiness.
-
-The seeming "tautology" of this theorem is the obvious
-statement that SAT is SAT if and only if SAT is SAT.
-If UNSAT then this P side can never construct the solution and the NP side can
-never have a witness. I.e. NP witness existence exists if and only if the
-SAT is constructable in polynomial time.
-
-The walk is the construction and the bound is the verification — they are the same operation.
-
-This is the load-bearing equivalence used by both
-`L_SAT_in_NP_def` and `L_SAT_in_P`.
--/
-theorem construct_all_polynomial_bound_assignments_from_input_ccnf
-    {k : ℕ} (input_ccnf : CanonicalCNF k) :
-    (AllSatisfyingAssignments input_ccnf.val).Nonempty ↔
-      ∃ (assignment : { v : Vector Bool k //
-          evalCNF input_ccnf.val v = true }),
-        (walkCNFPaths input_ccnf.val assignment).complexity ≤
-          toNat (canonical_np_poly.eval
-            (ofNat (encodeCNF input_ccnf.val).length)) := by
-  constructor
-  · rintro ⟨assignment, h_valid⟩
-    exact ⟨⟨assignment, h_valid⟩, by
-      calc (walkCNFPaths input_ccnf.val
-              ⟨assignment, h_valid⟩).complexity
-          ≤ input_ccnf.val.length * k :=
-            walkComplexity_upper_bound _ _
-        _ ≤ (encodeCNF input_ccnf.val).length *
-              (encodeCNF input_ccnf.val).length := by
-            exact Nat.mul_le_mul (cnf_length_le_encoded_length _) (encodeCNF_size_ge_k _ _)
-        _ = toNat (canonical_np_poly.eval
-              (ofNat (encodeCNF input_ccnf.val).length)) := by
-            rw [eval_canonical_np_poly]⟩
-  · rintro ⟨⟨v, hv⟩, _⟩
-    exact ⟨v, hv⟩
 
 /--
 **Bridge: satisfying-assignment nonemptiness ↔ verifier-only predicates.**

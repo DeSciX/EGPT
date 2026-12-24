@@ -97,7 +97,7 @@
    "id": "rh.covariance",
    "section": "rh",
    "title": "The prime class index and its complement",
-   "need": "For the prime class at index i, use its number of prime factors as the weight. The covariance of i and information minus i is minus the variance of i, cleared of denominators (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`).",
+   "need": "For the prime class at index i, use its number of prime factors as the weight. The covariance of i and binary tree depth minus i is minus the variance of i, cleared of denominators (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`).",
    "lean": [
     [
      "../../Rosetta/Rosetta/Source",
@@ -117,10 +117,10 @@
     ]
    ],
    "accept": [
-    "The reading is the prime class index. Its complement is the total’s information minus that index (`Lean/AIM/Rosetta/Rosetta/Foundation/Board.lean::ofRow`, `Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`)."
+    "The reading is the prime class index. Its complement is the total’s binary tree depth minus that index (`Lean/AIM/Rosetta/Rosetta/Foundation/Board.lean::ofRow`, `Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`)."
    ],
    "plain": "Two prime classes with equal weights retain distinct indices before casting (`Lean/AIM/Rosetta/Rosetta/Foundation/Board.lean::ofRow`).",
-   "frame": "The source's members information and primeClassAndFactorCovariance, over any commutative ring."
+   "frame": "The source's members binaryTreeDepth and primeClassAndFactorCovariance, over any commutative ring."
   },
   {
    "id": "rh.lexicon",
@@ -247,7 +247,7 @@
    "id": "napier.same",
    "section": "napier",
    "title": "Two laws whose objects are one object",
-   "need": "Four statements, one call each. The two laws' objects are one object, word for word. A cell of the row of the first law's top form's folds, folded by the first law's map and unfolded by the second's, is that cell; a thing of the second law's top form, unfolded by the second law's map and folded by the first's, is that thing. The member onlyOneEquiv is read once without a budget (RosettaSamples/NapierSame.lean::onlyOneEquiv; Rosetta.Source.Member.holds).",
+   "need": "Three statements, one call each. The two laws' objects, read through each law's own words, are one list of objects, place by place. A cell of the row of the first law's top form's folds, folded by the first law's map and unfolded by the second's, is that cell; a thing of the second law's top form, unfolded by the second law's map and folded by the first's, is that thing.",
    "lean": [
     [
      "NapierSame",
@@ -262,14 +262,6 @@
      "foldedThenUnfolded"
     ],
     [
-     "NapierSame",
-     "onlyOneEquiv"
-    ],
-    [
-     "NapierSame",
-     "law"
-    ],
-    [
      "../../Rosetta/Rosetta/Foundation/Basics",
      "symm_apply_apply"
     ],
@@ -280,10 +272,10 @@
    ],
    "accept": [
     "each capstone is one call, and each round trip's statement names both laws (`sh Lean/AIM/RosettaSamples/tools/acceptance.sh`, the acceptance's clauses ONE CALL and BOTH)",
-    "a cell of the row of the first law's stream's folds is refused, and so is a thing of a top form built in the other order (`sh Lean/AIM/RosettaSamples/tools/acceptance.sh`, its two lines that open with `control`; the files are `Lean/AIM/RosettaSamples/controls/foldedThenUnfolded_first_laws_stream.lean` and `Lean/AIM/RosettaSamples/controls/unfoldedThenFolded_top_form_other_way.lean`)"
+    "a cell of the row of the first law's stream's folds is refused, so is a thing of a top form built in the other order, and so is the one list against a law whose object for `top` differs (`sh Lean/AIM/RosettaSamples/tools/acceptance.sh`, its three lines that open with `control` and name these files: `Lean/AIM/RosettaSamples/controls/foldedThenUnfolded_first_laws_stream.lean`, `Lean/AIM/RosettaSamples/controls/unfoldedThenFolded_top_form_other_way.lean` and `Lean/AIM/RosettaSamples/controls/oneObject_another_object.lean`, whose header says what it cannot show)"
    ],
    "plain": "Going up from the count and coming down from the top form are one fold, read both ways.",
-   "frame": "One list of objects, the fold's Equiv with its two round trips, one member."
+   "frame": "One list of objects, and the fold's Equiv with its two round trips."
   },
   {
    "id": "planck.station",

@@ -16,7 +16,15 @@ public import InformationTheory.Entropy.Concrete
 # Transport of `InformationTheory.Complexity.PPNP`
 
 This file holds the readings of `InformationTheory.Complexity.PPNP` in Mathlib's reals (Shannon entropy, the UTM's time complexity, the prime decomposition): the declarations of that
-file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+file that depend on `Classical.choice`, moved here unchanged, beside `sat_iff_prime_divisibility` and
+`consistency_is_local`, which are free of choice and read `Complexity.Decomposition`, not a core
+module. The core file is free of choice.
+
+## Declarations
+
+* `walk_time_eq_information` -- walk time complexity equals information content.
+* `complete_information_extraction` -- the walk extracts complete information from the CNF.
+* `three_layer_meets_proof_chain` -- the full integration theorem connecting all layers.
 -/
 
 @[expose] public section
@@ -40,7 +48,6 @@ set_option linter.unusedDecidableInType false
 namespace InformationTheory
 
 open InformationTheory InformationTheory.EntropyNat
-open InformationTheory.Complexity
 
 /-- Time complexity of the walk record equals the tableau's complexity. -/
 theorem walk_time_eq_information {k : ℕ}
@@ -295,9 +302,6 @@ This section formalizes:
 2. The clause-by-clause decomposition is polynomial: each clause
    contributes at most k bits, giving total cost
    `cnfInformationContent`.
-3. The connection to `computeTableau?`: when the viable set is
-   empty, every candidate returns `none`; when a satisfying
-   assignment exists, the walk produces a bounded tableau.
 -/
 
 /--
@@ -440,51 +444,6 @@ theorem entropy_extraction_is_polynomial {k : ℕ}
     fun sat_assignment =>
       walk_bounded_by_information_content cnf sat_assignment,
     information_content_le_nSquared cnf⟩
-
-/--
-**Connection to `computeTableau?`: log-based extraction determines
-satisfiability.**
-
-The canonical entropy function (H = log) applied clause-by-clause
-extracts complete information. The computable decision procedure
-`computeTableau?` realizes this extraction:
-
-- When the viable set is empty (UNSAT): `computeTableau?` returns
-  `none` for every candidate, and the prime structure detects this
-  (`unsat_detected_by_prime_structure`).
-- When a satisfying assignment exists (SAT): `computeTableau?`
-  returns `some tableau` with complexity bounded by
-  `cnfInformationContent`.
-
-The total cost is bounded by `|cnf| × k ≤ n²` — polynomial —
-because the entropy function IS log, and log decomposes additively
-(chain rule).
--/
-theorem entropy_determines_sat_via_tableau {k : ℕ}
-    (cnf : SyntacticCNF k) :
-    -- The canonical entropy function satisfies the chain rule
-    -- (H = log)
-    IsEntropyCondAddSigma shannonEntropyNNReal ∧
-    -- UNSAT detection: no common factors ⟹
-    -- computeTableau? = none for all
-    ((¬ CNFSharesFactor cnf) →
-      ∀ v : Vector Bool k,
-        computeTableau? cnf v = none) ∧
-    -- SAT detection: valid candidate ⟹ bounded tableau
-    (∀ (v : Vector Bool k)
-        (tableau : SatisfyingTableau k),
-      computeTableau? cnf v = some tableau →
-      tableau.complexity ≤
-        cnfInformationContent cnf) ∧
-    -- The bound is polynomial
-    cnfInformationContent cnf ≤
-      toNat (canonical_np_poly.eval
-        (ofNat (encodeCNF cnf).length)) := by
-  refine ⟨shannonEntropyNNReal_condAddSigma,
-    unsat_detected_by_prime_structure cnf,
-    fun v tableau h => ?_,
-    information_content_le_nSquared cnf⟩
-  · exact computeTableau_time_bounded cnf v tableau h
 
 /--
 **Three-Layer Meets Proof Chain.**

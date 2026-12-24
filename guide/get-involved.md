@@ -45,3 +45,4 @@ then arguing against it.
 - The corpus and how to add to it: [`../05_CORPUS/CORPUS_README.md`](../05_CORPUS/CORPUS_README.md)
   and [`../05_CORPUS/PROVENANCE_DB_ORDERS.md`](../05_CORPUS/PROVENANCE_DB_ORDERS.md). A source
   goes in with its provenance; a search that found nothing is not a record.
+- Proposals and licence inquiries, including Courant Group's, go to dip@descix.net.

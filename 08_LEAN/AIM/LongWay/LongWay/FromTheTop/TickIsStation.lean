@@ -82,8 +82,6 @@ theorem sum_cast (f : α → ℕ) : ∀ L : List α, sum (fun a => (f a : ℤ)) 
       show (f a : ℤ) + sum (fun a => (f a : ℤ)) L = ((f a + sum f L : ℕ) : ℤ)
       rw [sum_cast f L, Nat.cast_add]
 
-theorem onHops_window (W : List α) : (onHops W).lift.window = (oneFamily W).lift.window := rfl
-
 theorem onHops_weight (W : List α) (p : List Bool) :
     (onHops W).lift.weight p = (((oneFamily W).lift.weight p : ℕ) : ℤ) :=
   sum_cast _ _
@@ -265,9 +263,6 @@ theorem axis_mirror (a : Fin 3) (t : List Hop) :
     forwardOn a t + backOn a t = (axes t).size [a.val] :=
   Station.profile_mirror (axes t) [a.val] (senses t) (Station.restrict_mem _ _)
 
-theorem beq_axis (x a : Fin 3) : ([x.val] == [a.val]) = decide (x = a) := by
-  revert x a; decide
-
 theorem count_occ_cons (t : List Hop) (F : List ℕ) (h : Hop) (c : Bool) (q : List Bool) :
     (axes (h :: t)).count F (occ (h :: t) (c :: q))
       = cond c (cond ([h.1.val] == F) 1 0) 0 + (axes t).count F (occ t q) := by
@@ -439,14 +434,6 @@ theorem natL_two_stages_top (n : ℕ) (B : Nat_L 2) :
 theorem held_ticks (n f i : ℕ) (hi : i < n) :
     (hopStation n).held ((hopStation n).budget ((f : ℤ) + 1)) i = (n - 1).choose f := by
   have h := held_hop (List.range n) f i (by rw [List.length_range]; exact hi)
-  rw [List.length_range] at h
-  exact h
-
-/-- (T4) the two stages at the tick's `n` hops -/
-theorem two_stages_ticks (n f : ℕ) :
-    ((f : ℤ) + 1) * ((hopStation n).lift.window.filter ((hopStation n).budget ((f : ℤ) + 1))).length
-      = n * (n - 1).choose f := by
-  have h := two_stages_hops (List.range n) f
   rw [List.length_range] at h
   exact h
 

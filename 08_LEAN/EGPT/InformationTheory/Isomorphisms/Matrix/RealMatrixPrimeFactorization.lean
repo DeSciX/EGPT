@@ -20,7 +20,7 @@ The chain at issue:
         per coefficient: EntropyReal = EntropyNat → Bool, evaluated at
         a finite Bool probe sequence and encoded via listBoolToNat
    EntropyNat
-     ↕  entropyNatEquivNat                       Basic.lean:105
+     ↕  entropyNatEquivNat                       Basic.lean
    ℕ
      ↕  factorListC                              this file, §1 — choice-free
         trial-division factorisation; mirrors `isPrimeBool` /
@@ -29,16 +29,16 @@ The chain at issue:
 ```
 
 For the rational-coefficient backbone, the chain reduces to
-`matrixToEntropyNat` (`PolynomialMatrixAsNat.lean:144`) ∘
-`entropyNatEquivNat` (`Basic.lean:105`) ∘ `factorListC`.
+`matrixToEntropyNat` (`PolynomialMatrixAsNat.lean`) ∘
+`entropyNatEquivNat` (`Basic.lean`) ∘ `factorListC`.
 
 ## What changed vs the citation-aliased draft
 
 * §1 now uses **`factorListC`**, a fuel-bounded structural-recursion
   prime factoriser, instead of Mathlib's `Nat.factorization` (which
   pulls `Classical.choice` through the Finsupp machinery via
-  `Nat.minFac`). The choice-free factoriser is documented in
-  `CNF/Prime.lean:171-188` as the canonical replacement for any
+  `Nat.minFac`). The choice-free factoriser is declared in
+  `EntropyNumber/Factorization.lean` as the canonical replacement for any
   `{propext, Quot.sound}`-only consumer.
 * §2 now emits **actual constructive defs**: a forward EntropyReal →
   EntropyNat probe (`evalEntropyRealAsNat`), a `DensePolyReal →
@@ -48,12 +48,11 @@ For the rational-coefficient backbone, the chain reduces to
   link mirrors Translation 5's image-subtype Equiv shape with a
   round-trip lemma.
 
-Per `extraction/CLAUDE.md` R7: forward direction is constructive
-surjection; no `Classical.choice` is needed for the forward map. Per
-A4: `evaluate_binary_sequence` is the constructive surjection onto ℝ;
-this file's forward direction is the discrete dual — it goes
-EntropyReal → EntropyNat (the discrete address) without crossing into
-ℝ at all.
+The reader of a bit stream as a real number is `evaluate_binary_sequence`
+(`Transport/EntropyNumber/Real.lean`, stated in Mathlib's reals, where
+`#print axioms` lists `Classical.choice`). This file's forward direction is
+its discrete dual: it goes EntropyReal → EntropyNat (the discrete address)
+without crossing into ℝ at all, and prints no `Classical.choice`.
 
 Tagged ID5 (Abadir): completes the bijection chain visible in
 Translation5's `(Matrix × Matrix) ≃ ℕ × ℕ` by extending one further
@@ -96,7 +95,7 @@ inherits `{propext, Quot.sound}` closure from the underlying tower;
 new axioms. -/
 
 /-- A matrix's encoded ℕ. Composition:
-`matrixToEntropyNat ([PolynomialMatrixAsNat.lean:144](#)) ∘ entropyNatEquivNat ([Basic.lean:105](#))`. -/
+`matrixToEntropyNat ([PolynomialMatrixAsNat.lean](#)) ∘ entropyNatEquivNat ([Basic.lean](#))`. -/
 def matrixEncodedNat (M : List DensePolyRat) : ℕ :=
   entropyNatEquivNat (matrixToEntropyNat M)
 
@@ -111,21 +110,21 @@ def matrixToPrimeFactorization (M : List DensePolyRat) : List ℕ :=
 
 /-- The matrix → ℕ chain round-trips on the encoding image. Direct
 consequence of `matrixFromEntropyNat_toEntropyNat`
-([PolynomialMatrixAsNat.lean:122](#)). -/
+([PolynomialMatrixAsNat.lean](#)). -/
 theorem matrixFromEncodedNat_round_trip (M : List DensePolyRat) :
     matrixFromEntropyNat (matrixToEntropyNat M) = M :=
   matrixFromEntropyNat_toEntropyNat M
 
 /-! # §2 — Real-valued extension: EntropyReal polynomials and matrices
 
-`EntropyReal = EntropyNat → Bool` per [`Real.lean:65`](../EntropyNumber/Real.lean),
-which is `Nat_L 1` per [`Hierarchy.lean:84-92`](../EntropyNumber/Hierarchy.lean).
+`EntropyReal = EntropyNat → Bool` per [`Real.lean`](../EntropyNumber/Real.lean),
+which is `Nat_L 1` per [`Hierarchy.lean`](../EntropyNumber/Hierarchy.lean).
 
 The constructive forward map `EntropyReal → EntropyNat` reads the
 function's value at the canonical zero point — a total, choice-free
 projection of `Nat_L 1` onto `Nat_L 0` via "evaluate at the canonical
-address." This is the discrete dual of the constructive ℝ-surjection
-`evaluate_binary_sequence` (`Real.lean:95`); where that map walks
+address." This is the discrete dual of the reader
+`evaluate_binary_sequence` (`Transport/EntropyNumber/Real.lean`); where that map walks
 infinitely many bits to land on a real, this one reads a single bit
 to land on a natural. -/
 
@@ -227,8 +226,8 @@ The forward `realMatrixToEntropyNat` map is total and
 choice-free — it is built from `evalEntropyRealZero` (rfl-level
 projection of `EntropyReal` at the canonical zero point), `List.map`,
 `List.replicate`, list concatenation, `listBoolToNat` (`{propext,
-Quot.sound}`-clean per `Polynomial.lean:312-389`), and
-`entropyNatEquivNat.symm` (`propext`-only per `Basic.lean:105`).
+Quot.sound}`-clean per `Polynomial.lean`), and
+`entropyNatEquivNat.symm` (`propext`-only per `Basic.lean`).
 Closure: `{propext, Quot.sound}`. -/
 
 /-- The forward map alone is constructive and total. Closure:
@@ -327,24 +326,23 @@ example : realMatrixCollapse [] = factorListC 1 := by decide
 factors.** The chain composes the existing pieces:
 
 - `matrixEquivEntropyNat`
-  ([PolynomialMatrixAsNat.lean:144](../Isomorphisms/Matrix/PolynomialMatrixAsNat.lean#L144))
+  ([PolynomialMatrixAsNat.lean](../Isomorphisms/Matrix/PolynomialMatrixAsNat.lean))
 - `entropyNatEquivNat`
-  ([Basic.lean:105](../EntropyNumber/Basic.lean#L105))
-- `factorListC` (this file, §0) — choice-free trial-division
+  ([Basic.lean](../EntropyNumber/Basic.lean))
+- `factorListC` (`EntropyNumber/Factorization.lean`) — choice-free trial-division
   factoriser, replacing the `Classical.choice`-tainted Mathlib
   `Nat.factorization`.
 - `realMatrixToEntropyNat` (this file, §2.2) — forward EntropyReal-
   to-EntropyNat projection through `evalEntropyRealZero` plus
   unary-length-prefixed `listBoolToNat`.
-- `Nat_L`/`Real_L`/`cardinal_of_level`
-  ([Hierarchy.lean:84-109](../EntropyNumber/Hierarchy.lean#L84-L109))
+- `Nat_L`/`Real_L`
+  ([Hierarchy.lean](../EntropyNumber/Hierarchy.lean))
 
-The forward map at every link is constructive (no `Classical.choice`
-in any forward direction). The image-subtype Equiv's right-inverse
-uses `Classical.choose` to read back any specific preimage from the
-forward image — the same stratification used everywhere in this
-tree (Translation 5 §1; `EntropyReal ≃ ℝ` reverse direction in
-`Real.lean:113`). -/
+Every declaration of this file prints `propext` and `Quot.sound` at most;
+no direction of any map here uses `Classical.choice` or `Classical.choose`.
+The readings in Mathlib's cardinals and reals (`cardinal_of_level`,
+`entropyRealEquivReal`) are on the transport side
+(`Transport/EntropyNumber/Hierarchy.lean`, `Transport/EntropyNumber/Real.lean`). -/
 
 end Translation6
 

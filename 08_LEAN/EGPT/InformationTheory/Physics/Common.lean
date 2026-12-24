@@ -21,24 +21,17 @@ public import InformationTheory.EntropyNumber.Basic
 /-!
 # Physics: Common Definitions
 
-This file defines the common types and helper definitions used by
-the three canonical statistical-mechanics distributions
-(Bose--Einstein, Fermi--Dirac, Maxwell--Boltzmann) and the
-`H_physical_system` entropy function that evaluates to
-`C * log k` on uniform distributions.
+This file defines `SymFin`, the type of microstates shared by the three canonical
+statistical-mechanics distributions (Bose--Einstein, Fermi--Dirac, Maxwell--Boltzmann).
 
 ## Main definitions
 
-* `MBMacrostate`, `UDMacrostate` -- occupancy vectors summing to M.
 * `SymFin` -- multisets of size M over `Fin N`.
-* `C_physical_NNReal` -- the physical constant C (set to 1).
-* `H_physical_system_uniform_only_calc` -- entropy for uniform dists.
-* `H_physical_system` -- dispatches uniform vs non-uniform.
 
-## Main results
+## The transport side
 
-* `Multiset.count_finset_sum` -- `Multiset.count` distributes over a `Finset` sum of multisets.
-* `card_fin_eq_self` -- `Fintype.card (Fin k) = k`.
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.Physics.Common`, which lists them. This file is free of choice.
 
 ## Tags
 

@@ -13,7 +13,31 @@ public import InformationTheory.Transport.EntropyNumber.Real
 # Transport of `InformationTheory.EntropyNumber.ChangeOfBase`
 
 This file holds the readings of `InformationTheory.EntropyNumber.ChangeOfBase` in Mathlib's reals: the declarations of that
-file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+file that depend on `Classical.choice`, moved here unchanged, beside `logb_C_seq_even`, which is free of choice. The core file is free of choice.
+
+Seams between the tree's exact bit-streams and Mathlib's real analysis.
+
+1. **The reading of the constructive log.** `logb_C n` is the base-2 logarithm of a count
+   as exact bits by integer arithmetic (`logb_C_seq`, interleaving `logb_int_bit` and
+   `logb_frac_bit`), and `evaluate_binary_sequence` is the reader that projects a
+   bit-stream onto `ℝ`. `logb_C_read` joins them: the constructive log of a count, read,
+   IS Mathlib's `Real.logb 2 n`. The even positions read the integer part `Nat.log2 n`
+   (`logb_int_part`); the odd positions read the fractional part `logb 2 n − Nat.log2 n`
+   (`logb_frac_part`), through `⌊M · logb 2 n⌋ = Nat.log2 (n^M)` (`floor_mul_logb`).
+2. **The exchange rate's series.** `ln 2`, the rate between bits and nats, is the sum of
+   `Σ_{k≥1} 1/(k·2^k)` (`ln2_hasSum`, Mathlib's log series at `x = ½`).
+3. **The natural log of a count.** `lnEquiv` sends a constructive log to the natural log of
+   its source, an `Equiv` onto the natural logs of the positive integers; on it `log_add` is
+   real addition (`lnEquiv_log_add`), and the change of base `ln n = logb 2 n · ln 2`
+   (`ln_eq_logb_mul_ln2`) links it to the reading `logb_C_read`.
+
+## Declarations
+
+* `lnEquiv` — the constructive logs ≃ the natural logs of the positive integers.
+* `logb_C_seq_even` — the even positions of the bit-stream are the integer bits.
+* `logb_int_part`, `logb_frac_part`, `logb_C_read` — the constructive log read is `Real.logb 2`.
+* `ln2_hasSum` — the series of `ln 2`.
+* `lnEquiv_log_add`, `ln_eq_logb_mul_ln2` — the natural log's hom and the change of base.
 -/
 
 @[expose] public section
@@ -196,8 +220,10 @@ theorem logb_frac_part (n : ℕ) (hn : 0 < n) :
 /-- The even positions of `logb_C_seq` are the integer bits. -/
 theorem logb_C_seq_even (n k : ℕ) : logb_C_seq n (2 * k) = logb_int_bit n k := by
   have h1 : 2 * k % 2 = 0 := Nat.mul_mod_right 2 k
-  have h2 : 2 * k / 2 = k := Nat.mul_div_cancel_left k (by norm_num)
-  simp [logb_C_seq, h1, h2]
+  have h2 : 2 * k / 2 = k := Nat.mul_div_cancel_left k Nat.zero_lt_two
+  unfold logb_C_seq
+  rw [h1, h2]
+  rfl
 
 /-- **THE READING SEAM:** the constructive log of a count, read, is Mathlib's log base 2. -/
 theorem logb_C_read (n : ℕ) (hn : 0 < n) :

@@ -815,13 +815,6 @@ def givesItsOwnPrimes : PosEntropyNat ≃ SourceRecord where
   left_inv m := Subtype.ext (joinRecord_ownRecord m.1 m.2)
   right_inv L := Subtype.ext (ownRecord_joinRecord L.1 L.2.1 L.2.2)
 
-theorem givesItsOwnPrimes_apply (m : PosEntropyNat) : (givesItsOwnPrimes m).1 = ownRecord m.1 :=
-  rfl
-
-theorem givesItsOwnPrimes_symm_apply (L : SourceRecord) :
-    (givesItsOwnPrimes.symm L).1 = joinRecord L.1 :=
-  rfl
-
 /-- **THE OWNER IS A BIJECTION.** -/
 theorem givesItsOwnPrimes_bijective : Function.Bijective givesItsOwnPrimes :=
   givesItsOwnPrimes.bijective

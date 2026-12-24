@@ -87,9 +87,6 @@ theorem total_eq (cnf : SyntacticCNF k) :
     (clauseStation cnf).total = cnfInformationContent cnf :=
   sum_clauses cnf
 
-/-- the clauses' station read on another list of clauses is that list's station -/
-theorem on_eq (cnf L : SyntacticCNF k) : (clauseStation cnf).on L = clauseStation L := rfl
-
 /-- (K1) the full record, every clause occupied, is a lifted unit -/
 theorem full_mem (cnf : SyntacticCNF k) :
     (clauseStation cnf).restrict (fun _ => true) ∈ (clauseStation cnf).lift.window :=

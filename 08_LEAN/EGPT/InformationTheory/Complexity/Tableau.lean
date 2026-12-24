@@ -25,19 +25,14 @@ satisfies it.
 * `SatisfyingTableau` -- a CNF together with a satisfying assignment
   and walk paths.
 * `SatisfyingTableau.complexity` -- total walk-path cost.
-* `walkCNFPaths` -- the noncomputable walk that builds a tableau from a
-  certified satisfying assignment.
-* `computeTableau?` -- the computable version returning `Option`.
+* `walkCNFPaths` -- the walk that builds a tableau from a certified
+  satisfying assignment (computable, free of `Classical.choice`).
 
 ## Main results
 
 * `path_complexity_le_k` -- each clause path costs at most `k`.
 * `walkComplexity_upper_bound` -- total walk cost is at most
   `cnf.length * k`.
-* `computeTableau_none_iff_not_sat` -- `computeTableau?` returns `none`
-  iff the candidate does not satisfy the CNF.
-* `computeTableau_time_bounded` -- the computable tableau satisfies the
-  same upper bound.
 -/
 
 @[expose] public section
@@ -263,93 +258,5 @@ by
     -- `omega` does not see through `EntropyNat.toNat` coercions; use `ℕ` inequalities.
     exact (Nat.add_le_add h_head h_tail).trans (Nat.le_of_eq (by
       rw [Nat.succ_mul, Nat.add_comm]))
-
-/--
-**Computable Walk (The Universal Tableau Generator).**
-
-This is the computable version of `walkCNFPaths`. It takes a CNF and a
-candidate assignment (`Vector Bool k`) and returns `some SatisfyingTableau`
-if the candidate is valid, `none` otherwise.
-
-This function does NOT use `Exists.choose` or Classical.choice.
-It is purely computable -- executable Lean code.
-
-The walk logic is identical to `walkCNFPaths`: visit every clause, record the
-path to the satisfied literal. The only difference is that the validity check
-(`evalCNF cnf candidate`) is performed computationally via `if h_valid : ...`.
--/
-def computeTableau? {k : ℕ} (cnf : SyntacticCNF k)
-  (candidate : Vector Bool k) : Option (SatisfyingTableau k) :=
-  if h_valid : evalCNF cnf candidate = true then
-    let walk_paths := cnf.map (fun clause =>
-      match clause.find? (fun lit => evalLiteral lit candidate) with
-      | some lit => PathToConstraint lit
-      | none     => EntropyNat.ofNat 0
-    )
-    some {
-      cnf := cnf,
-      assignment := candidate,
-      walk_paths := walk_paths,
-      h_valid := h_valid
-    }
-  else
-    none
-
-/--
-**Lemma: `computeTableau_none_iff_not_sat` returns `none` iff
-the candidate does not satisfy the CNF.**
-
-This follows directly from the `if`/`else` branch structure of `computeTableau?`.
--/
-theorem computeTableau_none_iff_not_sat {k : ℕ} (cnf : SyntacticCNF k) (v : Vector Bool k) :
-    computeTableau? cnf v = none ↔ evalCNF cnf v = false := by
-  constructor
-  · intro h_none
-    unfold computeTableau? at h_none
-    cases h : evalCNF cnf v
-    · rfl
-    · simp [h] at h_none
-  · intro h_false
-    unfold computeTableau?
-    simp [h_false]
-
-/--
-**Lemma: When `computeTableau?` returns `some`, the resulting tableau's
-complexity is bounded by `cnf.length * k`.**
-
-This matches the `walkComplexity_upper_bound` bound. The walk logic in
-`computeTableau?` constructs the same `walk_paths` structure as
-`walkCNFPaths`, so the same per-clause bound applies.
--/
-theorem computeTableau_time_bounded {k : ℕ} (cnf : SyntacticCNF k) (v : Vector Bool k)
-    (tableau : SatisfyingTableau k)
-    (h : computeTableau? cnf v = some tableau) :
-    tableau.complexity ≤ cnf.length * k := by
-  -- Extract that evalCNF cnf v = true from the `some` branch
-  have h_valid : evalCNF cnf v = true := by
-    unfold computeTableau? at h
-    split at h
-    · case isTrue h_true => exact h_true
-    · case isFalse => simp at h
-  -- The tableau from computeTableau? has specific structure
-  have h_tableau : tableau = {
-      cnf := cnf,
-      assignment := v,
-      walk_paths := cnf.map (fun clause =>
-        match clause.find? (fun lit => evalLiteral lit v) with
-        | some lit => PathToConstraint lit
-        | none     => EntropyNat.ofNat 0),
-      h_valid := h_valid
-    } := by
-    unfold computeTableau? at h
-    simp [h_valid] at h
-    exact h.symm
-  -- The tableau equals the one produced by walkCNFPaths, so reuse its bound
-  let sat_assignment : { w : Vector Bool k // evalCNF cnf w = true } := ⟨v, h_valid⟩
-  have h_eq : tableau.complexity = (walkCNFPaths cnf sat_assignment).complexity := by
-    rw [h_tableau]
-    rfl
-  rw [h_eq]
-  exact walkComplexity_upper_bound cnf sat_assignment
 
 end InformationTheory

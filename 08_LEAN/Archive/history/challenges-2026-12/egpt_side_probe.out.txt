@@ -1,0 +1,10 @@
+'InformationTheory.EntropyRat.IsCanonical' does not depend on any axioms
+'InformationTheory.EntropyRat.num' does not depend on any axioms
+'InformationTheory.EntropyRat.den' does not depend on any axioms
+'InformationTheory.EntropyRat.sign' depends on axioms: [propext]
+'InformationTheory.entropyRealEquivFunNat' depends on axioms: [propext, Quot.sound]
+'InformationTheory.evalEntropyRealZero' depends on axioms: [propext]
+'InformationTheory.EntropyRat.toRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationTheory.evaluate_binary_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationTheory.EntropyRat.ofRat' depends on axioms: [propext]
+'InformationTheory.cardinal_entropyReal_eq_two_pow_aleph0' depends on axioms: [propext, Classical.choice, Quot.sound]

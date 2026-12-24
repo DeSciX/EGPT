@@ -1,9 +1,0 @@
-<section id="identity-code" data-transition="fade">
-<p class="eyebrow">Lean · the worked example</p>
-<h2>Different words; the same object</h2>
-<pre class="code">theorem oneObject :
-    [.count, .stream, .top].map NapierFromCounts.built.obj
-      = [.count, .stream, .top].map NapierFromTopForm.built.obj :=
-  rfl</pre><p class="lead">Lean unfolds the two descriptions and finds the same constructions. The names differ; the objects agree.</p><p class="lead">The round-trip proofs then use the actual maps and their inverses.</p>
-<aside>Verbatim theorem from Lean/AIM/RosettaSamples/RosettaSamples/NapierSame.lean::oneObject. The two round trips are foldedThenUnfolded and unfoldedThenFolded.</aside>
-</section>

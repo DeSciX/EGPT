@@ -42,13 +42,6 @@ namespace LogRatio
 /-- the constructive logarithm of a positive whole number -/
 def log (n : PNat) : ConstructibleLog := logEquivPNat.symm n
 
-/-- a ratio is a pair of positive whole numbers, and nothing else -/
-def equivPair : LogRatio ≃ PNat × PNat where
-  toFun r := (logEquivPNat r.up, logEquivPNat r.down)
-  invFun p := ⟨log p.1, log p.2⟩
-  left_inv r := by cases r; simp [log]
-  right_inv p := by simp [log]
-
 /-- a whole logarithm, as a ratio over 1 -/
 def ofLog (a : ConstructibleLog) : LogRatio := ⟨a, log 1⟩
 def add (a b : LogRatio) : LogRatio := ⟨log_add a.up b.up, log_add a.down b.down⟩
@@ -59,9 +52,6 @@ def sub (a b : LogRatio) : LogRatio := add a (neg b)
 def Same (a b : LogRatio) : Prop := a.up.src * b.down.src = b.up.src * a.down.src
 
 instance (a b : LogRatio) : Decidable (Same a b) := by unfold Same; infer_instance
-
-theorem same_refl (a : LogRatio) : Same a a := rfl
-theorem same_symm {a b : LogRatio} (h : Same a b) : Same b a := h.symm
 
 /-- adding logarithms is multiplying the numbers, by definition -/
 theorem add_up (a b : LogRatio) : (add a b).up.src = a.up.src * b.up.src := rfl

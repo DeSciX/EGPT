@@ -15,6 +15,21 @@ public import InformationTheory.Transport.EntropyNumber.Real
 
 This file holds the readings of `InformationTheory.EntropyNumber.PrimeAtoms` in Mathlib's reals: the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+Incremental factorial information identities mirroring Legendre's formula, expressed in terms of
+`Real.logb 2`.
+
+* `primeAtomSum` -- sum of `v_p(m) * logb 2 p` over the prime support of `m`.
+* `factorialPrimeAtomSum` -- `primeAtomSum` applied to `n!`.
+* `primeAtomSum_eq_logb` -- `primeAtomSum m = logb 2 m` for positive `m`.
+* `factorialPrimeAtomSum_eq_logb` -- `factorialPrimeAtomSum n = logb 2 (n!)`.
+* `logb_factorial_succ` -- `logb 2 ((n+1)!) = logb 2 (n+1) + logb 2 (n!)`.
+* `logb_factorial_increment` -- `logb 2 ((n+1)!) - logb 2 (n!) = logb 2 (n+1)`.
+* `factorial_information_decomposition` -- `logb 2 (n!)` decomposes as a sum
+  over prime atoms.
+* `factorial_information_increment` -- `logb 2 ((n+1)!) = logb 2 (n!) + logb 2 (n+1)`.
 -/
 
 @[expose] public section

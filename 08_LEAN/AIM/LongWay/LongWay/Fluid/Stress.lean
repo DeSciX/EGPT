@@ -46,10 +46,6 @@ def stress (a b : Fin 3) (t : List Hop) : ℤ := cov (comp a) (comp b) t
 theorem sum_comp (a : Fin 3) (t : List Hop) : TwoReadings.sum (comp a) t = drift a t :=
   (quanta_board (comp a) t).symm
 
-theorem sum_comp_sq (a : Fin 3) (t : List Hop) :
-    TwoReadings.sum (fun h => comp a h * comp a h) t = steps a t :=
-  (quantaSq_board (comp a) t).symm
-
 /-- a hop is on one axis: its readings on two different axes multiply to zero -/
 theorem comp_mul_comp (a b : Fin 3) (hab : a ≠ b) (h : Hop) : comp a h * comp b h = 0 := by
   obtain ⟨c, s⟩ := h
@@ -67,9 +63,6 @@ theorem flux_split (a b : Fin 3) (t : List Hop) :
     (t.length : ℤ) * TwoReadings.sum (fun h => comp a h * comp b h) t
       = drift a t * drift b t + stress a b t := by
   simp only [stress, cov, cnt_eq_length, sum_comp]; ring
-
-theorem stress_symm (a b : Fin 3) (t : List Hop) : stress a b t = stress b a t :=
-  cov_symm _ _ t
 
 /-- on the diagonal the stress is the spread of the hops on that axis -/
 theorem stress_diag (a : Fin 3) (t : List Hop) : stress a a t = spread a t :=

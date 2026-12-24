@@ -29,7 +29,7 @@ theorem holds (A : RosettaStone S C t) : (k : Source.Member) → match k with
     | .onlyOneEquiv => Source.Member.stmt .onlyOneEquiv
     | .infoTransportIsIdentity => Source.Member.stmt .infoTransportIsIdentity
     | .iidEventsTotal => Source.Member.stmt .iidEventsTotal (C * t)
-    | .information => Source.Member.stmt .information (C * t)
+    | .binaryTreeDepth => Source.Member.stmt .binaryTreeDepth (C * t)
     | .primeFactorsPerClass => Source.Member.stmt .primeFactorsPerClass (C * t)
     | .primeClassAndFactorCovariance => Source.Member.stmt .primeClassAndFactorCovariance (C * t)
     | .entropyInFolds => Source.Member.stmt .entropyInFolds (C * t)
@@ -37,7 +37,7 @@ theorem holds (A : RosettaStone S C t) : (k : Source.Member) → match k with
     | .noShorterCode => Source.Member.stmt .noShorterCode (C * t)
     | .dimensions => Source.Member.stmt .dimensions (C * t)
   | .iidEventsTotal => @Source.Member.holds .iidEventsTotal (C * t) A.toSource
-  | .information => @Source.Member.holds .information (C * t) A.toSource
+  | .binaryTreeDepth => @Source.Member.holds .binaryTreeDepth (C * t) A.toSource
   | .primeFactorsPerClass => @Source.Member.holds .primeFactorsPerClass (C * t) A.toSource
   | .primeClassAndFactorCovariance => @Source.Member.holds .primeClassAndFactorCovariance (C * t) A.toSource
   | .entropyInFolds => @Source.Member.holds .entropyInFolds (C * t) A.toSource

@@ -15,6 +15,18 @@ public import InformationTheory.Entropy.Axioms
 
 This file holds the readings of `InformationTheory.Physics.Common` in Mathlib's reals and finite types: the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+The macrostates and the `H_physical_system` entropy function, which evaluates to `C * log k` on
+uniform distributions.
+
+* `MBMacrostate`, `UDMacrostate` -- occupancy vectors summing to M.
+* `C_physical_NNReal` -- the physical constant C (set to 1).
+* `H_physical_system_uniform_only_calc` -- entropy for uniform dists.
+* `H_physical_system` -- dispatches uniform vs non-uniform.
+* `Multiset.count_finset_sum` -- `Multiset.count` distributes over a `Finset` sum of multisets.
+* `card_fin_eq_self` -- `Fintype.card (Fin k) = k`.
 -/
 
 @[expose] public section

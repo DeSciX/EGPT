@@ -3,3 +3,4 @@ import RosettaSamples.Planck
 import RosettaSamples.NapierFromCounts
 import RosettaSamples.NapierFromTopForm
 import RosettaSamples.NapierSame
+import RosettaSamples.Satisfiability

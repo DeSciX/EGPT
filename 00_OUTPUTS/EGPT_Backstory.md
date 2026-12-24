@@ -14,7 +14,7 @@ Perhaps the ultimate oxymoron would be the notion that there can be different si
 
 By 1931, physics no longer believed reality was real if no one was looking, and mathematics no longer believed in formalizability. The king and queen of the sciences had become literal oxymorons. Physics had adopted the Copenhagen Interpretation, and mathematics had been crushed by Gödel's incompleteness theorems. 
 
-I like to say there were two camps that fought an actual *Infinity War*: Team Reality and Team Oxymorons \- or the Realists and the Morons, for short. I say *were*, because I’m pretty sure I’m the only one left in the Realist camp \- I’m the night janitor  left to shine the busts of Pythagoras, Aristotle, Galileo, Newton, Gauss, Maxwell, Boltzmann, Poincaré, Hilbert, Einstein, Schrödinger, von Neumann, Ulam and many others who believe infinity is a process not a number. 
+I like to say there were two camps that fought an actual *Infinity War*: Team Reality and Team Oxymorons \- or the Realists and the Morons, for short. I say *were*, because I’m pretty sure I’m the only one left in the Realist camp \- I’m the night janitor  left to shine the busts of Pythagoras, Aristotle, Galileo, Newton, Gauss, Maxwell, Boltzmann, Poincaré, Riemann, Einstein, Schrödinger, von Neumann, Ulam and many others who believe infinity is a process not a number. 
 
 Alone as I am, I find myself having imaginary conversations with the ghosts in front of me. Albert and Johnny are little more now than my make believe friends reconstructed from their writings and attempts to reason with camp Moron. 
 

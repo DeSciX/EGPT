@@ -8,7 +8,8 @@
 module
 
 public import InformationTheory.Complexity.Tableau
-public import InformationTheory.Transport.Complexity.CNF.Prime
+public import InformationTheory.Complexity.CNF.Prime
+public import InformationTheory.EntropyNumber.LFTA
 public import InformationTheory.EntropyNumber.Basic
 public import Mathlib.Data.List.Prime
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -30,7 +31,6 @@ The criterion is grounded in a 2D walk view:
 ## Main definitions
 
 * `ConstructiveDecomposition` -- a decomposition record for a CNF.
-* `decomposeCNF` -- decompose a CNF by collecting all literal atom codes.
 * `negateLiteral` -- literal negation at the same variable address.
 * `WalkSelector` -- a selector function for gate-selection decisions.
 * `ClauseCoveredBy` / `CoversAllClauses` / `PolarityConsistent` --
@@ -54,15 +54,12 @@ The criterion is grounded in a 2D walk view:
 * `evalLiteral_true_iff_literalSharesFactor` -- literal-level bridge.
 * `evalClause_true_iff_clauseSharesFactor` -- clause-level bridge.
 * `evalCNF_true_iff_cnfSharesFactor` -- CNF-level bridge.
-* `unsat_detected_by_prime_structure` -- UNSAT detection via prime
-  structure.
 
 ### Conditional entropy layer
 
 * `conditionalLiteralEntropy` / `conditionalClauseEntropy` /
   `conditionalCNFEntropy` -- information-theoretic formulations.
 * `literalSharesFactor_iff_zero_conditional_entropy` -- the key bridge.
-* `conditional_entropy_gcd_characterization` -- GCD characterization.
 * `cnfSharesFactor_iff_zero_conditional_cnf_entropy` -- CNF-level
   entropy bridge.
 -/
@@ -116,15 +113,6 @@ def ConstructiveDecomposition.complexity {k : ℕ}
   d.cnf.length * k
 
 /--
-Decompose a CNF by collecting all literal atom codes.
-This function takes only the CNF (no assignment input).
--/
-def decomposeCNF {k : ℕ} (cnf : SyntacticCNF k) :
-    ConstructiveDecomposition k :=
-  let factors := (cnf.flatten.map LiteralToPrime)
-  { cnf := cnf, factors := factors }
-
-/--
 Literal negation at the same variable address.
 -/
 def negateLiteral {k : ℕ} (l : Literal k) : Literal k :=
@@ -165,6 +153,30 @@ def assignmentFromSelector {k : ℕ} (w : WalkSelector k) :
   Vector.ofFn (fun i =>
     w { particle_idx := i, polarity := true })
 
+/-- Entry `k` of `Array.ofFn.go f acc i h` is `f k`, when `acc` already holds `f` on its
+indices and `acc.size + i = n` (the loop pushes `f (n - i - 1)` and recurses on `i`). -/
+private theorem ofFn_go_getElem {α : Type _} {n : ℕ} (f : Fin n → α) :
+    ∀ (i : ℕ) (acc : Array α) (h : i ≤ n), acc.size + i = n →
+      (∀ (k : ℕ) (hk : k < n) (hk' : k < acc.size), acc[k] = f ⟨k, hk⟩) →
+      ∀ (k : ℕ) (hk : k < n) (hk' : k < (Array.ofFn.go f acc i h).size),
+        (Array.ofFn.go f acc i h)[k] = f ⟨k, hk⟩
+  | 0, acc, _, _, hacc, k, hk, hk' => hacc k hk hk'
+  | i + 1, acc, h, hsz, hacc, k, hk, hk' => by
+      have hsz' : (acc.push (f ⟨n - i - 1, by omega⟩)).size + i = n := by
+        rw [Array.size_push]
+        omega
+      refine ofFn_go_getElem f i (acc.push (f ⟨n - i - 1, by omega⟩)) (Nat.le_of_succ_le h)
+        hsz' ?_ k hk hk'
+      intro k' hk1 hk2
+      rw [Array.getElem_push]
+      by_cases hlt : k' < acc.size
+      · rw [dite_eq_left hlt]
+        exact hacc k' hk1 hlt
+      · rw [dite_eq_right hlt]
+        -- the pushed index: `k' = acc.size = n - i - 1`
+        rw [Array.size_push] at hk2
+        exact congrArg f (Fin.ext (show n - i - 1 = k' by omega))
+
 /--
 If a literal is selected by a polarity-consistent selector, it
 evaluates to `true` under the assignment induced by that selector.
@@ -186,8 +198,9 @@ lemma selector_true_implies_eval_true {k : ℕ}
       have h_get :
           (assignmentFromSelector w).get idx =
             w { particle_idx := idx, polarity := true } := by
-        simp [assignmentFromSelector, Vector.get]
-        rfl
+        exact ofFn_go_getElem (fun i : Fin k => w { particle_idx := i, polarity := true }) k
+          (Array.emptyWithCapacity k) (Nat.le_refl k) (Nat.zero_add k)
+          (fun _ _ h => absurd h (Nat.not_lt_zero _)) idx.val idx.isLt _
       simp [evalLiteral, h_pol, h_get, h_neg]
     · -- positive literal selected
       have h_pos :
@@ -197,8 +210,9 @@ lemma selector_true_implies_eval_true {k : ℕ}
       have h_get :
           (assignmentFromSelector w).get idx =
             w { particle_idx := idx, polarity := true } := by
-        simp [assignmentFromSelector, Vector.get]
-        rfl
+        exact ofFn_go_getElem (fun i : Fin k => w { particle_idx := i, polarity := true }) k
+          (Array.emptyWithCapacity k) (Nat.le_refl k) (Nat.zero_add k)
+          (fun _ _ h => absurd h (Nat.not_lt_zero _)) idx.val idx.isLt _
       simp [evalLiteral, h_pol, h_get, h_pos]
 
 /--
@@ -307,7 +321,7 @@ product of one selected literal atom per variable index.
 -/
 noncomputable def assignmentCompositePrime {k : ℕ}
     (a : Vector Bool k) : ℕ :=
-  ((Finset.univ : Finset (Fin k)).toList.map
+  ((List.finRange k).map
     (fun i => literalAtom (chosenLiteral a i))).prod
 
 /-- A literal shares a factor with assignment composite iff its
@@ -372,62 +386,39 @@ lemma evalLiteral_true_iff_literalSharesFactor {k : ℕ}
           simp [chosenLiteral] at h_pol ⊢
           cases h_pol
           rfl
-    have h_mem :
-        lit.particle_idx ∈
-          (Finset.univ : Finset (Fin k)) :=
-      Finset.mem_univ _
     have h_mem_list :
         literalAtom (chosenLiteral a lit.particle_idx) ∈
-          (Finset.univ : Finset (Fin k)).toList.map
+          (List.finRange k).map
             (fun i =>
-              literalAtom (chosenLiteral a i)) := by
-      rw [List.mem_map]
-      exact ⟨lit.particle_idx,
-        Finset.mem_toList.mpr h_mem, rfl⟩
-    have h_dvd_selected :
-        literalAtom (chosenLiteral a lit.particle_idx) ∣
-          ((Finset.univ : Finset (Fin k)).toList.map
-            (fun i =>
-              literalAtom (chosenLiteral a i))).prod := by
-      exact List.dvd_prod h_mem_list
+              literalAtom (chosenLiteral a i)) :=
+      List.mem_map.2 ⟨lit.particle_idx, List.mem_finRange _, rfl⟩
     unfold literalSharesFactor assignmentCompositePrime
     rw [h_lit_eq]
-    exact h_dvd_selected
+    exact List.dvd_prod h_mem_list
   · intro h_dvd
     have h_prime_nat :
         Nat.Prime (literalAtom lit) :=
       literalAtom_prime lit
-    have h_prime : Prime (literalAtom lit) :=
-      Nat.prime_iff.mp h_prime_nat
-    have h_dvd_prod :
-        literalAtom lit ∣
-          ((Finset.univ : Finset (Fin k)).toList.map
-            (fun i =>
-              literalAtom (chosenLiteral a i))).prod := by
-      simpa [literalSharesFactor,
-        assignmentCompositePrime] using h_dvd
-    rcases (Prime.dvd_prod_iff h_prime).1 h_dvd_prod with
-      ⟨atom, h_atom_mem, h_dvd_i⟩
+    -- Euclid's lemma on the list, choice-free (`prime_dvd_prod_C`)
+    obtain ⟨atom, h_atom_mem, h_dvd_i⟩ :=
+      prime_dvd_prod_C h_prime_nat _ h_dvd
     rw [List.mem_map] at h_atom_mem
-    rcases h_atom_mem with ⟨i, hi_mem, h_atom_eq⟩
-    have _ : i ∈ (Finset.univ : Finset (Fin k)) :=
-      Finset.mem_toList.mp hi_mem
+    rcases h_atom_mem with ⟨i, _, h_atom_eq⟩
     have h_prime_i :
         Nat.Prime (literalAtom (chosenLiteral a i)) :=
       literalAtom_prime (chosenLiteral a i)
     have h_dvd_i' :
         literalAtom lit ∣
-          literalAtom (chosenLiteral a i) := by
-      simpa [h_atom_eq] using h_dvd_i
+          literalAtom (chosenLiteral a i) := h_atom_eq ▸ h_dvd_i
     have h_atom_eq_rev :
         literalAtom (chosenLiteral a i) =
-          literalAtom lit := by
-      exact (Nat.Prime.dvd_iff_eq h_prime_i
-        h_prime_nat.ne_one).1 h_dvd_i'
-    have h_lit_eq : lit = chosenLiteral a i := by
-      exact literalAtom_injective h_atom_eq_rev.symm
-    simpa [h_lit_eq] using
-      evalLiteral_chosenLiteral_true a i
+          literalAtom lit :=
+      ((Nat.Prime.eq_one_or_self_of_dvd h_prime_i _ h_dvd_i').resolve_left
+        h_prime_nat.ne_one).symm
+    have h_lit_eq : lit = chosenLiteral a i :=
+      literalAtom_injective h_atom_eq_rev.symm
+    rw [h_lit_eq]
+    exact evalLiteral_chosenLiteral_true a i
 
 /--
 Clause-level SAT/common-factor equivalence:
@@ -564,37 +555,6 @@ example : ¬ CNFSharesFactor unsatUnitCNF := by
       rw [this] at h_eval
       contradiction
 
-/--
-**UNSAT Detection via Prime Structure.**
-
-If no assignment's prime-indexed composite shares factors with
-every clause of the CNF (`¬ CNFSharesFactor cnf`), then
-`computeTableau?` returns `none` for every candidate. This
-connects the prime factorization layer to the computational layer:
-
-- `¬ CNFSharesFactor cnf` means no assignment satisfies the CNF
-  (via `evalCNF_true_iff_cnfSharesFactor`).
-- `computeTableau?` returns `none` exactly when `evalCNF` returns
-  `false` (via `computeTableau_none_iff_not_sat`).
-
-The prime factorization encoding faithfully detects
-unsatisfiability.
--/
-theorem unsat_detected_by_prime_structure {k : ℕ}
-    (cnf : SyntacticCNF k) :
-    (¬ CNFSharesFactor cnf) →
-      ∀ v : Vector Bool k,
-        computeTableau? cnf v = none := by
-  intro h_not_share v
-  rw [computeTableau_none_iff_not_sat]
-  cases h_eval : evalCNF cnf v with
-  | false => rfl
-  | true =>
-    exfalso
-    exact h_not_share ⟨v,
-      (evalCNF_true_iff_cnfSharesFactor v cnf).mp
-        h_eval⟩
-
 /-!
 ### Conditional Entropy Formulation: H(k|p) ↔ GCD
 
@@ -689,55 +649,6 @@ theorem literalSharesFactor_iff_zero_conditional_entropy
     · exact absurd h (ne_of_gt (Real.log_pos
         (by exact_mod_cast
           (literalAtom_prime lit).one_lt)))
-
-set_option linter.flexible false in
-/-- Positive conditional entropy means the literal does NOT share
-a factor. -/
-theorem conditionalLiteralEntropy_pos_iff_not_shares
-    {k : ℕ} (composite : ℕ) (lit : Literal k) :
-    0 < conditionalLiteralEntropy composite lit ↔
-      ¬ literalAtom lit ∣ composite := by
-  unfold conditionalLiteralEntropy
-  constructor
-  · intro h
-    split at h
-    · exact absurd (le_refl 0) (not_le.mpr h)
-    · assumption
-  · intro h; simp [h]
-    exact Real.log_pos
-      (by exact_mod_cast
-        (literalAtom_prime lit).one_lt)
-
-/--
-GCD characterization — the explicit GCD ↔ entropy bridge.
-Conditional entropy is zero iff
-`gcd(composite, literalAtom) = literalAtom`, i.e. the literal's
-prime divides the composite.
--/
-theorem conditional_entropy_gcd_characterization {k : ℕ}
-    (composite : ℕ) (_hc : 0 < composite)
-    (lit : Literal k) :
-    conditionalLiteralEntropy composite lit = 0 ↔
-      Nat.gcd composite (literalAtom lit) =
-        literalAtom lit := by
-  unfold conditionalLiteralEntropy
-  constructor
-  · intro h
-    split at h
-    · next h_dvd =>
-      exact Nat.dvd_antisymm
-        (Nat.gcd_dvd_right composite (literalAtom lit))
-        (Nat.dvd_gcd h_dvd (dvd_refl _))
-    · next h_not_dvd =>
-      exact absurd h (ne_of_gt (Real.log_pos
-        (by exact_mod_cast
-          (literalAtom_prime lit).one_lt)))
-  · intro h
-    have h_dvd : literalAtom lit ∣ composite := by
-      have :=
-        Nat.gcd_dvd_left composite (literalAtom lit)
-      rwa [h] at this
-    simp [h_dvd]
 
 /-- Clause-level conditional entropy is non-negative. -/
 theorem conditionalClauseEntropy_nonneg {k : ℕ}

@@ -48,7 +48,7 @@ The long form, in their own words with every quotation cited, is
 The formalization is in [`../08_LEAN/`](../08_LEAN/README.md). The three P=NP capstones:
 [`P_eq_NP`](../08_LEAN/EGPT/InformationTheory/Complexity/SetRFL.lean#L494),
 [`P_eq_NP_info`](../08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean#L588),
-[`P_eq_NP_info_standard`](../08_LEAN/EGPT/InformationTheory/Traditional/Complexity/StandardComplexity.lean#L122).
+[`P_eq_NP_info_standard`](../08_LEAN/dev/Chain3/StandardComplexity.lean#L86).
 The standard is the kernel: clone the branch, `lake build`, `#print axioms`.
 
 ## Where it is taught without symbols

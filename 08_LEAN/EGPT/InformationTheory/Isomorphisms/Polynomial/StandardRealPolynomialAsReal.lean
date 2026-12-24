@@ -16,12 +16,12 @@ The chain (non-constructive / standard surface):
    DensePolyReal (= List EntropyReal)
      ↕  `DensePolyReal.equivEntropyReal`  (constructive; `{propext, Quot.sound}`)
    EntropyReal
-     ↕  `entropyRealEquivReal`  (`Classical.choice`; Real.lean)
+     ↕  `entropyRealEquivReal`  (`Classical.choice`; `Transport/EntropyNumber/Real.lean`)
    ℝ
 ```
 
 `Classical.choice` is isolated to the `EntropyReal ↔ ℝ` boundary exactly as in
-`EntropyNumber/Real.lean`. The bit-list encoder and fuel discipline live only
+`Transport/EntropyNumber/Real.lean`. The bit-list encoder and fuel discipline live only
 in `RealPolynomialAsReal.lean`.
 
 Closure target: `{propext, Classical.choice, Quot.sound}`. -/

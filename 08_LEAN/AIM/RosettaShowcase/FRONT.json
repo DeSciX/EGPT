@@ -35,7 +35,7 @@
    {
     "station": "entropy: what the budget costs in flips",
     "textbook": "the entropy S",
-    "counted": "the total's information: t flips",
+    "counted": "the total's binary tree depth: t flips",
     "slots": [
      "planck.station"
     ]
@@ -199,7 +199,7 @@
      },
      {
       "cite": "Gian-Carlo Rota's entropy theorem",
-      "note": "Entropy is the one measure that adds when things combine, up to a single rate. In the library the one rate is the interface's contract `information_ofCost` (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`)."
+      "note": "Entropy is the one measure that adds when things combine, up to a single rate. In the library the one rate is the interface's contract `binaryTreeDepth_ofCost` (`Lean/AIM/Rosetta/Rosetta/Interface.lean::Source.Interface`)."
      },
      {
       "cite": "Maxwell's demon",

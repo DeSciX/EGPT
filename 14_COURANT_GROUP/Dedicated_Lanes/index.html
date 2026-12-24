@@ -1,0 +1,243 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dedicated Lanes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an analyst report read top to bottom. Headline levels first, then the layout drawn, the prediction, what is measured, the weak points, and a next-steps section. Every figure wears a label chip. */
+:root{
+  --bg:#f2f4f7; --panel:#ffffff; --ink:#15202d; --ink2:#465364; --muted:#6f7c8c; --line:#d3dae2; --soft:#e8ecf1; --accent:#1c4673;
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eb6834; --s4:#eda100; --s5:#6250d6; --good:#0b7a3b;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f141a; --panel:#171e27; --ink:#e7ecf2; --ink2:#b4bfcb; --muted:#8793a2; --line:#2b3542; --soft:#1f2833; --accent:#8db8ea;
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#c98500; --s5:#9085e9; --good:#49c78a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f141a; --panel:#171e27; --ink:#e7ecf2; --ink2:#b4bfcb; --muted:#8793a2; --line:#2b3542; --soft:#1f2833; --accent:#8db8ea;
+  --s1:#3987e5; --s2:#199e70; --s3:#d95926; --s4:#c98500; --s5:#9085e9; --good:#49c78a; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-size:32px;line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;font-weight:600;margin:0;text-wrap:balance}
+h3{font-size:16px;font-weight:600;margin:0}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:18px;color:var(--ink2)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+.rail{display:flex;flex-wrap:wrap;gap:6px}
+.rail button{font:inherit;font-size:13.5px;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.rail button b{font-family:var(--mono);font-weight:500;color:var(--muted)}
+.rail button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--bg)} .rail button[aria-current="step"] b{color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.step .n{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.06em}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav button{font:inherit;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer}
+.nav button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.nav button:disabled{opacity:.4;cursor:default}
+.scroll{overflow-x:auto} svg{display:block;max-width:100%;height:auto} svg text{font-family:var(--sans);fill:var(--ink)}
+figure{margin:0;display:flex;flex-direction:column;gap:8px} figcaption{font-size:13.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi b{font-family:var(--mono);font-weight:500;font-size:26px;line-height:1.15} .kpi b.good{color:var(--good)} .kpi span{font-size:13.5px;color:var(--ink2)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bar{display:flex;gap:2px;height:22px;width:100%;background:var(--soft);border-radius:4px;overflow:hidden} .bar i{display:block;height:100%;min-width:0}
+.k1{background:var(--s1)} .k2{background:var(--s2)} .k3{background:var(--s3)} .k4{background:var(--s4)} .k5{background:var(--s5)} .kg{background:var(--muted)}
+.axis{position:relative;height:18px;font-family:var(--mono);font-size:11.5px;color:var(--muted)} .axis span{position:absolute;top:2px;white-space:nowrap;transform:translateX(-50%)} .axis span:first-child{transform:none} .axis span:last-child{transform:translateX(-100%)}
+.rowbar{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:14px} .rowbar .v{font-family:var(--mono);text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink2)} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:13px} td.r,th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.q{border-left:3px solid var(--accent);padding:2px 0 2px 14px;font-size:18px;font-weight:500;max-width:60ch}
+a{color:var(--accent)}
+.foot{font-size:13px;color:var(--muted);max-width:none}
+table.thw th{white-space:normal;vertical-align:bottom;min-width:92px}
+.rowbar.half{grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px}
+table.tight th{min-width:0} table.tight th,table.tight td{padding:7px 6px;font-size:13.5px} table.tight td .bar{min-width:44px}
+.rowbar.wide{grid-template-columns:150px minmax(0,1fr) 230px} .rowbar.lad{grid-template-columns:170px minmax(0,1fr) 230px}
+@media (max-width:720px){ .kpis,.cols{grid-template-columns:1fr} h1{font-size:26px} h2{font-size:21px} .step{padding:18px} .rowbar{grid-template-columns:96px minmax(0,1fr) 104px} .rowbar.wide,.rowbar.lad{grid-template-columns:1fr;gap:4px} .rowbar.wide .v,.rowbar.lad .v{text-align:left} }
+.tag{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;border:1px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.7;color:var(--ink2);white-space:nowrap;vertical-align:1px}
+.tag.m{border-color:var(--s2);color:var(--good)} .tag.p{border-color:var(--s1)} .tag.a{border-color:var(--s4)} .tag.c{border-color:var(--s5)} .tag.i{border-color:var(--s3)} .tag.f{border-style:dashed}
+.toc{display:flex;flex-wrap:wrap;gap:6px} .toc a{font-size:13.5px;text-decoration:none;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mgrid{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:10px;min-width:820px;align-items:stretch}
+.mgrid .hd{font-size:12.5px;color:var(--muted);align-self:end;padding:0 2px}
+.mgrid .rl{font-weight:600;font-size:14.5px;align-self:center}
+.mgrid .kpi.none{background:none;border:1px dashed var(--line)}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dcard{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--panel)}
+.dcard.ref{background:var(--soft)} .dcard .nm{font-weight:600;font-size:14.5px;min-height:2.9em} .dcard .tk{font-family:var(--mono);font-weight:500;font-size:23px;line-height:1.15}
+.dcard .x{font-family:var(--mono);font-size:15px;color:var(--good);font-weight:500} .dcard.ref .x{color:var(--muted)}
+.dcard .kv{font-size:13px;gap:3px 10px} .dcard .by{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){ .dash{grid-template-columns:repeat(2,minmax(0,1fr))} } @media (max-width:480px){ .dash{grid-template-columns:1fr} .dcard .nm{min-height:0} }
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} .ctl label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--ink2)}
+.ctl input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}
+.btns{display:flex;flex-wrap:wrap;gap:6px} .btns button{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.kv{display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-size:14px} .kv span:nth-child(even){font-family:var(--mono);text-align:right}
+.mine{border-left:3px solid var(--s5);padding-left:14px;display:flex;flex-direction:column;gap:12px}
+td .bar{height:10px;min-width:90px}
+ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:68ch}
+@media (max-width:720px){ .kpis.four,.ctl{grid-template-columns:1fr 1fr} }
+.band{border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+details.fold{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+details.fold>summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:16px;list-style-position:inside}
+details.fold[open]>summary{border-bottom:1px solid var(--line)}
+details.fold>.step{border:none;border-radius:0 0 10px 10px}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:8px">
+  <span class="eyebrow">Analyst report · 15 Nov 2026</span>
+  <h1>Dedicated Lanes</h1>
+</header>
+
+<section class="step" id="summary">
+  <span class="n">EXECUTIVE SUMMARY</span>
+  <h2>The Virtual Datacenter Swarm</h2>
+  <p class="lead" style="max-width:68ch"><b>The goal.</b> If AI tokens can be computed by a swarm that clusters dynamically, a virtual data center can be assembled across clouds, machines, platforms and devices, with each piece of work done where it is cheapest. That recaptures expensive capacity that today sits idle more than 95% of the time.</p>
+  <p class="small muted">Idle share today, on our model: 97.9% on an H200 machine and 99.9% on a Granite Rapids server.</p>
+  <p style="max-width:68ch"><b>Mobile offload.</b> The same lanes can sit on an end user's phone, tablet, laptop or browser tab. This is verified doable: a browser tab computes the same bits as the server on the real model, with answers arriving in any order, and offload by expert and by whole layer have both been run with exact results. What remains is engineering to schedule. It brings at least a billion devices into the swarm, at no hardware or power cost to the operator. The sizing is in <a href="#latent">the latent capacity</a> below.</p>
+
+  <h3>Why we are doing this: one machine against one machine</h3>
+  <div class="scroll"><div class="mgrid" id="gMach"></div></div>
+  <h3>On the power of one H200 machine (10.2 kW)</h3>
+  <div class="kpis four" id="kGnr"></div>
+  <h3>Cost per million tokens</h3>
+  <div class="kpis four" id="kCost"></div>
+  <p class="small muted">All figures in this summary are projected at the hardware's peak rate for Qwen3.5-35B-A3B; none is measured yet. A Granite Rapids server's FAT figures are its share of a 44-server swarm, the size that gives each of the model's 10,280 experts its own core. Prices: $200,000 for an H200 machine, $32,500 for a Granite Rapids server; cost uses $1 per watt per year at the meter and a four-year write-off.</p>
+
+  <h3>Where it stands</h3>
+  <div class="q">"We learned that there are no barriers yet to achieving the model efficiency gains, but we haven't run any tests that would show the efficiency gains yet either."</div>
+  <div class="kpis" id="kStand" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+
+  <h3>The decision needed from you</h3>
+  <p>Every run that can show the gain needs each layer's fixed part to run as a lane. There are two ways to build that, and the choice is yours.</p>
+  <div class="scroll"><table id="tDesign"></table></div>
+</section>
+
+<section class="step" id="kpis">
+  <span class="n">KPIS</span><h2>Eight KPIs: three verified, five waiting on the first loaded run</h2>
+  <div class="scroll"><table id="tKpi"></table></div>
+  <p class="small muted">No KPI has been invalidated.</p>
+</section>
+
+<section class="step" id="new">
+  <span class="n">NEW DATA</span><h2>What the first lane run adds</h2>
+  <p>One run on one 11-core machine, checked by an independent verifier. It did not load the lanes (they had 0.63% of the work), so it measures none of the return KPIs. It does bear on three others.</p>
+  <div class="scroll"><table id="tNew"></table></div>
+</section>
+
+<section class="step" id="opps">
+  <span class="n">OPPORTUNITIES AND COSTS TO REMOVE</span><h2>Where the return can grow, and what would confirm each</h2>
+  <div class="scroll"><table id="tOpp"></table></div>
+  <p class="small muted">Opportunities, not claims. Sizes marked "projected" are arithmetic, not measurements.</p>
+</section>
+
+<section class="step" id="latent">
+  <span class="n">THE LATENT CAPACITY</span><h2>Six pools of capacity the swarm can reach</h2>
+  <p>Exact out-of-order work lets a token be built wherever capacity is idle. The return is set by how much idle capacity there is, and these are the six largest pools. All of it is paid for by someone already.</p>
+  <div class="kpis four" id="kLat"></div>
+  <figure><div class="scroll"><div id="dMile" style="min-width:820px"></div></div>
+  <figcaption>One token stream, built in pieces from the first mile to the last. Each stage is hardware that exists today and is mostly idle for AI. Exact results can be cached at every stage, as video segments are.</figcaption></figure>
+  <div class="scroll"><table id="tLat" style="min-width:720px"></table></div>
+  <p class="small muted">Sized on the stated assumptions; "arithmetic" marks my own sums. Where I found no count for a pool, the row says so. Mobile offload by expert: a device holding 0.57 GB of one topic's last-layer experts takes 13% of the routed work of a neighbour's query it never saw (arithmetic from one family of 16 queries). Offload by whole layer is not sized yet.</p>
+  <p class="foot">Sources: Nvidia Form 10-Q for the quarter ended 26 April 2026, as quoted by <a href="https://gpusmith.com/articles/en/nvidia-gpu-lead-times-h100-h200-gb200">GPUSmith, Oct 2026</a> · <a href="https://www.gsmarena.com/counterpoint_1_in_every_4_active_smartphones_in_2025_was_an_iphone-news-71502.php">Counterpoint via GSMArena, Feb 2026</a> · GSMA Mobile Economy 2026 · Apple Support 125091 · <a href="https://arxiv.org/html/2403.12844v4">Laskaridis et al., 2024</a> · <a href="http://about.netflix.com/en/news/how-netflix-works-with-isps-around-the-globe-to-deliver-a-great-viewing-experience">Netflix, Mar 2016</a> · <a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/us-connected-video-devices-on-course-to-beat-1-1-billion-installed-through-2026">S&amp;P Global, Nov 2022</a></p>
+</section>
+
+<section class="step" id="next">
+  <span class="n">NEXT STEPS</span><h2>The shortest path to the first KPI measurement</h2>
+  <figure><div class="scroll"><div id="dPlan" style="min-width:760px"></div></div></figure>
+  <ol>
+    <li><b>Your ruling on the fixed part.</b> Everything below step 2 waits on it.</li>
+    <li><b>The control run.</b> Sharing switched on with no lanes. It shows what sharing gives by itself and needs no ruling.</li>
+    <li><b>One fixed-part lane, measured.</b> Replaces a projected figure with a measured one.</li>
+    <li><b>The loaded run.</b> The blocks every token needs running as lanes, with enough related queries that identical work piles up. This is the first measurement of tokens for the same power.</li>
+    <li><b>One whole layer as lanes.</b> About 260 cores: 22 to 24 rented machines at about $27 an hour, or one 256-core server. The smallest run that tests the full layout.</li>
+  </ol>
+</section>
+</div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const nf = (x, d = 0) => x.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const Mk = '<span class="tag m">measured</span>', Vk = '<span class="tag m">verified</span>', Pk = '<span class="tag p">projected</span>';
+  // One H200 machine as run today, and one Granite Rapids server in the strict lane layout (projected, hardware peak)
+  const H = { tok: 55804, kw: 10.2, price: 200000 }, G = { tok: 1004813 / 44, kw: 1.398, price: 32500 }, UP = 141942;
+  const servers = H.kw / G.kw, gain = servers * G.tok / H.tok, same = H.tok / G.tok, energy = same * G.kw / H.kw;
+  const perM = (kw, price, tok) => (kw * 1000 * 1.56 + price / 4) / (tok * 31.536);
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 13}" ${o.mid ? 'text-anchor="middle"' : ""} ${o.bold ? 'font-weight="600"' : ""} ${o.mono ? 'font-family="IBM Plex Mono, ui-monospace, monospace"' : ""} style="fill:var(${o.col || "--ink"})">${s}</text>`;
+  const arrow = (x1, y, x2, col, w) => `<line x1="${x1}" y1="${y}" x2="${x2 - 9}" y2="${y}" style="stroke:var(${col})" stroke-width="${w}"/><polygon points="${x2},${y} ${x2 - 10},${y - 5} ${x2 - 10},${y + 5}" style="fill:var(${col})"/>`;
+  const table = (id, head, rows) => { $(id).innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`; };
+
+  const BASE = 184, HF = 567769, r100 = x => nf(Math.round(x / 100) * 100);
+  const eRel = (tok, kw) => (kw / tok) / (H.kw / H.tok), eTxt = x => x > 1.5 ? nf(x, 0) + "× the energy per token" : x > 0.95 ? "the reference" : x >= 0.2 ? "one " + ["", "", "half", "third", "quarter", "fifth"][Math.round(1 / x)] + " of the energy per token" : x >= 0.08 ? "one tenth of the energy per token" : nf(x * 100, 0) + "% of the energy per token";
+  const cell = (tok, kw, good) => { const r = tok / H.tok; return `<div class="kpi"><b${good ? ' class="good"' : ""}>${nf(Math.round(tok))}</b><span>${r > 0.99 && r < 1.01 ? "tokens a second" : (r >= 1 ? nf(r, 1) + "×" : r >= 0.1 ? nf(r, 1) + "×" : "1/" + nf(1 / r, 0)) + " the H200 today"}<br>${eTxt(eRel(tok, kw))}</span></div>`; };
+  $("gMach").innerHTML = ["", "Power", "Without the FAT", "With the FAT", "With the FAT, upside"].map(x => `<div class="hd">${x}</div>`).join("")
+    + `<div class="rl">One H200 machine</div><div class="kpi"><b>${nf(H.kw, 1)} kW</b><span>$${nf(H.price)}</span></div>` + cell(H.tok, H.kw) + cell(HF, H.kw, 1) + `<div class="kpi none"><span>not sized</span></div>`
+    + `<div class="rl">One Granite Rapids server</div><div class="kpi"><b>${nf(G.kw, 1)} kW</b><span>one seventh of the power · $${nf(G.price)}</span></div>` + cell(BASE, G.kw) + cell(G.tok, G.kw, 1) + cell(UP, G.kw, 1);
+  $("kGnr").innerHTML = [[nf(servers, 1), "Granite Rapids servers run on that power", 0],
+    [nf(servers * BASE, 0), "tokens a second from them <strong>without the FAT</strong>", 0],
+    [r100(servers * G.tok), "tokens a second <strong>with the FAT</strong>: " + nf(gain, 0) + "× the H200 today", 1],
+    [r100(servers * UP), "<strong>with the FAT, upside</strong>: about 18× the H200 today", 1]].map(k => `<div class="kpi"><b${k[2] ? ' class="good"' : ""}>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  $("kCost").innerHTML = [["$" + nf(perM(H.kw, H.price, H.tok), 3), "H200 machine today", 0], ["$" + nf(perM(G.kw, G.price, BASE), 2), "Granite Rapids <strong>without the FAT</strong>", 0], ["$" + nf(perM(G.kw, G.price, G.tok), 3), "Granite Rapids <strong>with the FAT</strong>", 1], ["$" + nf(perM(G.kw, G.price, UP), 3), "Granite Rapids <strong>with the FAT, upside</strong>", 1]].map(k => `<div class="kpi"><b${k[2] ? ' class="good"' : ""}>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  $("kStand").innerHTML = [["7 of 7", "checks for barriers passed: same answers on every machine and arrangement, work routed by plan, no cost added per unit, sharing works"], ["0", "tests of the gain run so far: no lane has carried real load"]].map((k, n) => `<div class="kpi"><b${n === 0 ? ' class="good"' : ""}>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  table("tDesign", ["Option", "What it is", "What it affects"], [
+    ["A stateful lane", "The lane keeps each stream's state. Already in the code.", "Little traffic between machines. A stream is tied to its lane, so moving it to another machine or a phone means moving that state."],
+    ["A pure unit", "Each call carries its state in and out: about 8 MiB.", "Any lane can take any call, and identical calls can be shared. Traffic between machines is about a thousand times higher, so the network limits a virtual server far sooner."]]);
+
+  table("tKpi", ["KPI", "Projected", "Status", "What would measure it"], [
+    ["Tokens for the same power, against one H200 machine", "3× (18× upside)", "not yet measured", "the loaded run"],
+    ["Energy for the same tokens", "one third (5% upside)", "not yet measured", "the loaded run, with power metering"],
+    ["Cost per million tokens", "$0.014 against $0.037 ($0.002 upside)", "not yet measured", "the loaded run"],
+    ["Share of paid-for capacity in use", "13% or more, from about 2% (H200) and 0.1% (Granite Rapids)", "not yet measured", "the loaded run"],
+    ["Identical results on every machine and arrangement", "must hold", Vk + " holds: Apple and Intel, and every arrangement tried", "each new machine type and layout"],
+    ["Work shared across streams", "grows with the number of streams", Vk + " on idle lanes: up to 3.85 units a trip at 8 streams. Under load: not yet measured", "the loaded run"],
+    ["Work carried outside the data center", "13% of a neighbour's routed work per device holding 0.57 GB (arithmetic, one topic)", Vk + " doable: exact on browser tabs, by expert and by layer. Share not yet sized across topics or by layer", "sizing from firing records; then the build"],
+    ["Speed of one unit, against a published engine", "parity", Vk + " about 4 times slower today (5.72 ms a unit)", "after kernel work"]]);
+
+  table("tNew", ["Finding", "KPI it bears on", "Reading"], [
+    ["Identical results in every arrangement, 8 of 8 " + Vk, "Identical results", "Holds. Reorganising the work does not change the answer."],
+    ["A lane inside the full system runs like a lane alone " + Vk, "Share of capacity in use", "No difference. The reorganisation adds no cost per unit, so idle capacity can be put to use without a penalty."],
+    ["One trip served up to 3.85 units at 8 streams " + Vk, "Work shared across streams", "Sharing works and grows with streams, measured on lanes that were almost idle."],
+    ["One unit takes 5.72 ms " + Vk, "Speed of one unit", "About 4 times slower than a published engine. A cost to remove."],
+    ["515 of 10,240 experts take about 20 times longer " + Mk, "Speed of one unit", "A second cost to remove, confined to the first three layers."]]);
+
+  table("tOpp", ["Opportunity", "Size", "What would confirm it"], [
+    ["Idle expert cores also take the work every token needs", "about 6× on Granite Rapids: 3× becomes 18× " + Pk, "the loaded run, with lanes allowed to follow demand"],
+    ["Share one trip across streams on the blocks every token needs", "not yet sized; on expert lanes one trip already serves up to 3.85 units " + Vk, "the loaded run"],
+    ["Remove the slow-expert penalty", "about a quarter of a token's time " + Pk + "; 515 experts from about 130 ms to about 6 ms", "a scan of the real experts for the suspected cause, and a timed run on real inputs"],
+    ["Bring one unit to the speed of a published engine", "about 4× " + Vk, "kernel work on one small block; every lane inherits it"],
+    ["The same method on H200 machines", "up to about 10× per machine " + Pk + "; the softest figure here", "a lane run on GPU hardware"]]);
+
+  // the latent capacity
+  const DEV = 1e9, WDEV = 1, GW = DEV * WDEV / 1e9, H2 = DEV * WDEV / (H.kw * 1000);
+  $("kLat").innerHTML = [["1 billion+", "handsets, tablets and laptops reachable by mobile offload"], [nf(GW, 0) + " GW", "if each gives 1 watt: the power of " + nf(Math.round(H2 / 1000) * 1000) + " H200 machines, which would cost $" + nf(H2 * H.price / 1e9, 1) + " billion to buy (arithmetic)"], ["12 months+", "Nvidia's stated lead time in shortages, against x86 capacity that rents by the hour today"], ["39 h against 2 h", "one phone battery playing video, against running an AI model the way it is run today"]].map(k => `<div class="kpi"><b class="good">${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  const mile = [["First mile", "Data centers", "x86 servers", "--s1"], ["", "Video edge", "servers on fibre loops", "--s2"], ["", "Home", "TV boxes, laptops", "--s4"], ["Last mile", "Handsets", "phones, tablets, tabs", "--s5"]];
+  s = `<svg viewBox="0 0 900 200" role="img" aria-label="A token stream is built in stages from data-center x86 servers, through video edge servers on fibre loops, to home devices and handsets, with exact results cached at every stage">`;
+  mile.forEach((b, k) => { const x = 20 + k * 222;
+    s += T(x + 95, 22, b[0], { mid: 1, size: 12, col: "--muted" }) + `<rect x="${x}" y="34" width="190" height="76" rx="10" style="fill:var(${b[3]});fill-opacity:.16;stroke:var(${b[3]})" stroke-width="1.5"/>` + T(x + 95, 66, b[1], { mid: 1, bold: 1, size: 15 }) + T(x + 95, 88, b[2], { mid: 1, size: 12.5, col: "--ink2" });
+    if (k < 3) s += arrow(x + 192, 72, x + 222, "--muted", 1.5);
+    s += `<line x1="${x + 95}" y1="110" x2="${x + 95}" y2="142" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>`; });
+  s += `<rect x="20" y="142" width="856" height="40" rx="8" style="fill:var(--soft);stroke:var(--line)" stroke-width="1"/>` + T(448, 167, "Edge cache: an exact result is stored once and served again, like a video segment", { mid: 1, size: 13 });
+  $("dMile").innerHTML = s + "</svg>";
+  const Dk = '<span class="tag m">verified doable</span>', Ek = '<span class="tag p">engineering</span>', Ok = '<span class="tag i">open</span>', Ak = '<span class="tag a">arithmetic</span>';
+  table("tLat", ["Pool", "What is there", "What it adds to the return", "Status"], [
+    ["x86 servers in data centers and clouds", "The bulk of installed data-center compute, at AWS, Microsoft and every other operator, and rentable by the hour. Nvidia's filing gives lead times of more than 12 months in shortages; that is the working assumption.", "Capacity with no order queue and little capital. For the power of one H200 machine, seven Granite Rapids servers give 3× the tokens (18× upside) " + Pk + ". A whole layer as lanes is about 260 cores: 22 to 24 rented machines at about $27 an hour.", Dk + " The gain is measured by the loaded run. Count of installed x86 servers: not found."],
+    ["Handsets, tablets and laptops", "At least 1 billion. Apple and Samsung each have over 1 billion active phones and are 44% of the active base; 4.7 billion people use mobile internet.", "At 1 watt each, 1 billion devices are " + nf(GW, 0) + " GW the operator neither buys nor powers: the power of " + nf(Math.round(H2 / 1000) * 1000) + " H200 machines " + Ak + ". 1 watt is about twice what a phone draws playing video.", Dk + " " + Ek + " Tokens per device: not sized."],
+    ["Edge caching built for video", "Netflix alone had caches in close to 1,000 locations inside or beside ISPs by 2016, carrying close to 90% of its traffic.", "A result already computed is delivered, not recomputed. In our runs a repeated query reused every unit (0 computed) and two related queries shared 81% of their routed experts " + Mk + ". Delivering a made token costs about 40,000 times less than computing it (case model).", Dk + " " + Ek],
+    ["Integer chips built for video decode", "Every phone has one. An iPhone 17 Pro Max plays video for 39 hours (about 0.5 W). Running a model as done today drew 8.5 to 13.8 W on measured phones: about 1.4 to 2.3 hours on the same battery " + Ak + ".", "The gap is 17 to 28 times in power. Exact integer work on that class of chip would turn AI on a phone from a 2-hour load into an all-day one.", Ok + " Nothing published shows these chips can be given other work. This decides the watts per device above."],
+    ["Video-on-demand servers on fibre loops", "Operator video servers sit on low-latency loops close to homes, and Intel machines predominate. Count today: not found.", "Edge AI on machines operators already own and house, running the same lane layout as the data center.", Dk + " " + Ek],
+    ["Home devices on mains power", "The US alone has over 1.1 billion connected video devices installed (2026 forecast): TVs, streaming boxes, consoles. Apple TV count: not found.", "Always on, no battery limit, inside the home network. A natural holder for a household's or a street's experts.", Dk + " " + Ek]]);
+
+  const st = [["1", "Your ruling", "fixed part as a lane"], ["2", "The control", "sharing, no lanes"], ["3", "One lane measured", "a fixed part on one core"], ["4", "The loaded run", "first KPI measurement"], ["5", "One whole layer", "about 260 cores"]];
+  s = `<svg viewBox="0 0 900 110" role="img" aria-label="Five steps in order: the ruling on the fixed part, the control run, one fixed-part lane measured, the loaded run, and one whole layer as lanes">`;
+  st.forEach((b, k) => { const x = 10 + k * 180, hi = k === 3;
+    s += `<rect x="${x}" y="16" width="160" height="72" rx="8" style="fill:var(${hi ? "--soft" : "--panel"});stroke:var(${hi ? "--good" : "--accent"})" stroke-width="${hi ? 2.5 : 1.5}"/>` + T(x + 14, 42, b[0], { mono: 1, col: "--muted", size: 12 }) + T(x + 32, 42, b[1], { bold: 1, size: 13 }) + T(x + 14, 64, b[2], { size: 11.5, col: "--ink2" });
+    if (k < 4) s += arrow(x + 162, 52, x + 180, "--muted", 1.5); });
+  $("dPlan").innerHTML = s + "</svg>";
+})();
+</script>
+
+</body></html>

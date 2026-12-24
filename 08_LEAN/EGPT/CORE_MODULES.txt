@@ -3,10 +3,8 @@ InformationTheory.Complexity.CNF
 InformationTheory.Complexity.CNF.Encoding
 InformationTheory.Complexity.CNF.FindC
 InformationTheory.Complexity.CNF.Prime
-InformationTheory.Complexity.Core
 InformationTheory.Complexity.PPNP
 InformationTheory.Complexity.SetRFL
-InformationTheory.Traditional.Complexity.StandardComplexity
 InformationTheory.Complexity.Tableau
 InformationTheory.Entropy.Program
 InformationTheory.EntropyNumber.Basic
@@ -21,16 +19,12 @@ InformationTheory.EntropyNumber.Polynomial
 InformationTheory.EntropyNumber.PrimeAtoms
 InformationTheory.EntropyNumber.Rat
 InformationTheory.EntropyNumber.Real
-InformationTheory.Isomorphisms.BijectionFixtures
 InformationTheory.Isomorphisms.CNF.CNFAsEntropyNat
 InformationTheory.Isomorphisms.CNF.CNFPolynomialRoots
 InformationTheory.Isomorphisms.CNF.CNFPolynomialSystem
 InformationTheory.Isomorphisms.Matrix.GemmInputAsNatPair
-InformationTheory.Isomorphisms.Matrix.MatrixPolynomialRoots
 InformationTheory.Isomorphisms.Matrix.PolynomialMatrixAsNat
 InformationTheory.Isomorphisms.Matrix.RealMatrixAsReal
-InformationTheory.Isomorphisms.Matrix.RealMatrixPrimeFactorization
-InformationTheory.Isomorphisms.Polynomial.OperationalBijectionChain
 InformationTheory.Isomorphisms.Polynomial.PolynomialAsNat
 InformationTheory.Isomorphisms.Polynomial.PolynomialDense
 InformationTheory.Isomorphisms.Polynomial.PolynomialSystemAsNat
@@ -39,3 +33,7 @@ InformationTheory.Isomorphisms.Polynomial.RealPolynomialAsReal
 InformationTheory.Isomorphisms.Polynomial.RealPolynomialSystemAsReal
 InformationTheory.LawfulBEqBool
 InformationTheory.Physics.Common
+InformationTheory.Physics.WaveParticle
+InformationTheory.Isomorphisms.Polynomial.OperationalBijectionChain
+InformationTheory.Isomorphisms.Matrix.RealMatrixPrimeFactorization
+InformationTheory.Isomorphisms.Matrix.MatrixPolynomialRoots
