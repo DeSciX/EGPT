@@ -237,26 +237,16 @@ theorem mirror_covariance_nat {α : Type} (S : Station α ℕ) :
 /-- (F3) THE TICK OF THE RING: one rotation, the inverse of `InverseSquare.shiftEquiv` -/
 def ringTick : Equiv.Perm (List Bool) := shiftEquiv.symm
 
-theorem ringTick_apply (p : List Bool) : ringTick p = unshift p := rfl
-
 theorem ringTick_length (p : List Bool) : (ringTick p).length = p.length := length_unshift p
 
 /-- (F3) the tick on the records of one length -/
 def ringTickA (m : ℕ) : Addr m ≃ Addr m :=
   ringTick.subtypeEquiv (fun p => by rw [ringTick_length])
 
-/-- (F3) it is `ClosedWindow.unshiftA` -/
-theorem ringTickA_apply (m : ℕ) (r : Addr m) : ringTickA m r = unshiftA m r := rfl
-
 /-- (F3) THE CLOSED WINDOW'S STEP IS AN EQUIV OF ITS STATES: the ring's tick read back through
 `ClosedWindow.ringEquiv` -/
 def stepEquiv (n : ℕ) : Addr n × Addr n ≃ Addr n × Addr n :=
   (ringEquiv n).trans ((ringTickA (n + n)).trans (ringEquiv n).symm)
-
-/-- (F3) and it is the closed window's step `ClosedWindow.stepA` (from `ringEquiv_step`) -/
-theorem stepEquiv_apply (n : ℕ) (x : Addr n × Addr n) : stepEquiv n x = stepA n x := by
-  show (ringEquiv n).symm (ringTickA (n + n) (ringEquiv n x)) = stepA n x
-  rw [ringTickA_apply, ← ringEquiv_step, Equiv.symm_apply_apply]
 
 /-- (F3) THE TICK KEEPS THE LIFTED WEIGHT, PROVED: on the one-family, weight-one station of the
 ring's `n + n` cells a record weighs its count of ones, and the rotation keeps it -/

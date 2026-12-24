@@ -1,6 +1,6 @@
 {
  "WholeNumberRH:law": [
-  "information",
+  "binaryTreeDepth",
   "primeFactorsPerClass",
   "primeClassAndFactorCovariance"
  ]

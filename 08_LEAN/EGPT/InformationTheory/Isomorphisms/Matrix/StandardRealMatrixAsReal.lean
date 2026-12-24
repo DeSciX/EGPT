@@ -30,7 +30,7 @@ Closure target: `{propext, Classical.choice, Quot.sound}`. -/
 module
 
 public import InformationTheory.Isomorphisms.Polynomial.StandardRealPolynomialAsReal
-public import InformationTheory.Transport.Isomorphisms.Matrix.RealMatrixAsReal
+public import InformationTheory.Isomorphisms.Matrix.RealMatrixAsReal
 public import Mathlib.Logic.Equiv.Defs
 
 @[expose] public section
@@ -124,14 +124,6 @@ theorem toReal_spec (M : StandardRealMatrix) :
   unfold toReal
   exact entropyRealEquivReal.symm_apply_apply _
 
-theorem fromRealAtFuel_toReal (M : StandardRealMatrix) (hc : IsCanonical M) :
-    fromRealAtFuel (encFuel M) (toReal M) = M := by
-  unfold fromRealAtFuel toReal IsCanonical encFuel at *
-  rw [entropyRealEquivReal.symm_apply_apply,
-      realMatrixFromEntropyRealFuel_toCanonicalList (toRealMatrix M),
-      show canonicalizeList (toRealMatrix M) = toRealMatrix M from hc.symm]
-  exact fromRealMatrix_toRealMatrix M
-
 theorem fromReal_toReal (M : StandardRealMatrix) (hc : IsCanonical M)
     (hcap : encFuel M ≤ DensePolyReal.decodeReadCap) :
     fromReal (toReal M) = M := by
@@ -141,26 +133,6 @@ theorem fromReal_toReal (M : StandardRealMatrix) (hc : IsCanonical M)
         DensePolyReal.decodeReadCap hcap,
       ← hc]
   exact fromRealMatrix_toRealMatrix M
-
-theorem toReal_fromRealAtFuel (M : StandardRealMatrix) :
-    toReal (fromRealAtFuel (encFuel M) (toReal M)) = toReal M := by
-  unfold fromRealAtFuel toReal encFuel
-  rw [entropyRealEquivReal.symm_apply_apply, toRealMatrix_fromRealMatrix,
-      realMatrixToEntropyReal_ofFuel (toRealMatrix M)]
-
-theorem fromRealAtFuel_isCanonical (M : StandardRealMatrix) :
-    IsCanonical (fromRealAtFuel (encFuel M) (toReal M)) := by
-  dsimp [IsCanonical, fromRealAtFuel, encFuel]
-  rw [toReal_spec M, realMatrixFromEntropyRealFuel_toCanonicalList (toRealMatrix M),
-      toRealMatrix_fromRealMatrix, canonicalizeList_idem]
-
-theorem fromRealAtFuel_encFuel_le (M : StandardRealMatrix)
-    (hcap : encFuel M ≤ DensePolyReal.decodeReadCap) :
-    encFuel (fromRealAtFuel (encFuel M) (toReal M)) ≤ DensePolyReal.decodeReadCap := by
-  dsimp [encFuel, fromRealAtFuel]
-  rw [toReal_spec M, realMatrixFromEntropyRealFuel_toCanonicalList (toRealMatrix M),
-      toRealMatrix_fromRealMatrix, realMatrixEncFuel_canonicalizeList]
-  exact hcap
 
 theorem toReal_fromReal (M : StandardRealMatrix) (hcap : encFuel M ≤ DensePolyReal.decodeReadCap) :
     toReal (fromReal (toReal M)) = toReal M := by

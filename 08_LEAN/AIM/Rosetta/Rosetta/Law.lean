@@ -21,7 +21,7 @@ namespace Source.Law
 def MembersStmt (L : Source.Law) (u : ℕ) : Prop :=
   together (L.members.map fun
     | .iidEventsTotal => Source.Member.stmt .iidEventsTotal u
-    | .information => Source.Member.stmt .information u
+    | .binaryTreeDepth => Source.Member.stmt .binaryTreeDepth u
     | .primeFactorsPerClass => Source.Member.stmt .primeFactorsPerClass u
     | .primeClassAndFactorCovariance => Source.Member.stmt .primeClassAndFactorCovariance u
     | .entropyInFolds => Source.Member.stmt .entropyInFolds u
@@ -36,7 +36,7 @@ def MembersStmt (L : Source.Law) (u : ℕ) : Prop :=
 theorem membersHold (L : Source.Law) (u : ℕ) [Source u] : L.MembersStmt u :=
   together_map (α := Source.Member) (fun
     | .iidEventsTotal => Source.Member.stmt .iidEventsTotal u
-    | .information => Source.Member.stmt .information u
+    | .binaryTreeDepth => Source.Member.stmt .binaryTreeDepth u
     | .primeFactorsPerClass => Source.Member.stmt .primeFactorsPerClass u
     | .primeClassAndFactorCovariance => Source.Member.stmt .primeClassAndFactorCovariance u
     | .entropyInFolds => Source.Member.stmt .entropyInFolds u
@@ -46,7 +46,7 @@ theorem membersHold (L : Source.Law) (u : ℕ) [Source u] : L.MembersStmt u :=
     | .onlyOneEquiv => Source.Member.stmt .onlyOneEquiv
     | .dimensions => Source.Member.stmt .dimensions u) (fun
     | .iidEventsTotal => Source.Member.holds .iidEventsTotal u
-    | .information => Source.Member.holds .information u
+    | .binaryTreeDepth => Source.Member.holds .binaryTreeDepth u
     | .primeFactorsPerClass => Source.Member.holds .primeFactorsPerClass u
     | .primeClassAndFactorCovariance => Source.Member.holds .primeClassAndFactorCovariance u
     | .entropyInFolds => Source.Member.holds .entropyInFolds u

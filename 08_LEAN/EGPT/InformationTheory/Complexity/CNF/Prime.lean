@@ -11,6 +11,7 @@ public import InformationTheory.Complexity.CNF
 public import InformationTheory.Complexity.CNF.FindC
 public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Data.Nat.Pairing
 
 
 
@@ -18,26 +19,29 @@ public import Mathlib.Data.Nat.Factorial.Basic
 # Prime Encoding for CNF Literals and Clauses
 
 This file defines a prime-indexed encoding of CNF literals and clauses.
-Each literal is mapped to a unique prime number via `primeIndexedAtom`,
-and clauses are encoded as products of their literal primes.
+The sequence of primes is `primeIndexedAtomC`, built on `Nat.findC` and the choice-free
+`exists_prime_ge_C`; clauses are encoded as products of their literal codes.
 
 ## Main definitions
 
-* `LiteralIndex` -- type alias for natural numbers representing literal indices.
-* `LiteralToPrime` -- maps a literal to a positive natural number code.
-* `primeIndexedAtom` -- a strictly increasing sequence of primes.
-* `literalAtom` -- maps a literal to a unique prime via `primeIndexedAtom`.
 * `ClauseComposite` -- type alias for the composite number encoding of a clause.
-* `ClauseToComposite` -- encodes a clause as a product of literal codes.
-* `clauseCompositePrime` -- encodes a clause as a product of prime-indexed atoms.
-* `CNFToNumberList` / `CNFToPrimeNumberList` -- encode a CNF as a list of composites.
+* `primeIndexedAtomC` -- a strictly increasing sequence of primes.
+* `literalAtom` -- a literal's prime: `primeIndexedAtomC` at the literal's `Nat.pair` index.
+* `clauseCompositePrime` / `CNFToPrimeNumberList` -- a clause as the product of its literal atoms,
+  a CNF as the list of those composites.
 
 ## Main results
 
-* `primeIndexedAtom_prime` -- every term in the sequence is prime.
-* `primeIndexedAtom_strictMono` -- the sequence is strictly increasing.
-* `literalAtom_prime` -- the prime-indexed literal atom is prime.
-* `literalAtom_injective` -- the prime-indexed literal atom map is injective.
+* `exists_prime_ge_C` -- for every `n` there is a prime `p ≥ n`.
+* `primeIndexedAtomC_prime` -- every term in the sequence is prime.
+* `primeIndexedAtomC_strictMono` -- the sequence is strictly increasing.
+* `primeIndexedAtomC_injective` -- the sequence is injective.
+* `primeIndexedAtomC_succ_ge`, `primeIndexedAtomC_min` -- each step is the least prime past the last.
+* `pair_injective_C` -- `Nat.pair` is injective.
+* `literalAtom_prime`, `literalAtom_injective` -- a literal's atom is prime; distinct literals have
+  distinct atoms.
+
+This file is free of choice.
 -/
 
 @[expose] public section
@@ -66,24 +70,13 @@ namespace InformationTheory
 
 open InformationTheory
 
-/-- A Literal is an atom of information (a Prime). -/
-abbrev LiteralIndex := ℕ -- We use Nat, but conceptually it's a Prime
-
-/-- Map a literal to a unique atom code (prime-like factor token). -/
-def LiteralToPrime {k : ℕ} (lit : Literal k) : ℕ :=
-  lit.toNat + 1
-
 /-!
 ## Computable Prime Sequence
 
 Each literal must map to a unique PRIME — a vector, not a scalar.
-The noncomputable `primeIndexedAtom` already does this via `Nat.find`.
-Here we provide a computable version using `Nat.Prime` (which is
-decidable via Mathlib) and bounded search.
+The primality test and its decidability instance come first so that
+everything below decides `Nat.Prime` choice-free.
 -/
-
-/-! The primality test and its decidability instance come first so that
-`findPrimeFrom` and everything below it decide `Nat.Prime` choice-free. -/
 
 /-- An EVALUATOR of the atom `EntropyNat.Atom` (owner `EntropyNat.givesItsOwnPrimes`), not
 an owner: a choice-free trial-division test, `isPrimeBool k = true ↔ Atom (ofNat k)`
@@ -201,41 +194,12 @@ instance (priority := high) primeDecidableC : DecidablePred Nat.Prime :=
 /-- `2` is prime, choice-free (Mathlib's `Nat.prime_two` carries choice on this pin). -/
 theorem prime_two_C : Nat.Prime 2 := (isPrimeBool_eq_true_iff 2).mp (by decide)
 
-/-- Find the smallest prime ≥ `n`, searching up to `bound`.
-Returns `n` as fallback if bound is exhausted (should not happen
-for reasonable inputs — Bertrand's postulate guarantees a prime
-between n and 2n). -/
-def findPrimeFrom (n bound : ℕ) : ℕ :=
-  match bound with
-  | 0 => n
-  | bound + 1 =>
-    if Nat.Prime n then n
-    else findPrimeFrom (n + 1) bound
-
-/-- The nth prime, computably. Uses `findPrimeFrom` with a generous
-bound. The sequence starts: 2, 3, 5, 7, 11, 13, ... -/
-def nthPrimeComputable : ℕ → ℕ
-  | 0 => 2
-  | n + 1 =>
-    let prev := nthPrimeComputable n
-    findPrimeFrom (prev + 1) (prev + 2)
-
-/-- The nth odd prime, computably. Equivalent to `nthPrimeComputable (n+1)`,
-which skips the base case `2`. The sequence starts: 3, 5, 7, 11, 13, ...
-This is the canonical variable-prime allocator for the polynomial-system
-encoding of CNF (Translation 1): each variable index `v` gets the unique
-odd prime `nthOddPrime v`, and the negation of a literal is realised as
-the reciprocal `1 / nthOddPrime v` so that a literal and its negation
-share the same prime but with opposite multiplicative orientation. -/
-def nthOddPrime (n : ℕ) : ℕ := nthPrimeComputable (n + 1)
-
 /-! ## Choice-free primality and prime allocation
 
 The Mathlib `Nat.decidablePrime` instance pulls `Classical.choice` (via
 `Nat.minFac` / `Nat.minFac_prime`, which themselves transitively depend on
 `Real.log` infrastructure). The Mathlib `Nat.exists_infinite_primes` lemma
-also leaks `Classical.choice`, which is why `primeIndexedAtom` above closes
-to `[propext, Classical.choice, Quot.sound]`. Likewise the canonical
+also leaks `Classical.choice`. Likewise the canonical
 information-theoretic prime decompositions (`PrimeAtoms.primeAtomSum_eq_logb`,
 `InformationTheory.EntropyNumber.LFTA`'s `fta_via_information` and `lfta_real`,
 `factorial_information_increment`, …) all route
@@ -245,17 +209,13 @@ Translation 1 (`InformationTheory.Isomorphisms.CNF.CNFPolynomialSystem`) and any
 `{propext, Quot.sound}`-only consumer needs a **choice-free** prime
 allocator. We therefore provide a local trial-division primality test, a
 matching allocator, and the constructive monotonicity lemmas all callers
-need. The contracts mirror those of `primeIndexedAtom` /
-`primeIndexedAtom_strictMono` exactly — `nthPrimeC` is the choice-free peer
-of `primeIndexedAtom`. -/
+need. -/
 
-/-! ### `primeIndexedAtom` on `Nat.findC`
+/-! ### The prime sequence on `Nat.findC`
 
-`primeIndexedAtom` carries choice twice over: `Nat.find` (via
-`WellFounded.fix`) and the existence proof `Nat.exists_infinite_primes`.
-`primeIndexedAtomC` is the same sequence on `Nat.findC` with a choice-free
-Euclid existence (`exists_prime_ge_C`), and `primeDecidableC` as its
-decidability. Same three lemmas; `primeIndexedAtom` itself is untouched. -/
+`primeIndexedAtomC` is the sequence of primes, each the least prime past the last, on `Nat.findC`
+with a choice-free Euclid existence (`exists_prime_ge_C`) and `primeDecidableC` as its
+decidability. -/
 
 /-- Choice-free Euclid: for every `n` there is a prime `p ≥ n`. The witness is
 the least divisor `≥ 2` of `n! + 1`, found with `Nat.findC`. -/
@@ -293,7 +253,7 @@ theorem exists_prime_ge_C (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p := by
     have hmlt : m < d := Nat.lt_of_le_of_ne (Nat.le_of_dvd hd0 hm) hmd
     exact hmin m hmlt ⟨h2m, Nat.dvd_trans hm hd.2⟩
 
-/-- `primeIndexedAtom` rebuilt on `Nat.findC` and `exists_prime_ge_C`. -/
+/-- The sequence of primes, each the least prime past the last, on `Nat.findC` and `exists_prime_ge_C`. -/
 def primeIndexedAtomC : ℕ → ℕ
   | 0 => 2
   | n + 1 => Nat.findC (p := fun q => primeIndexedAtomC n + 1 ≤ q ∧ Nat.Prime q)
@@ -317,6 +277,97 @@ lemma primeIndexedAtomC_strictMono : StrictMono primeIndexedAtomC := by
 lemma primeIndexedAtomC_injective : Function.Injective primeIndexedAtomC :=
   primeIndexedAtomC_strictMono.injective
 
+/-- Each step of `primeIndexedAtomC` is at least one past the last. -/
+lemma primeIndexedAtomC_succ_ge (n : ℕ) : primeIndexedAtomC n + 1 ≤ primeIndexedAtomC (n + 1) :=
+  (Nat.findC_spec (exists_prime_ge_C (primeIndexedAtomC n + 1))).1
+
+/-- Each step of `primeIndexedAtomC` is the least prime at least one past the last. -/
+lemma primeIndexedAtomC_min (n m : ℕ) (hm : m < primeIndexedAtomC (n + 1)) :
+    ¬ (primeIndexedAtomC n + 1 ≤ m ∧ Nat.Prime m) :=
+  Nat.findC_min (exists_prime_ge_C (primeIndexedAtomC n + 1)) hm
+
+/-! ### The literal atoms
+
+A literal's index is `Nat.pair` of its variable and its polarity bit, the number `Encodable.encode`
+gives it, and its atom is the prime at
+that index. Mathlib's `Nat.unpair_pair` prints `Classical.choice`, so the pairing is shown
+injective here from the two squares that bracket it. -/
+
+private theorem pair_of_lt {a b : ℕ} (h : a < b) : Nat.pair a b = b * b + a := by
+  unfold Nat.pair; exact ite_eq_left_of_eq_true _ _ (eq_true h)
+
+private theorem pair_of_not_lt {a b : ℕ} (h : ¬ a < b) : Nat.pair a b = a * a + a + b := by
+  unfold Nat.pair; exact ite_eq_right_of_eq_false _ _ (eq_false h)
+
+private theorem succ_mul_succ (m : ℕ) : (m + 1) * (m + 1) = m * m + m + m + 1 := by
+  rw [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]; rfl
+
+/-- Two squares bracket at most one number's square root: `m*m ≤ v < (m+1)*(m+1)` fixes `m`. -/
+private theorem sq_bracket_unique {m n v : ℕ} (hm : m * m ≤ v) (hm' : v < (m + 1) * (m + 1))
+    (hn : n * n ≤ v) (hn' : v < (n + 1) * (n + 1)) : m = n := by
+  rcases Nat.lt_trichotomy m n with h | h | h
+  · exact absurd (Nat.lt_of_lt_of_le hm' (Nat.le_trans (Nat.mul_self_le_mul_self h) hn))
+      (Nat.lt_irrefl v)
+  · exact h
+  · exact absurd (Nat.lt_of_lt_of_le hn' (Nat.le_trans (Nat.mul_self_le_mul_self h) hm))
+      (Nat.lt_irrefl v)
+
+/-- `Nat.pair` is injective: the larger coordinate is the square root of the value (both values
+lie between its square and the next), the branch is fixed by the remainder. -/
+theorem pair_injective_C {a b c d : ℕ} (h : Nat.pair a b = Nat.pair c d) : a = c ∧ b = d := by
+  have lo1 : ∀ {x y : ℕ}, x < y → y * y ≤ Nat.pair x y ∧ Nat.pair x y < (y + 1) * (y + 1) :=
+    fun {x y} hxy => by
+      rw [pair_of_lt hxy, succ_mul_succ]
+      exact ⟨Nat.le_add_right _ _, Nat.lt_succ_of_le (Nat.add_le_add_left
+        (Nat.le_trans (Nat.le_of_lt hxy) (Nat.le_add_left y y)) _ |>.trans (by rw [Nat.add_assoc]))⟩
+  have lo2 : ∀ {x y : ℕ}, ¬ x < y → x * x ≤ Nat.pair x y ∧ Nat.pair x y < (x + 1) * (x + 1) :=
+    fun {x y} hxy => by
+      rw [pair_of_not_lt hxy, succ_mul_succ, Nat.add_assoc (x * x)]
+      exact ⟨Nat.le_add_right _ _, Nat.lt_succ_of_le (Nat.add_le_add_left
+        (Nat.add_le_add_left (Nat.le_of_not_lt hxy) _) _ |>.trans (by rw [Nat.add_assoc]))⟩
+  by_cases hab : a < b <;> by_cases hcd : c < d
+  · have hm := sq_bracket_unique (lo1 hab).1 (lo1 hab).2 (h ▸ (lo1 hcd).1) (h ▸ (lo1 hcd).2)
+    subst hm
+    rw [pair_of_lt hab, pair_of_lt hcd] at h
+    exact ⟨Nat.add_left_cancel h, rfl⟩
+  · have hm := sq_bracket_unique (lo1 hab).1 (lo1 hab).2 (h ▸ (lo2 hcd).1) (h ▸ (lo2 hcd).2)
+    subst hm
+    rw [pair_of_lt hab, pair_of_not_lt hcd, Nat.add_assoc] at h
+    exact absurd (Nat.add_left_cancel h ▸ Nat.le_add_right b d) (Nat.not_le_of_lt hab)
+  · have hm := sq_bracket_unique (lo2 hab).1 (lo2 hab).2 (h ▸ (lo1 hcd).1) (h ▸ (lo1 hcd).2)
+    subst hm
+    rw [pair_of_not_lt hab, pair_of_lt hcd, Nat.add_assoc] at h
+    exact absurd (Nat.add_left_cancel h ▸ Nat.le_add_right a b) (Nat.not_le_of_lt hcd)
+  · have hm := sq_bracket_unique (lo2 hab).1 (lo2 hab).2 (h ▸ (lo2 hcd).1) (h ▸ (lo2 hcd).2)
+    subst hm
+    rw [pair_of_not_lt hab, pair_of_not_lt hcd] at h
+    exact ⟨rfl, Nat.add_left_cancel h⟩
+
+/--
+Prime-indexed atom for literals: the prime of `primeIndexedAtomC` at the literal's `Nat.pair`
+index (variable, polarity bit). `x` and `¬x` are distinct primes.
+This is the theorem-bearing encoding path used by SAT common-factor proofs.
+-/
+def literalAtom {k : ℕ} (lit : Literal k) : ℕ :=
+  primeIndexedAtomC (Nat.pair lit.particle_idx.val (cond lit.polarity 1 0))
+
+/-- The prime-indexed literal atom is prime. -/
+lemma literalAtom_prime {k : ℕ} (lit : Literal k) : Nat.Prime (literalAtom lit) :=
+  primeIndexedAtomC_prime _
+
+/-- The prime-indexed literal atom map is injective. -/
+lemma literalAtom_injective {k : ℕ} : Function.Injective (@literalAtom k) := by
+  intro ⟨i₁, p₁⟩ ⟨i₂, p₂⟩ h
+  obtain ⟨hi, hp⟩ := pair_injective_C (primeIndexedAtomC_injective h)
+  have hp' : p₁ = p₂ := by
+    cases p₁ <;> cases p₂
+    · rfl
+    · exact Nat.noConfusion hp
+    · exact Nat.noConfusion hp
+    · rfl
+  have hi' : i₁ = i₂ := Fin.ext hi
+  rw [hi', hp']
+
 /-- Find the smallest prime `≥ n` (per `isPrimeBool`), searching up to
 `bound` steps. The fallback returns `n` if the bound is exhausted; with a
 generous bound this branch is unreachable for reasonable inputs. -/
@@ -327,20 +378,19 @@ def findPrimeFromC (n bound : ℕ) : ℕ :=
     if isPrimeBool n then n
     else findPrimeFromC (n + 1) bound
 
-/-- A choice-free `nthPrimeComputable`. Sequence: 2, 3, 5, 7, 11, 13, ... -/
+/-- The `n`-th prime, choice-free. Sequence: 2, 3, 5, 7, 11, 13, ... -/
 def nthPrimeC : ℕ → ℕ
   | 0 => 2
   | n + 1 =>
     let prev := nthPrimeC n
     findPrimeFromC (prev + 1) (prev + 2)
 
-/-- A choice-free `nthOddPrime`. Sequence: 3, 5, 7, 11, 13, ... -/
+/-- The `n`-th odd prime, choice-free. Sequence: 3, 5, 7, 11, 13, ... -/
 def nthOddPrimeC (n : ℕ) : ℕ := nthPrimeC (n + 1)
 
 /-! ### Choice-free monotonicity and positivity for the `nthPrimeC` allocator
 
-These mirror `primeIndexedAtom_strictMono` (which is choice-tainted) but live
-on the constructive side. They are the canonical lemmas any choice-free
+They are the canonical lemmas any choice-free
 consumer of the prime allocator should reach for. -/
 
 /-- `findPrimeFromC` returns a value at least as large as its starting point. -/
@@ -391,8 +441,7 @@ lemma nthOddPrimeC_ne_one (n : ℕ) : nthOddPrimeC n ≠ 1 := by
   unfold nthOddPrimeC
   exact nthPrimeC_succ_ne_one n
 
-/-- Strict monotonicity of `nthPrimeC`: `m < n → nthPrimeC m < nthPrimeC n`.
-This is the choice-free peer of `primeIndexedAtom_strictMono`. -/
+/-- Strict monotonicity of `nthPrimeC`: `m < n → nthPrimeC m < nthPrimeC n`. -/
 lemma nthPrimeC_lt_of_lt :
     ∀ {m n : ℕ}, m < n → nthPrimeC m < nthPrimeC n := by
   intro m n h
@@ -406,15 +455,7 @@ lemma nthPrimeC_lt_of_lt :
     · subst heq
       exact h_step
 
-/-- `nthPrimeC` is strictly monotone — packaged in `StrictMono` form. -/
-lemma nthPrimeC_strictMono : StrictMono nthPrimeC := fun _ _ h => nthPrimeC_lt_of_lt h
-
-/-- `nthPrimeC` is injective. -/
-lemma nthPrimeC_injective : Function.Injective nthPrimeC :=
-  nthPrimeC_strictMono.injective
-
-/-- Strict monotonicity of `nthOddPrimeC`. The choice-free peer of
-`primeIndexedAtom_strictMono` for the odd-only sequence. -/
+/-- Strict monotonicity of `nthOddPrimeC`. -/
 lemma nthOddPrimeC_strictMono : StrictMono nthOddPrimeC := by
   intro m n h_mn
   unfold nthOddPrimeC
@@ -424,116 +465,18 @@ lemma nthOddPrimeC_strictMono : StrictMono nthOddPrimeC := by
 lemma nthOddPrimeC_injective : Function.Injective nthOddPrimeC :=
   nthOddPrimeC_strictMono.injective
 
-/-!
-## Variable Prime
-
-`variablePrime` maps each variable index to a unique prime number via
-`nthPrimeComputable`. Each variable maps to one prime, regardless of
-polarity. `x₀` and `¬x₀` share the same prime — the sign is carried
-separately as a Bool.
--/
-
-/-- The prime for a variable index. Each variable maps to one prime,
-regardless of polarity. `x₀` and `¬x₀` share the same prime. -/
-def variablePrime {k : ℕ} (idx : Fin k) : ℕ :=
-  nthPrimeComputable idx.val
-
-/-- `Literal.toNat` is injective. -/
-lemma Literal.toNat_injective {k : ℕ} :
-    Function.Injective (@Literal.toNat k) := by
-  intro ⟨idx₁, pol₁⟩ ⟨idx₂, pol₂⟩ h
-  simp only [Literal.toNat] at h
-  -- Choice-free (omega carries Classical.choice on Lean ≥ 4.37): polarity by parity,
-  -- index by cancelling the common summand and the factor 2.
-  have h_pol : pol₁ = pol₂ := by
-    have hmod := congrArg (· % 2) h
-    cases pol₁ <;> cases pol₂
-    · rfl
-    · exfalso
-      change (2 * idx₁.val + 0) % 2 = (2 * idx₂.val + 1) % 2 at hmod
-      rw [Nat.mul_add_mod, Nat.mul_add_mod] at hmod
-      exact absurd hmod (by decide)
-    · exfalso
-      change (2 * idx₁.val + 1) % 2 = (2 * idx₂.val + 0) % 2 at hmod
-      rw [Nat.mul_add_mod, Nat.mul_add_mod] at hmod
-      exact absurd hmod (by decide)
-    · rfl
-  subst h_pol
-  have h_idx : idx₁.val = idx₂.val := by
-    cases pol₁
-    · change 2 * idx₁.val + 0 = 2 * idx₂.val + 0 at h
-      exact Nat.eq_of_mul_eq_mul_left (by decide) (Nat.add_right_cancel h)
-    · change 2 * idx₁.val + 1 = 2 * idx₂.val + 1 at h
-      exact Nat.eq_of_mul_eq_mul_left (by decide) (Nat.add_right_cancel h)
-  congr 1; exact Fin.ext h_idx
-
-/-- Clause composite: product of variable primes in the clause. -/
-def clauseComposite {k : ℕ} (clause : Clause k) : ℕ :=
-  (clause.map (fun lit => variablePrime lit.particle_idx)).prod
-
-/-- Global composite: product of ALL variable primes in the CNF. -/
-def cnfComposite {k : ℕ} (cnf : List (List (Literal k))) : ℕ :=
-  ((cnf.flatMap id).map (fun lit => variablePrime lit.particle_idx)).prod
-
 /-- A Clause is a Composite Number (product of its literals). -/
 abbrev ClauseComposite := ℕ
 
-/-- Encode a clause as a composite number (product of its literal codes). -/
-def ClauseToComposite {k : ℕ} (clause : Clause k) : ClauseComposite :=
-  (clause.map LiteralToPrime).prod
-
-/-- A CNF is a list of Composites. -/
-def CNFToNumberList {k : ℕ} (cnf : SyntacticCNF k) : List ClauseComposite :=
-  cnf.map ClauseToComposite
-
-/-!
-## Prime Dictionary
-
-The deduplicated list of variable primes from a CNF. One prime per variable
-that appears, regardless of polarity. Used by `StandardComplexity.lean` for
-prime atom detection.
+/--
+Clause composite using the prime-indexed atom encoding.
+This is used for SAT-compatible common-factor predicates.
 -/
+def clauseCompositePrime {k : ℕ} (clause : Clause k) : ClauseComposite :=
+  (clause.map literalAtom).prod
 
-/-- Extract the variable primes from a clause (ignoring polarity). -/
-def clauseVariablePrimes {k : ℕ} (clause : Clause k) : List ℕ :=
-  clause.map (fun lit => variablePrime lit.particle_idx)
-
-/-- The prime dictionary: deduplicated variable primes from the CNF.
-One prime per variable that appears, regardless of polarity.
-Every entry is a genuine prime -- a vector, not a scalar. -/
-def allVectors {k : ℕ} (cnf : SyntacticCNF k) : List ℕ :=
-  (cnf.flatMap clauseVariablePrimes).eraseDups
-
-/-- Backward-compatible alias: the deduplicated prime atoms. -/
-abbrev cnfPrimeAtoms {k : ℕ} (cnf : SyntacticCNF k) : List ℕ :=
-  allVectors cnf
-
-/-- Does the CNF have extractable prime atoms? Returns `true` iff
-at least one prime vector appears across the CNF's clauses. -/
-def hasExtractableAtoms {k : ℕ} (cnf : SyntacticCNF k) : Bool :=
-  (allVectors cnf).length > 0
-
-set_option linter.flexible false in
-/-- If `hasExtractableAtoms` returns `true`, the CNF has prime atoms. -/
-theorem hasExtractableAtoms_sound {k : ℕ} (cnf : SyntacticCNF k)
-    (h : hasExtractableAtoms cnf = true) :
-    (cnfPrimeAtoms cnf).length > 0 := by
-  simp [hasExtractableAtoms] at h
-  exact h
-
-set_option linter.flexible false in
-/-- If the CNF has clauses with literals, then
-`hasExtractableAtoms` returns `true`. -/
-theorem hasExtractableAtoms_complete {k : ℕ} (cnf : SyntacticCNF k)
-    (h : (cnfPrimeAtoms cnf).length > 0) :
-    hasExtractableAtoms cnf = true := by
-  simp [hasExtractableAtoms]
-  exact h
-
-/-- `hasExtractableAtoms` iff the CNF has at least one prime atom. -/
-theorem hasExtractableAtoms_iff {k : ℕ} (cnf : SyntacticCNF k) :
-    (cnfPrimeAtoms cnf).length > 0 ↔
-    hasExtractableAtoms cnf = true :=
-  ⟨hasExtractableAtoms_complete cnf, hasExtractableAtoms_sound cnf⟩
+/-- CNF number list built from prime-indexed clause composites. -/
+def CNFToPrimeNumberList {k : ℕ} (cnf : SyntacticCNF k) : List ClauseComposite :=
+  cnf.map clauseCompositePrime
 
 end InformationTheory

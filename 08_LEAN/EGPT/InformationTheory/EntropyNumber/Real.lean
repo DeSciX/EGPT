@@ -16,22 +16,22 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 # EntropyReal: Information-Theoretic Reals
 
 The reals viewed as Boolean-valued functions on `EntropyNat`, i.e. characteristic
-functions `EntropyNat → Bool`. This gives a type `EntropyReal` with cardinality
-`2 ^ ℵ₀ = 𝔠`, and we construct an equivalence `EntropyReal ≃ ℝ` via
-cardinality arguments.
+functions `EntropyNat → Bool`. The type `EntropyReal` is, field by field, the bit streams
+`ℕ → Bool` (`entropyRealEquivFunNat`).
 
 ## Main definitions
 
 * `EntropyReal` — the type `EntropyNat → Bool`.
 * `entropyRealEquivFunNat` — the equivalence `EntropyReal ≃ (ℕ → Bool)`.
-* `evaluate_binary_sequence` — constructive forward map `(ℕ → Bool) → ℝ`.
-* `entropyRealEquivReal` — the classical equivalence `EntropyReal ≃ ℝ`.
 
 ## Main results
 
 * `cardinal_entropyNat` — `#EntropyNat = ℵ₀`.
-* `cardinal_entropyReal_eq_two_pow_aleph0` — `#EntropyReal = 2 ^ ℵ₀`.
-* `cardinal_entropyReal` — `#EntropyReal = ℶ₁`.
+
+## The transport side
+
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.EntropyNumber.Real`, which lists them. This file is free of choice.
 -/
 
 @[expose] public section

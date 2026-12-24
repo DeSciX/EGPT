@@ -24,19 +24,19 @@ open Board
 /-- **THE SOURCE'S INTERFACE.** Signatures, each a function of `iidEventsTotal` alone; then every
 contract -/
 structure Source.Interface where
-  /-- the total's folds: the length of its entropy budget, in flips -/
-  information : (iidEventsTotal : ℕ) → ℕ
+  /-- the binary tree depth (folds) of `2 ^ y` events: `binaryTreeDepth (2 ^ y) = y` -/
+  binaryTreeDepth : (iidEventsTotal : ℕ) → ℕ
   /-- THE DISTRIBUTION, one list: the prime factors on each prime class, in the classes' order -/
   primeFactorsPerClass : (iidEventsTotal : ℕ) → List ℕ
   /-- the folds of a kind of number at the total: the scale of the kind's object there -/
   entropyInFolds : (iidEventsTotal : ℕ) → NumberKind → ℕ
 
-  /-- a total of `2 ^ y` events has an entropy budget of `y` folds -/
-  information_spec : ∀ y : ℕ, information (2 ^ y) = y
+  /-- a total of `2 ^ y` events has binary tree depth `y` folds -/
+  binaryTreeDepth_spec : ∀ y : ℕ, binaryTreeDepth (2 ^ y) = y
   /-- MANDATE, ONE RATE: a cost that adds when counts multiply reads the total of `2 ^ y` as the
-  total's `information` times its reading of one flip -/
-  information_ofCost : ∀ (y : ℕ) (M : Type) [AddCancelCommMonoid M] (c : ℕ+ → M),
-    (∀ a b, c (a * b) = c a + c b) → c ((2 : ℕ+) ^ y) = information (2 ^ y) • c 2
+  total's `binaryTreeDepth` times its reading of one flip -/
+  binaryTreeDepth_ofCost : ∀ (y : ℕ) (M : Type) [AddCancelCommMonoid M] (c : ℕ+ → M),
+    (∀ a b, c (a * b) = c a + c b) → c ((2 : ℕ+) ^ y) = binaryTreeDepth (2 ^ y) • c 2
 
   /-- MANDATE, THE MULTICHOOSE: THE DISTRIBUTION IS THE MULTICHOOSE'S ROW. On a total of `2 ^ y`
   events the list is the row of the multichoose at `y` (`Foundation/Basics.lean::multichooseRow`) -/
@@ -47,23 +47,23 @@ structure Source.Interface where
   primeFactorsPerClass_units : ∀ y : ℕ, (primeFactorsPerClass (2 ^ y)).sum = 2 ^ y
 
   /-- MANDATE, STRICT CONSERVATION: on the distribution of the total, the entry at
-  position b weighs b against the remaining information. The covariance is minus the
+  position b weighs b against the remaining binary tree depth. The covariance is minus the
   variance, cleared of denominators (`Foundation/Board.lean::ofRow`). -/
   primeClassAndFactorCovariance : ∀ (N : ℕ) (R : Type) [CommRing R],
     let board := ofRow R (primeFactorsPerClass N)
-    let B := (information N : R)
+    let B := (binaryTreeDepth N : R)
     units board * factorsClasses B board - factors board * classes B board
       = -(units board * factorsSq board - factors board * factors board)
 
   /-- THE FOLDS OF THE KINDS, FROM THE FOLDS OF THE COUNTS, at a total of `2 ^ y`. The counts'
-  folds are the total's `information`. A signed count has one fold more; a ratio is a signed
+  folds are the total's `binaryTreeDepth`. A signed count has one fold more; a ratio is a signed
   count twice; a level-one stream has a fold at every count; the top form is a count beside a
   stream -/
   entropyInFolds_spec : ∀ y : ℕ,
-    entropyInFolds (2 ^ y) .int = information (2 ^ y) + 1
-      ∧ entropyInFolds (2 ^ y) .rat = (information (2 ^ y) + 1) + (information (2 ^ y) + 1)
-      ∧ entropyInFolds (2 ^ y) .real = 2 ^ information (2 ^ y)
-      ∧ entropyInFolds (2 ^ y) .complex = information (2 ^ y) + 2 ^ information (2 ^ y)
+    entropyInFolds (2 ^ y) .int = binaryTreeDepth (2 ^ y) + 1
+      ∧ entropyInFolds (2 ^ y) .rat = (binaryTreeDepth (2 ^ y) + 1) + (binaryTreeDepth (2 ^ y) + 1)
+      ∧ entropyInFolds (2 ^ y) .real = 2 ^ binaryTreeDepth (2 ^ y)
+      ∧ entropyInFolds (2 ^ y) .complex = binaryTreeDepth (2 ^ y) + 2 ^ binaryTreeDepth (2 ^ y)
 
   /-- UNARY TO BINARY: the events of a total of `2 ^ y` are the binary names of `y` places, one
   for one -/

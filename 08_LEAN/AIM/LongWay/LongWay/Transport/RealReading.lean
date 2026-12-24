@@ -11,7 +11,7 @@ public import LongWay.Source.Order
 public import Mathlib.Data.Setoid.Basic
 
 /-!
-# Transport: the reals are the bit streams up to equal reading
+# Transport: the reader of a bit stream into ℝ is onto, and one-to-one up to equal value
 
 The reader of a stream (`evaluate_binary_sequence`: the whole digits read as a signed whole number,
 plus the fractional digits read as a number in `[0, 1]`) reaches every real number, and this file
@@ -19,10 +19,11 @@ says so with an explicit map back: `digitsOf x` is the stream whose sign and who
 `⌊x⌋` and whose fractional digits are `⌊2^(k+1) · fract x⌋ mod 2`. The reader reads it as `x`
 (`read_digitsOf`).
 
-So the reals are the streams taken up to equal reading, by an Equiv whose two directions are the
-reader and `digitsOf` (`entropyRealReadEquiv`). Nothing in its construction is taken from an
-equality of cardinals. Two streams that read the same are one number; the dual streams
-`0.0111…` and `0.1000…` are such a pair.
+This is a statement about the reader, a formatter from streams into ℝ: on the streams taken up to
+equal value it is a bijection with ℝ (`entropyRealReadEquiv`, forward the reader, back
+`digitsOf`). Two streams with one value are one class; the dual streams `0.0111…` and `0.1000…`
+are such a pair. It is not a bijection of `EntropyReal` and not a second `EntropyReal ≃ ℝ`: the
+hierarchy's bijection is `entropyRealEquivReal`.
 
 Mathlib's reals are used; statements print `Classical.choice`. Not core.
 -/
@@ -121,8 +122,9 @@ theorem EntropyReal.readReal_ofReal (r : ℝ) : (EntropyReal.ofReal r).readReal 
   rw [Equiv.apply_symm_apply]
   exact read_digitsOf r
 
-/-- **THE REALS ARE THE BIT STREAMS UP TO EQUAL READING**: forward the reader, back the digits.
-Nothing in the construction is taken from an equality of cardinals -/
+/-- **THE READER IS ONTO, AND ONE-TO-ONE UP TO EQUAL VALUE**: the streams taken up to equal value
+are in bijection with ℝ by the reader, back the digits. A statement about the formatter, not the
+hierarchy's `EntropyReal ≃ ℝ` (`entropyRealEquivReal`). -/
 noncomputable def entropyRealReadEquiv : Quotient (Setoid.ker EntropyReal.readReal) ≃ ℝ :=
   Setoid.quotientKerEquivOfRightInverse EntropyReal.readReal EntropyReal.ofReal
     EntropyReal.readReal_ofReal

@@ -1,7 +1,7 @@
 typed: Planck's law, the textbook: iidEventsTotal
-typed: Planck's law, the textbook: information
+typed: Planck's law, the textbook: binaryTreeDepth
 typed: Planck's law, the textbook: primeFactors
-owed: Planck's law, the textbook: information: k
+owed: Planck's law, the textbook: binaryTreeDepth: k
 owed: Planck's law, the textbook: primeFactors: e h k
 unnamed: Planck's law, the textbook: sumOver
 unnamed: Planck's law, the textbook: primeFactorsPerClass

@@ -49,13 +49,16 @@ and in its logarithmic readings: an EVALUATOR of the owner `EntropyNat.givesItsO
 ## Main definitions
 * `PrimeRecord` — a non-decreasing list of primes (the atoms with multiplicity).
 * `boseEquivC` — `ℕ+ ≃ PrimeRecord`, choice-free.
-* `recordEquivFactorization` — `PrimeRecord ≃ {f : ℕ →₀ ℕ // ∀ p ∈ f.support, Nat.Prime p}`.
 * `primesToPNat` — a list of primes read as a list of positive naturals.
 
 ## Main results
-* `factorListC_spec`, `factorListC_perm`, `factorListC_count_eq`
-* `boseEquivC_trans_eq` — the `Equiv` back to Mathlib's fundamental theorem of arithmetic.
-* `lfta_C`, `lfta_real`, `fta_via_information`
+* `factorListC_spec`
+* `lfta_C`
+
+## The transport side
+
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.EntropyNumber.LFTA`, which lists them. This file is free of choice.
 -/
 
 @[expose] public section
@@ -354,7 +357,6 @@ def boseEquivC : ℕ+ ≃ PrimeRecord where
     (factorListC_sorted _) L.2.2 (factorListC_prod (prod_pos_of_primes L.1 L.2.1)))
 
 theorem boseEquivC_apply (n : ℕ+) : (boseEquivC n).1 = factorListC n := rfl
-theorem boseEquivC_symm_apply (L : PrimeRecord) : (boseEquivC.symm L : ℕ) = L.1.prod := rfl
 
 /-! ### The one LFTA, choice-free -/
 

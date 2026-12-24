@@ -58,7 +58,7 @@ Translation 2's `polynomialListToNat` length-prefixes per-polynomial
 encodings via `unaryLen` and concatenates through the same `listBoolToNat`
 substrate used everywhere in the InformationTheory tree. The round-trip
 `polynomialListFromNat_toNat` is already proven choice-free
-(`CNFAsEntropyNat.lean:229`). Composing with `entropyNatEquivNat.symm`
+(`CNFAsEntropyNat.lean`). Composing with `entropyNatEquivNat.symm`
 lands it on the EntropyNat side. -/
 
 /-- A polynomial system (list of polynomials) as an `EntropyNat`. -/
@@ -105,18 +105,6 @@ re-encodes.
 The operational reading: under the bit-list encoding, *list concatenation
 of polynomial systems is a particular function on natural numbers*. -/
 
-/-- List append (system concatenation) lifted to `EntropyNat`. -/
-def appendEntropyNat (e f : EntropyNat) : EntropyNat :=
-  polyListToEntropyNat
-    (polyListFromEntropyNat e ++ polyListFromEntropyNat f)
-
-/-- List cons (prepend one polynomial) lifted to `EntropyNat`. The first
-argument is the encoded polynomial (a `PolynomialRat.toEntropyNat`); the
-second is the encoded tail system (a `polyListToEntropyNat`). -/
-def consEntropyNat (p : EntropyNat) (rest : EntropyNat) : EntropyNat :=
-  polyListToEntropyNat
-    (PolynomialRat.ofEntropyNat p :: polyListFromEntropyNat rest)
-
 /-! # §3 — Homomorphism / transport theorems
 
 The diagram-commutes statements: list-level constructors followed by
@@ -124,28 +112,6 @@ The diagram-commutes statements: list-level constructors followed by
 `PolynomialRat.toEntropyNat`) on each input followed by the lifted op.
 Each closes by `unfold` + `rw` on the round-trip lemmas. Closure
 `{propext, Quot.sound}`. -/
-
-/-- **Append transport.** System concatenation is a derived
-natural-number operation under the encoding. -/
-theorem append_eq_appendEntropyNat (P Q : List PolynomialRat) :
-    polyListToEntropyNat (P ++ Q)
-      = appendEntropyNat
-          (polyListToEntropyNat P)
-          (polyListToEntropyNat Q) := by
-  unfold appendEntropyNat
-  rw [polyListFromEntropyNat_toEntropyNat P,
-      polyListFromEntropyNat_toEntropyNat Q]
-
-/-- **Cons transport.** Prepending a polynomial to a system is a derived
-natural-number operation under the encoding. -/
-theorem cons_eq_consEntropyNat (p : PolynomialRat) (rest : List PolynomialRat) :
-    polyListToEntropyNat (p :: rest)
-      = consEntropyNat
-          (PolynomialRat.toEntropyNat p)
-          (polyListToEntropyNat rest) := by
-  unfold consEntropyNat
-  rw [PolynomialRat.ofEntropyNat_toEntropyNat p,
-      polyListFromEntropyNat_toEntropyNat rest]
 
 /-! # §4 — Capstone: every polynomial system IS a natural number
 

@@ -116,8 +116,6 @@ records of length `n + n`: `(fw, bk) ↦ fw ++ bk.reverse`, back by `take n` and
 def ringEquiv (n : ℕ) : Addr n × Addr n ≃ Addr (n + n) :=
   ((split n n).trans (Equiv.prodCongr (Equiv.refl (Addr n)) (revEquiv n))).symm
 
-theorem ringEquiv_apply (n : ℕ) (x : Addr n × Addr n) : (ringEquiv n x).1 = ring x.1.1 x.2.1 := rfl
-
 /-- one step of the closed window on its states -/
 def stepA (n : ℕ) (x : Addr n × Addr n) : Addr n × Addr n :=
   (⟨(closedStep x.1.1 x.2.1).1, by rw [(length_step x.1.1 x.2.1 (by rw [x.1.2, x.2.2])).1, x.1.2]⟩,

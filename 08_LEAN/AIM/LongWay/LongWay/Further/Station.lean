@@ -505,11 +505,6 @@ theorem positions_box (t : ℕ) :
   rw [List.range_succ_eq_map]
   exact oneFamily_box _ _
 
-/-- the board's positions: the family `[k]` has `C(t + 1, k)` addresses -/
-theorem positions_size (t k : ℕ) : (positions (t + 1)).lift.size [k] = (t + 1).choose k := by
-  show (oneFamily (List.range (t + 1))).lift.size [k] = (t + 1).choose k
-  rw [List.range_succ_eq_map, oneFamily_size, List.length_map, List.length_range]
-
 /-! ## (S4) The tower: the laws at every level -/
 
 /-- the books at every level: the window is the whole population over the level below -/

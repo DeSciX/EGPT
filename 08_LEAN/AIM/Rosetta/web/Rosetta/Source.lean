@@ -22,7 +22,7 @@ class Source (t : ℕ) : Prop
 /-- **THE MEMBERS OF THE SOURCE**: the names of `Source.Interface` that have a contract -/
 inductive Source.Member : Type
   | iidEventsTotal
-  | information
+  | binaryTreeDepth
   | primeFactorsPerClass
   | primeClassAndFactorCovariance
   | entropyInFolds
@@ -40,8 +40,8 @@ def stmt : (m : Member) → match m with
     | .onlyOneEquiv | .infoTransportIsIdentity => Prop
     | _ => ℕ → Prop
   | .iidEventsTotal => fun u => type_of% (implementation.iidEventsTotal u)
-  | .information => fun u => type_of% (implementation.information_spec u)
-      ∧ type_of% (implementation.information_ofCost u)
+  | .binaryTreeDepth => fun u => type_of% (implementation.binaryTreeDepth_spec u)
+      ∧ type_of% (implementation.binaryTreeDepth_ofCost u)
   | .primeFactorsPerClass => fun u => type_of% (implementation.primeFactorsPerClass_spec u)
       ∧ type_of% (implementation.primeFactorsPerClass_units u)
   | .primeClassAndFactorCovariance => fun u =>
@@ -59,7 +59,7 @@ theorem holds : (m : Member) → match m with
     | .onlyOneEquiv => stmt .onlyOneEquiv
     | .infoTransportIsIdentity => stmt .infoTransportIsIdentity
     | .iidEventsTotal => ∀ (u : ℕ) [Source u], stmt .iidEventsTotal u
-    | .information => ∀ (u : ℕ) [Source u], stmt .information u
+    | .binaryTreeDepth => ∀ (u : ℕ) [Source u], stmt .binaryTreeDepth u
     | .primeFactorsPerClass => ∀ (u : ℕ) [Source u], stmt .primeFactorsPerClass u
     | .primeClassAndFactorCovariance => ∀ (u : ℕ) [Source u], stmt .primeClassAndFactorCovariance u
     | .entropyInFolds => ∀ (u : ℕ) [Source u], stmt .entropyInFolds u
@@ -67,7 +67,7 @@ theorem holds : (m : Member) → match m with
     | .noShorterCode => ∀ (u : ℕ) [Source u], stmt .noShorterCode u
     | .dimensions => ∀ (u : ℕ) [Source u], stmt .dimensions u
   | .iidEventsTotal => fun u _ => implementation.iidEventsTotal u
-  | .information => fun u _ => ⟨implementation.information_spec u, implementation.information_ofCost u⟩
+  | .binaryTreeDepth => fun u _ => ⟨implementation.binaryTreeDepth_spec u, implementation.binaryTreeDepth_ofCost u⟩
   | .primeFactorsPerClass => fun u _ => ⟨implementation.primeFactorsPerClass_spec u, implementation.primeFactorsPerClass_units u⟩
   | .primeClassAndFactorCovariance => fun u _ => implementation.primeClassAndFactorCovariance (2 ^ u)
   | .entropyInFolds => fun u _ => implementation.entropyInFolds_spec u

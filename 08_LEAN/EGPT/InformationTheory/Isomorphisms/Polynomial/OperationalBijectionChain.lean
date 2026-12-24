@@ -51,7 +51,7 @@ EGPT chain to be operational. The answer, surfaced by the user: **no**.
   Vandermonde.
 
 This file walks the chain in concrete fixtures and packages the
-composition as a single function `Translation4.chain` with documentation
+composition as `denseToEntropyNat` and `denseFromEntropyNat` (namespace `Translation4`) with documentation
 that makes the structure visible.
 
 ## What this is *not*

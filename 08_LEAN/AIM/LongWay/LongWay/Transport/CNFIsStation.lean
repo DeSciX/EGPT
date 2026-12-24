@@ -12,9 +12,10 @@ public import InformationTheory.Complexity.UTM
 /-!
 # Transport of `LongWay.Complexity.CNFIsStation`
 
-The reading of the formula's tape through the UTM's time complexity. `timeComplexity_eq_length`
-(the owner) depends on `Classical.choice`, so this one line sits here; the core file states the
-tape's length (`CNFIsStation.tape_length`) free of choice.
+The reading of the formula's tape through the UTM's time complexity. `time_tape` is free of
+choice, as is its owner `timeComplexity_eq_length`, but it reads `Complexity.UTM`, which is not a
+core module, so this one line sits here; the core file states the tape's length
+(`CNFIsStation.tape_length`).
 -/
 
 @[expose] public section

@@ -352,15 +352,6 @@ theorem law_in_information {M : Type} [AddCommMonoid M] (c : ℕ+ → M)
     add m₁ m₂] at h
   exact h
 
-/-- (G4) for a cost with values in a commutative ring: `c(T) + 2 × c(2r) = c(m₁) + c(m₂) + c(W₁) + c(W₂)` -/
-theorem law_in_information_ring {R : Type} [CommRing R] (c : ℕ+ → R)
-    (add : ∀ a b, c (a * b) = c a + c b) (r m₁ m₂ W₁ W₂ T : ℕ+)
-    (hW₁ : (W₁ : ℕ) = (((2 * r : ℕ+) : ℕ) * ((2 * r : ℕ+) : ℕ)).choose m₁)
-    (hW₂ : (W₂ : ℕ) = (((2 * r : ℕ+) : ℕ) * ((2 * r : ℕ+) : ℕ)).choose m₂)
-    (hT : ((T : ℕ) : ℤ) = total (((2 * r : ℕ+) : ℕ) * ((2 * r : ℕ+) : ℕ)) m₁ m₂) :
-    c T + 2 * c (2 * r) = c m₁ + c m₂ + c W₁ + c W₂ := by
-  rw [← law_in_information c add r m₁ m₂ W₁ W₂ T hW₁ hW₂ hT]; ring
-
 /-! ## (G5) The two kinds of event: the ring shift -/
 
 /-- one step of the ring of cells: the content of cell `i + 1` comes to cell `i`, and that of

@@ -34,8 +34,7 @@ the budget of `2^t` flips with a default proof from its owner.
    `transformThingTo`), and that is the only map that respects the folds (`onlyEquivRespectingFolds`).
 5. A number is its information against its budget, and the cost is unique: `logAdds`, `logMono`,
    `logOne`, `budgetCost`, `trapping`, `costIsCount`, `sameScale`, `uniqueRate`,
-   `logOrderIsScaleOrder`; a record's mass pins its state at every level
-   (`IIDParticleSource.mass_pins_state`, in `Entropy/SourceStation.lean`).
+   `logOrderIsScaleOrder`.
 6. Every object is one number and the budget is its shortest code: `complexityIsAddress`,
    `shorterCount`, `noShorterCode`.
 7. The sparse sample (E = mc²) is read on the source's own record: `record`, `own_conservation`,
@@ -88,7 +87,7 @@ the station's owners:
 
 THE ENTROPY THEOREM IN ITS CONSTRUCTIVE FORM, AND ITS UNIQUENESS. The cost is the constructive
 logarithm of a count (`LogRatio.log`, valued in `ConstructibleLog`, whose value is a level-one
-bit stream, an `EntropyReal`), with the order and the monoid of `EntropyNumber.Order`. The class
+bit stream, an `EntropyReal`), with the order and the monoid of `LongWay.Source.Order`. The class
 carries, with default proofs from the owners (`RotaWhole`, `EntropyOrder`):
 * `logAdds`: the logarithm adds when counts multiply (conditional additivity on budgets);
 * `logMono`: a larger budget costs no less (the maximum at uniformity with the zero outcome);
@@ -307,8 +306,7 @@ class IIDParticleSource (α : Type) (t : ℕ) where
         = EntropyOrder.intSpell (EntropyOrder.bits x) t
           + 2 ^ t * (EntropyOrder.bits x (2 * (t + 1))).toNat :=
     fun x => ⟨IIDParticleSource.intSpell_lt (EntropyOrder.bits x) t, rfl⟩
-  -- 5. A NUMBER IS ITS INFORMATION AGAINST ITS BUDGET, AND THE COST IS UNIQUE (a record's mass pins
-  -- its state at every level: the method `mass_pins_state`, `Entropy/SourceStation.lean`)
+  -- 5. A NUMBER IS ITS INFORMATION AGAINST ITS BUDGET, AND THE COST IS UNIQUE
   /-- CONDITIONAL ADDITIVITY ON BUDGETS, in the constructive form: the logarithm adds when counts
   multiply -/
   logAdds : ∀ a b : ℕ+, LogRatio.log (a * b) = LogRatio.log a + LogRatio.log b :=
@@ -402,27 +400,14 @@ def IIDParticleSource.spaceOfKindAtBudget (α : Type) (t : ℕ) [IIDParticleSour
 def IIDParticleSource.entropyInFolds (α : Type) (t : ℕ) [IIDParticleSource α t] (k : NumberKind) : ℕ :=
   (IIDParticleSource.spaceOfKindAtBudget α t k).scale
 
-theorem IIDParticleSource.entropyInFolds_nat (α : Type) (t : ℕ) [IIDParticleSource α t] :
-    IIDParticleSource.entropyInFolds α t .nat = t := rfl
-theorem IIDParticleSource.entropyInFolds_int (α : Type) (t : ℕ) [IIDParticleSource α t] :
-    IIDParticleSource.entropyInFolds α t .int = t + 1 := rfl
-theorem IIDParticleSource.entropyInFolds_rat (α : Type) (t : ℕ) [IIDParticleSource α t] :
-    IIDParticleSource.entropyInFolds α t .rat = (t + 1) + (t + 1) := rfl
 theorem IIDParticleSource.entropyInFolds_real (α : Type) (t : ℕ) [IIDParticleSource α t] :
     IIDParticleSource.entropyInFolds α t .real = 2 ^ t := rfl
-theorem IIDParticleSource.entropyInFolds_complex (α : Type) (t : ℕ) [IIDParticleSource α t] :
-    IIDParticleSource.entropyInFolds α t .complex = t + 2 ^ t := rfl
 
 /-- **COMPARE THE ENTROPY**: a kind at one source's budget and a kind at another's have the same
 entropy when their scales, in folds, are the same -/
 def IIDParticleSource.hasSameEntropyAs (α : Type) (t : ℕ) [IIDParticleSource α t]
     (β : Type) (u : ℕ) [IIDParticleSource β u] (k k' : NumberKind) : Prop :=
   IIDParticleSource.entropyInFolds α t k = IIDParticleSource.entropyInFolds β u k'
-
-instance IIDParticleSource.hasSameEntropyAs_decidable (α : Type) (t : ℕ) [IIDParticleSource α t]
-    (β : Type) (u : ℕ) [IIDParticleSource β u] (k k' : NumberKind) :
-    Decidable (IIDParticleSource.hasSameEntropyAs α t β u k k') :=
-  inferInstanceAs (Decidable (_ = _))
 
 /-- **THE STRONG EQUIV**: two kinds of the same entropy are one row, cell for cell
 (`Physics.SpaceLadder.Space.sameEntropyEquiv`, the owner) -/
@@ -450,18 +435,6 @@ theorem IIDParticleSource.transformThingTo_cell (α : Type) (t : ℕ) [IIDPartic
       = ((IIDParticleSource.spaceOfKindAtBudget α t k).toSegment x).1 :=
   Physics.SpaceLadder.Space.sameEntropyEquiv_cell _ _ h x
 
-/-- the transform back is the inverse -/
-theorem IIDParticleSource.transformThingTo_back (α : Type) (t : ℕ) [IIDParticleSource α t]
-    (β : Type) (u : ℕ) [IIDParticleSource β u] (k k' : NumberKind)
-    (h : IIDParticleSource.hasSameEntropyAs α t β u k k')
-    (x : (IIDParticleSource.spaceOfKindAtBudget α t k).Carrier) :
-    IIDParticleSource.transformThingTo β u α t k' k (Eq.symm h : IIDParticleSource.entropyInFolds β u k' = IIDParticleSource.entropyInFolds α t k)
-        (IIDParticleSource.transformThingTo α t β u k k' h x) = x := by
-  apply (IIDParticleSource.spaceOfKindAtBudget α t k).toSegment.injective
-  apply Fin.ext
-  exact (IIDParticleSource.transformThingTo_cell β u α t k' k (Eq.symm h) _).trans
-    (IIDParticleSource.transformThingTo_cell α t β u k k' h x)
-
 /-- **THE STRONG EQUIV IS THE ONLY ONE THAT RESPECTS THE FOLDS**, on the source's rows
 (`Physics.SpaceLadder.Space.onlyEquivRespectingFolds`, the owner) -/
 @[nolint unusedArguments]
@@ -472,26 +445,6 @@ theorem IIDParticleSource.onlyEquivRespectingFolds (α : Type) (t : ℕ) [IIDPar
         = (e n (Physics.SpaceLadder.halveSegment n x).1, (Physics.SpaceLadder.halveSegment n x).2)) :
     ∀ n (x : Physics.SpaceLadder.Segment n), e n x = x :=
   Physics.SpaceLadder.Space.onlyEquivRespectingFolds e h
-
-/-- A SIGNED COUNT IS A COUNT ONE FOLD ON -/
-theorem IIDParticleSource.int_is_nat (α : Type) (t : ℕ) [IIDParticleSource α t]
-    (β : Type) [IIDParticleSource β (t + 1)] :
-    IIDParticleSource.hasSameEntropyAs α t β (t + 1) .int .nat := rfl
-
-/-- A RATIO IS A COUNT AT TWICE THE SIGNED COUNT'S FOLDS -/
-theorem IIDParticleSource.rat_is_nat (α : Type) (t : ℕ) [IIDParticleSource α t]
-    (β : Type) [IIDParticleSource β ((t + 1) + (t + 1))] :
-    IIDParticleSource.hasSameEntropyAs α t β ((t + 1) + (t + 1)) .rat .nat := rfl
-
-/-- A LEVEL-ONE STREAM AT THE BUDGET IS A COUNT AT THE BUDGET OF `2^(2^t)` -/
-theorem IIDParticleSource.real_is_nat (α : Type) (t : ℕ) [IIDParticleSource α t]
-    (β : Type) [IIDParticleSource β (2 ^ t)] :
-    IIDParticleSource.hasSameEntropyAs α t β (2 ^ t) .real .nat := rfl
-
-/-- THE TOP FORM AT THE BUDGET IS A COUNT AT `t + 2^t` FOLDS -/
-theorem IIDParticleSource.complex_is_nat (α : Type) (t : ℕ) [IIDParticleSource α t]
-    (β : Type) [IIDParticleSource β (t + 2 ^ t)] :
-    IIDParticleSource.hasSameEntropyAs α t β (t + 2 ^ t) .complex .nat := rfl
 
 /-- A canonical i.i.d. source of budget `2^t` that produces symmetric, sorted paths. -/
 class CanonicalIIDParticleSource (t : ℕ) extends IIDParticleSource (List Bool) t where
@@ -552,10 +505,6 @@ abstract source and carries the class's members on its own stream -/
 @[reducible] def EntropyReal.source (x : EntropyReal) (t : ℕ) : IIDParticleSource Bool t :=
   (iidParticleSourceEquivEntropyReal t).symm x
 
-/-- the stream of a level-one object's own source is the object -/
-theorem EntropyReal.source_stream (x : EntropyReal) (t n : ℕ) :
-    (x.source t).stream n = EntropyOrder.bits x n := rfl
-
 /-- A `Bool` SOURCE READS THE SHARE OF ITS OWN STREAM at its budget -/
 def IIDParticleSource.ownShare (t : ℕ) [inst : IIDParticleSource Bool t] : ℕ :=
   EntropyOrder.fracSpell inst.stream t
@@ -567,11 +516,6 @@ def IIDParticleSource.ownWhole (t : ℕ) [inst : IIDParticleSource Bool t] : ℕ
 /-- a stream's own source reads the stream's share -/
 theorem EntropyReal.source_ownShare (x : EntropyReal) (t : ℕ) :
     @IIDParticleSource.ownShare t (x.source t) = EntropyOrder.fracSpell (EntropyOrder.bits x) t :=
-  rfl
-
-/-- a stream's own source reads the stream's whole part -/
-theorem EntropyReal.source_ownWhole (x : EntropyReal) (t : ℕ) :
-    @IIDParticleSource.ownWhole t (x.source t) = EntropyOrder.intSpell (EntropyOrder.bits x) t :=
   rfl
 
 /-! ## The stream is the board
@@ -635,10 +579,5 @@ theorem unbiased_iff_pairs_max (t : ℕ) [inst : IIDParticleSource Bool t] :
     rcases Int.mul_eq_zero.1 h0 with h1 | h1 <;> exact h1
 
 end IIDParticleSource
-
-/-- a level-one stream's own record at a budget is its first `2^t` choices -/
-theorem EntropyReal.source_record (x : EntropyReal) (t : ℕ) :
-    @IIDParticleSource.record t (x.source t) = (List.range (2 ^ t)).map (EntropyOrder.bits x) :=
-  rfl
 
 end InformationTheory

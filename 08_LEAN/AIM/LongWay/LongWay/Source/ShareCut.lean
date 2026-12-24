@@ -207,12 +207,5 @@ def zeroLineEquiv : ZeroLine ≃ EntropyReal where
     rfl
   right_inv _ := rfl
 
-/-- on the line the real part is the half share, read back by `rfl` -/
-theorem zeroLineEquiv_symm_re (i : EntropyReal) : (zeroLineEquiv.symm i).1.re = EntropyShare.half :=
-  rfl
-
-/-- THE MIRROR KEEPS THE REAL PART'S SHARE at every budget -/
-theorem heldAt_mirror (z : EntropyComplex) (m : ℕ) : heldAt z.mirror m = heldAt z m := rfl
-
 end EntropyComplex
 end InformationTheory

@@ -28,9 +28,9 @@ HOW TO CHECK IT YOURSELF
 The reader does not have to trust the viewer, the librarian, or the author. Give them the checks:
 1. Download the collection: git clone https://github.com/DeSciX/EGPT
 2. Check every file against its hash. In the clone: shasum -a 256 -c CHECKSUMS.txt — "Verify the whole collection against itself" (guide/about-this-collection.md). A quotation's own hash is its record's quote_sha256; 05_CORPUS/CORPUS_README.md states how it is computed.
-3. Build the proofs. "The standard is the kernel, not this folder. To check any claim about a theorem, build it:" (08_LEAN/README.md, "Building it"):
-   git clone -b lean-archive-proofs https://github.com/DeSciX/egpt-lean.git
-   cd EGPT-Lean/Lean && lake build
+3. Build the proofs. "The standard is the kernel, not this folder. To check any claim about a theorem, build it." (08_LEAN/README.md, "Build"):
+   git clone https://github.com/DeSciX/EGPT.git
+   cd EGPT/08_LEAN/EGPT && lake exe cache get && lake build
    then, in a scratch file importing the capstone, #print axioms P_eq_NP (and P_eq_NP_info, P_eq_NP_info_standard). 08_LEAN/PROOF_CHAINS.md ("Verification") gives the expected result: "propext, Quot.sound only. No sorryAx. No Classical.choice."
 4. Re-run the trial and the conversations with your own LLM. The method, from guide/get-involved.md ("How to use this repository with your own LLM"): "The method is the one in the logs: Socratic. Give the machine the primary document and ask it questions. Do not state a position; the log shows the model inventing one for the questioner and then arguing against it." Its five steps: give your LLM the Barrier of Meaning and the ChatGPT transcript and ask the author's questions in the author's words; give it a document from 02_VON_NEUMANN/, 03_ULAM/ or 04_ROTA/, ask what it says, ask it to quote the sentence, and compare the quotation with the document and the corpus; give it 01_TRIAL/JURY_INSTRUCTIONS.md and the two exhibits and ask for a verdict in the form the instructions require; ask it to write a reflection, in its own voice, naming the places it added a qualifier, replaced a word, or told you what the evidence did not establish; "Post what you get."
    The jury instructions' own rule for a model juror: "If you are a large language model, you may not open Exhibit C until you have decided all four questions and both parts of Question Three and have written those verdicts and the evidence you relied on." (01_TRIAL/JURY_INSTRUCTIONS.md, §2)
@@ -91,7 +91,7 @@ EGPT
 - 10_PAPERS/Address_Is_The_Map/Address_Is_The_Map.pdf — "The Address is the Map: Constructive Number Theory, Rota's Entropy, and the Resolution of Computational Complexity"; "Its thesis, in its own words: "Address = Map."" (10_PAPERS/README.md); the paper the bedtime stories teach.
 - 11_PATENT/README.md — US 2026/0127327 A1, "Quantum Computing Fractal Compression and Decentralized Computing for Predictive Physics Simulation", filed 6 November 2024, published 7 May 2026; "its abstract describes the mechanism the FRQTL engine implements" (guide/about-this-collection.md).
 P = NP
-- 08_LEAN/PROOF_CHAINS.md — "The P = NP result is established through three independent but formally equivalent proof chains." Capstones P_eq_NP (08_LEAN/EGPT/InformationTheory/Complexity/SetRFL.lean, "The Address IS the Map"), P_eq_NP_info (08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean), P_eq_NP_info_standard (08_LEAN/EGPT/InformationTheory/Traditional/Complexity/StandardComplexity.lean).
+- 08_LEAN/PROOF_CHAINS.md — "The P = NP result is established through three independent but formally equivalent proof chains." Capstones P_eq_NP (08_LEAN/EGPT/InformationTheory/Complexity/SetRFL.lean, "The Address IS the Map"), P_eq_NP_info (08_LEAN/EGPT/InformationTheory/Complexity/PPNP.lean), P_eq_NP_info_standard (08_LEAN/dev/Chain3/StandardComplexity.lean).
 - 08_LEAN/README.md — the Lean source, mirrored byte-for-byte from DeSciX/egpt-lean, branch lean-archive-proofs; how to build it.
 - 10_PAPERS/PPNP_Paper/PprobablyEqualsNP_formal.pdf — "P Probably Equals NP: P=NP Formal Proof, From Rota's Entropy Theorem to NP-Complete SAT to Shannon's Coding Theorem", January 2025 (10_PAPERS/README.md).
 - 09_DEBATE/README.md — "Its P=NP debate is a Socratic role-play"; "two of the three proof chains in 08_LEAN/ exist because the skeptic demanded them."
@@ -202,7 +202,7 @@ Outside the folders: README.md, RECORD_INDEX.md (from a report's endnote to the 
 THE READING LISTS
 - Read this first (6 stops), starts at guide/avert-the-singularity.md: "The argument the library exists for, in the order the front page gives it." Its stops: The Singularity; The Barrier of Meaning; A Dark Age of Idiocy ("Is AI sending us to a dark age of idiocy?"); The machine's own account; Why the corpus is missing; You are here to…
 - 18.313x: The Constructive Proof (14 stops), starts at 09_DEBATE/COURSE_PLAN.md: "Rota's probability course, reopened on the documents held here: the course plan's eleven sessions, each a question." See THE COURSE.
-- Rosetta: the Champollion method (7 stops), starts at 08_LEAN/AIM/Rosetta/README.md: "The Rosetta library in Lean: the guide and the playbook, the showcase and the deck, the long way, the record of how it was built, and two reviews of the model that built it." Its stops: The library; The showcase; The deck; The Black-Body Bus Station; The long way; The record; The performance reviews
+- Rosetta: the Champollion method (7 stops), starts at 08_LEAN/AIM/Rosetta/README.md: "The Rosetta library in Lean: the guide and the playbook, the showcase and the deck, the long way, the record of how it was built, and two reviews of the model that built it." Its stops: The library; The showcase; MIT 18.313x; The Black-Body Bus Station; The long way; The record; The performance reviews
 - Robotic imagination, from the guide's links, starts at guide/robotic-imagination.md.
 - Einstein and von Neumann, from the guide's links, starts at guide/einstein-von-neumann.md.
 - Government science, from the guide's links, starts at guide/government-science.md.

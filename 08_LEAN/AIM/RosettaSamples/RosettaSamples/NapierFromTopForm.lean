@@ -6,19 +6,22 @@ import Rosetta
 WHAT THIS SAMPLE SHOWS: a law declared by its constructions (`Lean/AIM/Rosetta/GUIDE.md`, "A law
 whose objects are the budget folded") that starts at the top form, the object of the kind
 `.complex` (`Rosetta.Obj.ofKind`), with its count and its stream. By the steps of the playbook
-(`Lean/AIM/Rosetta/PLAYBOOK.md`, "Form the stone; write no other code"): step 1, one budget (a text
-`topForm.say f` and an object `(built.obj w).space f` are read at one budget of `f` folds; on
-the stone `FromTopForm C t`, `f` is `C * t`); step 2, the words are the law's own (`Word`), each
-with its object (`built`); step 3, every word produced. To write your own: copy this file and
-change the words, their objects and the script.
+(`Lean/AIM/Rosetta/PLAYBOOK.md`, "Form the stone; write no other code"): step 1, one budget: the
+law is a `Built`, tied to the budget by the constructor's own field
+(`Lean/AIM/Rosetta/Rosetta/Built.lean::Built.budgetIsBudget`: the object of the budget's word,
+`built.obj .count`, is `Rosetta.Obj.budget`, by the field's default `rfl`). This file states
+nothing at `C * t` and reads no member of the source: the class `FromTopForm C t` names the budget
+and `stone` is its one object; step 2, the words are the law's own (`Word`), each with its object
+(`built`); step 3, every word produced. To write your own: copy this file and change the words,
+their objects and the script.
 
 THE WORDS, set down first.
 
 | Word | The script's symbol (`topForm`) | The object (`built`) |
 |---|---|---|
-| `top` | `q` | the top form: the object of the kind `.complex` |
 | `count` | `m` | the count: the object of the kind `.nat` |
 | `stream` | `w` | the stream: the object of the kind `.real` |
+| `top` | `q` | the top form: the object of the kind `.complex` |
 
 THE FORMS are produced (`Rosetta.Built.forms`, read at `built`).
 THE SCRIPT is `topForm`; its three symbols are this sample's own choice. Its class is
@@ -36,7 +39,7 @@ inductive Word : Type
 /-- **THE LAW, BY ITS CONSTRUCTIONS**: the top form and its two parts, each the object of its
 kind of number -/
 def built : Built Word where
-  words := [.top, .count, .stream]
+  words := [.count, .stream, .top]
   budgetWord := .count
   obj
     | .top => .ofKind .complex

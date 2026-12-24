@@ -211,8 +211,6 @@ theorem pow_succ (a : PNat) (k : Nat) : a ^ (k + 1) = a ^ k * a := rfl
 
 end PNat
 
-instance : One PNat := ⟨⟨1, Nat.one_pos⟩⟩
-
 /-! ## The multichoose and its row -/
 
 /-- the number of ways to put `k` units that cannot be told apart into `n` boxes -/

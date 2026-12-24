@@ -22,12 +22,12 @@ It stops the run, by the clause named, when:
   the equation of Mathlib's count (`Nat.card`) of the cells of the row of the stone's folds with
   the total there, the left side of the source's contract `iidEventsTotal` at the stone's folds.
   The stone's folds are written once, before the clause;
-* INFORMATION: the field `information` of the structure, read the same way, is not, for one
+* BINARY TREE DEPTH: the field `binaryTreeDepth` of the structure, read the same way, is not, for one
   variable `s` and no hypothesis, an equation whose left side holds the cast of that count and
-  whose right side is the cast of the source's `information` at the stone's total times the left
+  whose right side is the cast of the source's `binaryTreeDepth` at the stone's total times the left
   side with `2` in the place of the cast count. No statement is typed in the clause: the two
   sides are read from the structure's declaration, the count is the clause TOTAL's, and the
-  multiplier is read off the source's contract `information_ofCost` at the stone's folds (the
+  multiplier is read off the source's contract `binaryTreeDepth_ofCost` at the stone's folds (the
   left factor of the whole multiple on its right side);
 * ROOT: the root's statement is not the structure at every budget `t : ℕ` and nothing else (a
   hypothesis in front of it, or the structure at one budget, stops the run).
@@ -36,7 +36,7 @@ It REPORTS, and does not judge: whether an object of Mathlib's zeta function (`r
 proof reached, and which members of the source (the constructors of `Rosetta.Source.Member`) the
 walk does not meet by name. `tools/acceptance.sh` runs it on the tie, runs each control, and runs
 the same check on the negative controls of its clauses; the controls of TOTAL (a hypothesis),
-INFORMATION (a hypothesis), PARAMETER and ROOT each have a twin that must be accepted. -/
+BINARY TREE DEPTH (a hypothesis), PARAMETER and ROOT each have a twin that must be accepted. -/
 open Lean Elab Command
 
 def acceptCountAndLogTie (root : Name) (struct : Name := `RosettaBridge.CountAndLogAligned) :
@@ -115,11 +115,11 @@ def acceptCountAndLogTie (root : Name) (struct : Name := `RosettaBridge.CountAnd
   let must := [`RosettaSamples.WholeNumberRH.riemannZetaStone,
     `RosettaSamples.WholeNumberRH.riemannHypothesisWN_proved, `Rosetta.RosettaStone.holds,
     `Rosetta.Source.Member.infoTransportIsIdentity, `Rosetta.Source.Member.iidEventsTotal,
-    `Rosetta.Source.Member.information]
+    `Rosetta.Source.Member.binaryTreeDepth]
   let missing := must.filter (!all.contains ·)
   unless missing.isEmpty do throwError "acceptance REACH: the tie does not reach {missing}"
   let fields := if isStructure env struct then getStructureFields env struct else #[]
-  for f in [`cell, `iidEventsTotal, `information, `wholeNumberRH] do
+  for f in [`cell, `iidEventsTotal, `binaryTreeDepth, `wholeNumberRH] do
     unless fields.contains f do throwError "acceptance FIELD: {struct} has no field {f}"
   -- PARAMETER: the structure's one argument is the budget
   let some (.inductInfo si) := env.find? struct | throwError "acceptance PARAMETER: {struct} is not a structure"
@@ -147,15 +147,15 @@ def acceptCountAndLogTie (root : Name) (struct : Name := `RosettaBridge.CountAnd
       Meta.withReducible <| Meta.isDefEq b (← Meta.mkEq count theTotal)
   unless atStone do
     throwError "acceptance TOTAL: the field iidEventsTotal of {struct} is not Mathlib's count of the cells of the row of the stone's folds set equal to the total there"
-  -- INFORMATION: the statement of the field `information`, at the stone's folds
-  let some infoField := env.find? (struct ++ `information)
-    | throwError "acceptance FIELD: {struct} has no field information"
-  let infoAtStone ← liftTermElabM do
-    Meta.forallBoundedTelescope infoField.type (some (si.numParams + 1)) fun xs b => do
+  -- BINARY TREE DEPTH: the statement of the field `binaryTreeDepth`, at the stone's folds
+  let some depthField := env.find? (struct ++ `binaryTreeDepth)
+    | throwError "acceptance FIELD: {struct} has no field binaryTreeDepth"
+  let depthAtStone ← liftTermElabM do
+    Meta.forallBoundedTelescope depthField.type (some (si.numParams + 1)) fun xs b => do
       if xs.size == 0 then return false
       let n ← foldsAt xs[0]!
-      -- the multiplier, read off the contract `information_ofCost` at the stone's folds
-      let contract ← Meta.inferType (mkApp2 (mkConst ``Rosetta.Source.Interface.information_ofCost)
+      -- the multiplier, read off the contract `binaryTreeDepth_ofCost` at the stone's folds
+      let contract ← Meta.inferType (mkApp2 (mkConst ``Rosetta.Source.Interface.binaryTreeDepth_ofCost)
         (mkConst ``Rosetta.Source.implementation) n)
       let multiplier? ← Meta.forallTelescope contract fun _ c => do
         let some (_, _, r) := c.eq? | return none
@@ -173,8 +173,8 @@ def acceptCountAndLogTie (root : Name) (struct : Name := `RosettaBridge.CountAnd
         let ofOneFlip := price.instantiate1 (← Meta.mkNumeral ty 2)
         let expected ← Meta.mkMul (← Meta.mkAppOptM ``Nat.cast #[ty, none, multiplier]) ofOneFlip
         Meta.withReducible <| Meta.isDefEq rhs expected
-  unless infoAtStone do
-    throwError "acceptance INFORMATION: the field information of {struct} is not the price of Mathlib's count of the cells set equal to the source's information at the stone's total times the price of one flip"
+  unless depthAtStone do
+    throwError "acceptance BINARY TREE DEPTH: the field binaryTreeDepth of {struct} is not the price of Mathlib's count of the cells set equal to the source's binaryTreeDepth at the stone's total times the price of one flip"
   -- ROOT: the root's statement is the structure at every budget
   let some rootInfo := env.find? root | throwError "acceptance: {root} is missing"
   let atEveryBudget ← liftTermElabM <| Meta.forallTelescope rootInfo.type fun xs b => do
@@ -190,6 +190,6 @@ def acceptCountAndLogTie (root : Name) (struct : Name := `RosettaBridge.CountAnd
   let fn : String := if zeta.isEmpty
     then "NO object of Mathlib's zeta function (riemannZeta, completedRiemannZeta, a constant under HurwitzZeta or LSeries) is named by a statement or a proof reached"
     else s!"an object of Mathlib's zeta function OCCURS in a statement or a proof reached: {zeta}"
-  logInfo m!"ACCEPTED {root}: {seen.size} bridge declarations reached, none on sorryAx. No statement reached names {noStmt}. No proof reached uses those or the two lemmas {tsumLemmas}. Statements reached name {mustStmt}; the walk reaches {must}. The fields of {struct}: {fields}; its one argument is the budget; its fields iidEventsTotal and information are equations at the stone's folds with no hypothesis in front, the second with the source's information as its multiplier; the statement of {root} is {struct} at every budget. REPORTED: {fn}; members of the source the walk does not meet by name: {notDrawn}"
+  logInfo m!"ACCEPTED {root}: {seen.size} bridge declarations reached, none on sorryAx. No statement reached names {noStmt}. No proof reached uses those or the two lemmas {tsumLemmas}. Statements reached name {mustStmt}; the walk reaches {must}. The fields of {struct}: {fields}; its one argument is the budget; its fields iidEventsTotal and binaryTreeDepth are equations at the stone's folds with no hypothesis in front, the second with the source's binaryTreeDepth as its multiplier; the statement of {root} is {struct} at every budget. REPORTED: {fn}; members of the source the walk does not meet by name: {notDrawn}"
 
 run_cmd acceptCountAndLogTie `RosettaBridge.countAndLogTie

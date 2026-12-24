@@ -53,7 +53,7 @@ clause() {
     sed -e '1d' -e "s/^run_cmd acceptCountAndLogTie .*/run_cmd acceptCountAndLogTie \`$3 \`$4/" "$HERE/acceptance.lean"
   } > $G/clause_$1.lean
   lake -d $D env lean $G/clause_$1.lean > $G/clause_$1.out.txt 2>&1; rc=$?
-  echo "clause $1 exit $rc (must not be 0): $(grep -m1 'acceptance [A-Z]*:' $G/clause_$1.out.txt | cut -c1-230)"
+  echo "clause $1 exit $rc (must not be 0): $(grep -m1 'acceptance [A-Z ]*:' $G/clause_$1.out.txt | cut -c1-230)"
   [ $rc -ne 0 ] || fail=1
   grep -q "$2" $G/clause_$1.out.txt || { echo "  FAIL: not refused by the clause $2"; fail=1; }
   notimeout $G/clause_$1.out.txt
@@ -88,7 +88,7 @@ X
 clause field_own 'acceptance FIELD: RosettaBridge.TermsTie has no field cell' RosettaBridge.termsTie RosettaBridge.TermsTie <<'X'
 structure RosettaBridge.TermsTie (t : ℕ) : Prop where
   iidEventsTotal : RosettaBridge.CountAndLogAligned t
-  information : True
+  binaryTreeDepth : True
 theorem RosettaBridge.termsTie (t : ℕ) : RosettaBridge.TermsTie t :=
   ⟨RosettaBridge.countAndLogTie t, trivial⟩
 X
@@ -100,20 +100,20 @@ structure RosettaBridge.WrongAligned (t : ℕ) : Prop where
   iidEventsTotal :
     Nat.card (Rosetta.Segment (1 * ((Rosetta.Obj.ofKind .complex).space t).scale + 1))
       = (Rosetta.ShortestCode.allAddr (1 * ((Rosetta.Obj.ofKind .complex).space t).scale + 1)).length
-  information : type_of% (RosettaBridge.countAndLogTie t).information
+  binaryTreeDepth : type_of% (RosettaBridge.countAndLogTie t).binaryTreeDepth
   wholeNumberRH : type_of% (RosettaBridge.countAndLogTie t).wholeNumberRH
 theorem RosettaBridge.wrongTie (t : ℕ) : RosettaBridge.WrongAligned t :=
   ⟨(RosettaBridge.countAndLogTie t).cell,
    by rw [Rosetta.Source.implementation.iidEventsTotal]; exact Nat.card_fin _,
-   (RosettaBridge.countAndLogTie t).information, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
+   (RosettaBridge.countAndLogTie t).binaryTreeDepth, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
-# the INFORMATION clause: the tie's four field names, with `information` written with the stone's
-# folds as its multiplier in the place of the source's `information` at the stone's total
-clause information 'acceptance INFORMATION: the field information of RosettaBridge.FoldsAligned is not' RosettaBridge.foldsTie RosettaBridge.FoldsAligned <<'X'
+# the BINARY TREE DEPTH clause: the tie's four field names, with `binaryTreeDepth` written with the stone's
+# folds as its multiplier in the place of the source's `binaryTreeDepth` at the stone's total
+clause binary_tree_depth 'acceptance BINARY TREE DEPTH: the field binaryTreeDepth of RosettaBridge.FoldsAligned is not' RosettaBridge.foldsTie RosettaBridge.FoldsAligned <<'X'
 structure RosettaBridge.FoldsAligned (t : ℕ) : Prop where
   cell : type_of% (RosettaBridge.countAndLogTie t).cell
   iidEventsTotal : type_of% (RosettaBridge.countAndLogTie t).iidEventsTotal
-  information : ∀ s : ℂ,
+  binaryTreeDepth : ∀ s : ℂ,
     s * Complex.log
         ((Nat.card (Rosetta.Segment (1 * ((Rosetta.Obj.ofKind .complex).space t).scale)) : ℕ) : ℂ)
       = ((1 * ((Rosetta.Obj.ofKind .complex).space t).scale : ℕ) : ℂ) * (s * Complex.log 2)
@@ -121,8 +121,8 @@ structure RosettaBridge.FoldsAligned (t : ℕ) : Prop where
 theorem RosettaBridge.foldsTie (t : ℕ) : RosettaBridge.FoldsAligned t :=
   ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal,
    fun s => by
-     have h := (RosettaBridge.countAndLogTie t).information s
-     rw [Rosetta.Source.implementation.information_spec] at h; exact h,
+     have h := (RosettaBridge.countAndLogTie t).binaryTreeDepth s
+     rw [Rosetta.Source.implementation.binaryTreeDepth_spec] at h; exact h,
    (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
 # the twin of a clause's control: $1 name, $2 the root, $3 the structure; declarations on stdin.
@@ -144,38 +144,38 @@ structure RosettaBridge.VacuousAligned (t : ℕ) : Prop where
   iidEventsTotal : False →
     Nat.card (Rosetta.Segment (1 * ((Rosetta.Obj.ofKind .complex).space t).scale))
       = (Rosetta.ShortestCode.allAddr (1 * ((Rosetta.Obj.ofKind .complex).space t).scale)).length
-  information : type_of% (RosettaBridge.countAndLogTie t).information
+  binaryTreeDepth : type_of% (RosettaBridge.countAndLogTie t).binaryTreeDepth
   wholeNumberRH : type_of% (RosettaBridge.countAndLogTie t).wholeNumberRH
 theorem RosettaBridge.vacuousTie (t : ℕ) : RosettaBridge.VacuousAligned t :=
-  ⟨(RosettaBridge.countAndLogTie t).cell, fun h => h.elim, (RosettaBridge.countAndLogTie t).information, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
+  ⟨(RosettaBridge.countAndLogTie t).cell, fun h => h.elim, (RosettaBridge.countAndLogTie t).binaryTreeDepth, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
 twin total_hypothesis RosettaBridge.plainTie RosettaBridge.PlainAligned <<'X'
 structure RosettaBridge.PlainAligned (t : ℕ) : Prop where
   cell : type_of% (RosettaBridge.countAndLogTie t).cell
   iidEventsTotal : type_of% (RosettaBridge.countAndLogTie t).iidEventsTotal
-  information : type_of% (RosettaBridge.countAndLogTie t).information
+  binaryTreeDepth : type_of% (RosettaBridge.countAndLogTie t).binaryTreeDepth
   wholeNumberRH : type_of% (RosettaBridge.countAndLogTie t).wholeNumberRH
 theorem RosettaBridge.plainTie (t : ℕ) : RosettaBridge.PlainAligned t :=
-  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).information, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
+  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).binaryTreeDepth, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
-# INFORMATION again: the field `information` under the hypothesis `False`; the same twin
-clause information_hypothesis 'acceptance INFORMATION: the field information of RosettaBridge.VacuousInfoAligned is not' RosettaBridge.vacuousInfoTie RosettaBridge.VacuousInfoAligned <<'X'
-structure RosettaBridge.VacuousInfoAligned (t : ℕ) : Prop where
+# BINARY TREE DEPTH again: the field `binaryTreeDepth` under the hypothesis `False`; the same twin
+clause binary_tree_depth_hypothesis 'acceptance BINARY TREE DEPTH: the field binaryTreeDepth of RosettaBridge.VacuousDepthAligned is not' RosettaBridge.vacuousDepthTie RosettaBridge.VacuousDepthAligned <<'X'
+structure RosettaBridge.VacuousDepthAligned (t : ℕ) : Prop where
   cell : type_of% (RosettaBridge.countAndLogTie t).cell
   iidEventsTotal : type_of% (RosettaBridge.countAndLogTie t).iidEventsTotal
-  information : False → type_of% (RosettaBridge.countAndLogTie t).information
+  binaryTreeDepth : False → type_of% (RosettaBridge.countAndLogTie t).binaryTreeDepth
   wholeNumberRH : type_of% (RosettaBridge.countAndLogTie t).wholeNumberRH
-theorem RosettaBridge.vacuousInfoTie (t : ℕ) : RosettaBridge.VacuousInfoAligned t :=
+theorem RosettaBridge.vacuousDepthTie (t : ℕ) : RosettaBridge.VacuousDepthAligned t :=
   ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, fun h => h.elim, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
-twin information_hypothesis RosettaBridge.plainTie RosettaBridge.PlainAligned <<'X'
+twin binary_tree_depth_hypothesis RosettaBridge.plainTie RosettaBridge.PlainAligned <<'X'
 structure RosettaBridge.PlainAligned (t : ℕ) : Prop where
   cell : type_of% (RosettaBridge.countAndLogTie t).cell
   iidEventsTotal : type_of% (RosettaBridge.countAndLogTie t).iidEventsTotal
-  information : type_of% (RosettaBridge.countAndLogTie t).information
+  binaryTreeDepth : type_of% (RosettaBridge.countAndLogTie t).binaryTreeDepth
   wholeNumberRH : type_of% (RosettaBridge.countAndLogTie t).wholeNumberRH
 theorem RosettaBridge.plainTie (t : ℕ) : RosettaBridge.PlainAligned t :=
-  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).information, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
+  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).binaryTreeDepth, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
 # the PARAMETER clause: the tie's four fields in a structure that takes a range of budgets as a
 # second argument; the same twin
@@ -183,19 +183,19 @@ clause parameter 'acceptance PARAMETER: RosettaBridge.RangeAligned takes an argu
 structure RosettaBridge.RangeAligned (t : ℕ) (h : 3 < t) : Prop where
   cell : type_of% (RosettaBridge.countAndLogTie t).cell
   iidEventsTotal : type_of% (RosettaBridge.countAndLogTie t).iidEventsTotal
-  information : type_of% (RosettaBridge.countAndLogTie t).information
+  binaryTreeDepth : type_of% (RosettaBridge.countAndLogTie t).binaryTreeDepth
   wholeNumberRH : type_of% (RosettaBridge.countAndLogTie t).wholeNumberRH
 theorem RosettaBridge.rangeTie (t : ℕ) (h : 3 < t) : RosettaBridge.RangeAligned t h :=
-  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).information, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
+  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).binaryTreeDepth, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
 twin parameter RosettaBridge.plainTie RosettaBridge.PlainAligned <<'X'
 structure RosettaBridge.PlainAligned (t : ℕ) : Prop where
   cell : type_of% (RosettaBridge.countAndLogTie t).cell
   iidEventsTotal : type_of% (RosettaBridge.countAndLogTie t).iidEventsTotal
-  information : type_of% (RosettaBridge.countAndLogTie t).information
+  binaryTreeDepth : type_of% (RosettaBridge.countAndLogTie t).binaryTreeDepth
   wholeNumberRH : type_of% (RosettaBridge.countAndLogTie t).wholeNumberRH
 theorem RosettaBridge.plainTie (t : ℕ) : RosettaBridge.PlainAligned t :=
-  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).information, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
+  ⟨(RosettaBridge.countAndLogTie t).cell, (RosettaBridge.countAndLogTie t).iidEventsTotal, (RosettaBridge.countAndLogTie t).binaryTreeDepth, (RosettaBridge.countAndLogTie t).wholeNumberRH⟩
 X
 # the ROOT clause: the tie stated at the one budget `0`; then the tie under a hypothesis on the
 # budget. The twin of both: the tie at every budget, under another name

@@ -6,7 +6,6 @@
 
 module
 
-public import LongWay.Source.SourceStation
 public import LongWay.Source.RateStream
 
 /-!

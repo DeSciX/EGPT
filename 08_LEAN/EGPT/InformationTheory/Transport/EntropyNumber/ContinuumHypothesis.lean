@@ -14,6 +14,15 @@ public import InformationTheory.Transport.EntropyNumber.Hierarchy
 
 This file holds the readings of `InformationTheory.EntropyNumber.ContinuumHypothesis` in Mathlib's cardinals: the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+* `cardinality_is_beth` -- every type at level `n` has cardinality exactly `beth n`.
+* `abadirContinuumHypothesis` -- there is no type with cardinality
+  strictly between `beth 0` and `beth 1`.
+* `generalizedContinuumHypothesis` -- no gap between any consecutive beth levels.
+* `all_infinities_indexed_by_Nat` -- every infinite cardinality in the hierarchy is some `beth n`.
+* `AbadirCompletenessTheorem` -- every constructible type has cardinality `beth n` for some `n`.
 -/
 
 @[expose] public section
@@ -302,7 +311,11 @@ private lemma exists_max_level {N : ℕ} (hN_pos : 0 < N) (F : Fin N → Type)
     enters: `IsEntropyCondAddSigma` decomposes the information
     content of Σ-types into index entropy plus conditional entropies,
     both beth-level quantities. Cardinal absorption keeps the result
-    on the beth staircase. -/
+    on the beth staircase.
+
+    In Rosetta the proper way to do this is through the folds on the
+    abstract source, which gives the constructibility of every object at
+    every level of the constructive Beth hierarchy. -/
 theorem AbadirCompletenessTheorem :
     ∀ α : Type, TypeTheoryConstructible α →
     ∃ n : ℕ, Cardinal.mk α = Cardinal.mk (Nat_L n) := by

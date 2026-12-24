@@ -25,10 +25,10 @@ refutable (Gödel 1940, Cohen 1963). Mathlib does not assume CH.
 The information-theoretic hierarchy is **bijective with the standard
 mathematical universe**:
 
-    EntropyNat          ≃ ℕ     (equivEntropyNatToNat)
-    EntropyInt          ≃ ℤ     (equivEntropyIntToInt)
-    EntropyRat          ≃ ℚ     (equivEntropyRatToRat)
-    EntropyReal         ≃ ℝ     (equivEntropyRealToReal)
+    EntropyNat          ≃ ℕ     (`entropyNatEquivNat`)
+    EntropyInt          ≃ ℤ     (`entropyIntEquivInt`)
+    EntropyRat          ≃ ℚ     (`entropyRatEquivRat`)
+    EntropyReal         ≃ ℝ     (`entropyRealEquivReal`)
 
 These are proven type equivalences in Lean 4, not analogies. The
 hierarchy reproduces the standard number types at every level:
@@ -61,14 +61,10 @@ map* — the natural number index IS the cardinality.
 
 * `TypeTheoryConstructible` -- inductive predicate for types constructible from the hierarchy.
 
-## Main results
+## The transport side
 
-* `cardinality_is_beth` -- every type at level `n` has cardinality exactly `beth n`.
-* `abadirContinuumHypothesis` -- there is no type with cardinality
-  strictly between `beth 0` and `beth 1`.
-* `generalizedContinuumHypothesis` -- no gap between any consecutive beth levels.
-* `all_infinities_indexed_by_Nat` -- every infinite cardinality in the hierarchy is some `beth n`.
-* `AbadirCompletenessTheorem` -- every constructible type has cardinality `beth n` for some `n`.
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.EntropyNumber.ContinuumHypothesis`, which lists them. This file is free of choice.
 -/
 
 @[expose] public section

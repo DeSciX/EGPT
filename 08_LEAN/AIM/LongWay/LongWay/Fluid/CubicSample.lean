@@ -231,10 +231,6 @@ theorem δ4_ne {a b : Fin 3} (hab : a ≠ b) : δ4 a a b b = 0 := by simp [δ4, 
 theorem three_S2 (a : Fin 3) (t : ℕ) : 3 * m2 a a t = t * count t := by
   rw [m2_closed, δ_self]; ring
 
-/-- the drifts on two different axes do not vary together -/
-theorem m2_ne {a b : Fin 3} (hab : a ≠ b) (t : ℕ) : m2 a b t = 0 := by
-  apply cancel3; rw [m2_closed, δ_ne hab]; ring
-
 /-- `9·S22 = t·(t−1)·N` on every pair of different axes. -/
 theorem nine_S22 {a b : Fin 3} (hab : a ≠ b) (t : ℕ) :
     9 * m4 a a b b t = (t : ℤ) * ((t : ℤ) - 1) * count t := by
@@ -441,9 +437,6 @@ theorem stress_sample (a b : Fin 3) (t : ℕ) :
         + count t * m2 a b t := by
   rw [Stress.stress_flatten_equal a b (t : ℤ) (sample t)
     (fun u hu => by rw [length_sample t u hu]), cov_drift]
-
-/-- A fixture beside the general statements: at two ticks, `S2 = 24`, `S22 = 8`, `S4 = 48`. -/
-theorem fixture_two : S2 2 = 24 ∧ S22 2 = 8 ∧ S4 2 = 48 := by decide
 
 end CubicSample
 end Physics

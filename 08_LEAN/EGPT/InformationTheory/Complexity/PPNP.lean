@@ -52,21 +52,25 @@ public import InformationTheory.Complexity.SetRFL
    encoding — divisibility is readable during the walk
    (`evalLiteral_true_iff_literalSharesFactor`).
 
+## What the compiled proof uses
+
+`P_eq_NP_info` is proved by the two directions of
+`walk_construction_iff_verifier_exists`, applied to each `input_ccnf`. This file imports only
+`InformationTheory.Complexity.SetRFL`; the prime-coded reading of step 5 (`Decomposition.lean`,
+`evalLiteral_true_iff_literalSharesFactor`), `timeComplexity_eq_length` (UTM.lean) and
+`IsEntropyCondAddSigma` are not imported here and are not in the capstone's dependency closure.
+
 ## Main definitions
 
 * `cnfInformationContent` -- the information content of a CNF, defined as `|cnf| * k`.
 * `cnfAsProgram` -- a CNF formula viewed as a `ComputerProgram`.
 * `walkConstructionProgram` -- the walk record encoded as a `ComputerProgram`.
-* `L_SAT_Info` -- the language of satisfiable canonical CNFs (information-theoretic form).
 * `P` / `NP` -- complexity classes defined via polynomial-time decidability and verification.
 
 ## Main results
 
 * `information_content_le_nSquared` -- the CNF information content is at most `n^2`.
-* `walk_time_eq_information` -- walk time complexity equals information content.
-* `complete_information_extraction` -- the walk extracts complete information from the CNF.
 * `P_eq_NP_info` -- the complexity classes P and NP are identical.
-* `three_layer_meets_proof_chain` -- the full integration theorem connecting all layers.
 
 ## The Collapse of Reading and Processing
 
@@ -75,13 +79,18 @@ computational complexity: reading n bits takes O(n) time, but
 computing a function of those bits can take O(2^n) time. This framework's
 position is that this distinction is an artifact of redundant
 encoding. In a maximally compressed space (EntropyNat, where every
-bit is information by `PathCompress_AllTrue`), there is no noise to
+bit is information: by its definition every entry of the list is `true`), there is no noise to
 separate. Extraction IS computation. This is what RECT formalizes:
 program complexity = information content.
 
 The `ReadHead` model in UTM.lean makes this concrete: the tape is
 read sequentially, one bit per step, no loops, no revisits, no free
 jumps. The cost of reading IS the cost of deciding.
+
+## The transport side
+
+The declarations that read this file in Mathlib's types and depend on `Classical.choice` are in
+`InformationTheory.Transport.Complexity.PPNP`, which lists them. This file is free of choice.
 -/
 
 @[expose] public section
@@ -109,7 +118,6 @@ set_option linter.unusedDecidableInType false
 namespace InformationTheory
 
 open InformationTheory InformationTheory.EntropyNat
-open InformationTheory.Complexity
 
 /-!
 ### Section 1: Information Content
@@ -238,9 +246,8 @@ theorem walk_residual_clause_count_zero {k : ℕ}
 **Satisfiability is computably checkable.**
 
 `evalCNF` returns `Bool` — checking any single candidate is a
-computable operation. `computeTableau?` (in Tableau.lean) is the
-fully computable version of the walk: it takes a candidate and
-returns `some tableau` if valid, `none` otherwise, with no
+computable operation. `walkCNFPaths` (in Tableau.lean) builds the
+walk record from a satisfying assignment, computably and with no
 classical logic.
 
 In this framework, the total cost of checking is realized at
@@ -254,51 +261,6 @@ theorem evalCNF_is_computable {k : ℕ}
     evalCNF cnf candidate = true ∨
       evalCNF cnf candidate = false := by
   cases evalCNF cnf candidate <;> simp
-
-/--
-**After the walk visits every clause, the remaining unprocessed
-clauses are empty, and the walk record completely determines the
-CNF's evaluation.**
-
-This theorem connects the walk's exhaustiveness (component 1) to
-the entropy argument (component 4). The walk produces one witness
-path per clause (by `walk_visits_every_clause`). The concatenation
-of processed walk paths reconstructs the full walk record. The
-remaining unprocessed domain after the walk is the empty list —
-corresponding to `IsEntropyZeroOnEmpty` (`H(∅) = 0`): no clauses
-remain, so no conditional entropy remains.
-
-The walk record (a `SatisfyingTableau`) carries:
-- `cnf`: the original CNF (unchanged — `IsEntropyZeroInvariant`
-  ensures no phantom clauses were added)
-- `assignment`: the satisfying assignment
-- `walk_paths`: one path per clause (the extracted information)
-- `h_valid`: a PROOF that the assignment satisfies the CNF
-
-The `h_valid` field is the formal expression of "zero remaining
-entropy implies the answer is determined": after the walk, the
-validity is not merely computable — it is PROVEN. No additional
-computation is needed.
--/
-theorem walk_exhausts_cnf_entropy {k : ℕ}
-    (cnf : SyntacticCNF k)
-    (sat_assignment : { v : Vector Bool k //
-      evalCNF cnf v = true }) :
-    let tableau := walkCNFPaths cnf sat_assignment
-    -- The walk record covers every clause (exhaustive — empty
-    -- domain remains)
-    tableau.walk_paths.length = cnf.length ∧
-    -- The walk record's CNF matches the input (no phantom
-    -- extensions)
-    tableau.cnf = cnf ∧
-    -- The walk record carries a validity PROOF (zero remaining
-    -- entropy)
-    tableau.h_valid = sat_assignment.property ∧
-    -- The extraction cost equals the information content
-    tableau.complexity ≤ cnfInformationContent cnf := by
-  refine ⟨walk_visits_every_clause cnf sat_assignment, rfl, rfl,
-    walk_bounded_by_information_content cnf sat_assignment⟩
-
 
 /-!
 ### Section 6: The Bridge Theorem
@@ -459,17 +421,12 @@ theorem walk_construction_iff_verifier_exists {k : ℕ}
 
 -- `#print axioms walk_construction_iff_verifier_exists` is disabled here because
 -- `#print` commands are not permitted inside `module`-mode files. Run it from a
--- non-module scratch file (or via `lean --print-axioms`) to verify the closure
--- against `{propext, Classical.choice, Quot.sound}`.
+-- non-module scratch file (or via `lean --print-axioms`) to verify the closure;
+-- it prints `[propext, Quot.sound]`.
 
 /-!
 ### Section 7: The Complexity Classes
 -/
-
-/-- The language of satisfiable canonical CNFs with `k` variables. -/
-def L_SAT_Info (k : ℕ) : Set (CanonicalCNF k) :=
-  { ccnf |
-    (AllSatisfyingAssignments ccnf.val).Nonempty }
 
 /--
 **P**: membership iff the walk construction from some satisfying
@@ -507,46 +464,6 @@ def NP : Set (Π k, Set (CanonicalCNF k)) :=
             (ofNat
               (encodeCNF input_ccnf.val).length))
 }
-
-/-!
-### Section 8: SAT Membership
--/
-
-/-- The SAT language belongs to the complexity class P. -/
-theorem L_SAT_Info_in_P :
-    (L_SAT_Info : Π k, Set (CanonicalCNF k)) ∈ P := by
-  intro k input_ccnf
-  simp only [L_SAT_Info, Set.mem_ofPred_eq]
-  constructor
-  · rintro ⟨assignment, h_valid⟩
-    refine ⟨⟨assignment, h_valid⟩, ?_⟩
-    rw [show (walkConstructionProgram input_ccnf.val
-          ⟨assignment, h_valid⟩).length =
-        (walkCNFPaths input_ccnf.val
-          ⟨assignment, h_valid⟩).complexity from
-        toComputerProgram_length_eq_complexity _,
-      eval_canonical_np_poly]
-    exact le_trans
-      (walk_complexity_bound_c input_ccnf.val _)
-      (n_squared_bound_c input_ccnf.val)
-  · rintro ⟨sat_assignment, _⟩
-    exact ⟨sat_assignment.val, sat_assignment.property⟩
-
-/-- The SAT language belongs to the complexity class NP. -/
-theorem L_SAT_Info_in_NP :
-    (L_SAT_Info : Π k, Set (CanonicalCNF k)) ∈ NP := by
-  intro k input_ccnf
-  simp only [L_SAT_Info, Set.mem_ofPred_eq]
-  constructor
-  · rintro ⟨assignment, h_valid⟩
-    exact ⟨walkCNFPaths input_ccnf.val
-        ⟨assignment, h_valid⟩, rfl,
-      walk_bounded_by_information_content input_ccnf.val
-        ⟨assignment, h_valid⟩,
-      information_content_le_nSquared input_ccnf.val⟩
-  · rintro ⟨tableau, h_cnf, _, _⟩
-    exact ⟨tableau.assignment,
-      by rw [← h_cnf]; exact tableau.h_valid⟩
 
 /-!
 ### Section 9: P = NP
@@ -601,7 +518,7 @@ theorem P_eq_NP_info : P = NP := by
 -- `#print axioms P_eq_NP_info`, `#print axioms P`, and `#print axioms NP` are
 -- disabled here because `#print` commands are not permitted inside
 -- `module`-mode files. Run them from a non-module scratch file (or via
--- `lean --print-axioms`) to verify the closure of the P = NP proof chain
--- against `{propext, Classical.choice, Quot.sound}`.
+-- `lean --print-axioms`) to verify the closure of the P = NP proof chain.
+-- `P_eq_NP_info` prints `[propext, Quot.sound]`; `P` and `NP` print `[propext]`.
 
 end InformationTheory

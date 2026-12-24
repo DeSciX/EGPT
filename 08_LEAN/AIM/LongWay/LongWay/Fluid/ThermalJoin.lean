@@ -79,12 +79,6 @@ theorem radiation_eos (t : ℕ) (a : Fin 3) :
   · rw [within_eq, length_hops_placed]
     simp only [driftSq, drift_placed]; ring
 
-/-- The same after the tick: the tick keeps the hops. -/
-theorem radiation_eos_after (t : ℕ) (a : Fin 3) :
-    3 * stress a a (Stress.hops (placedAfter t))
-      = within (Stress.hops (placedAfter t)) := by
-  rw [placedAfter, hops_advance, (radiation_eos t a).1, (radiation_eos t a).2.1]
-
 /-! ## (ii) The pressure is the board's covariance -/
 
 /-- The stress on an axis is minus the covariance of the hop's reading with what any budget `B`
@@ -119,14 +113,6 @@ multiplies the count by `(N + M + 1)/(M + 1)`, cleared. -/
 theorem planck_step (N M : ℕ) :
     (N + M + 1).choose (M + 1) * (M + 1) = (N + M).choose M * (N + M + 1) := by
   rw [← Nat.add_one_mul_choose_eq (N + M) M, Nat.mul_comm]
-
-/-- The same in `Nat.multichoose` (the count of a mode's arrangements, any number per box). -/
-theorem planck_step_multichoose (N M : ℕ) :
-    (N + 1).multichoose (M + 1) * (M + 1) = (N + 1).multichoose M * (N + M + 1) := by
-  rw [Nat.multichoose_eq, Nat.multichoose_eq,
-    show N + 1 + (M + 1) - 1 = N + M + 1 by rw [← Nat.add_assoc, Nat.add_sub_cancel, Nat.add_right_comm],
-    show N + 1 + M - 1 = N + M by rw [Nat.add_right_comm, Nat.add_sub_cancel]]
-  exact planck_step N M
 
 /-- Two forms of one equation, by algebra: `boxes + rides − 1 = w · rides` exactly when
 `boxes − 1 = (w − 1) · rides`. -/

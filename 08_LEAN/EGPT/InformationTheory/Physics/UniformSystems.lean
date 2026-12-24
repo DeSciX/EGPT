@@ -35,10 +35,13 @@ entropy equals `C * shannonEntropy`.
 
 * `H_physical_system_is_rota_uniform` -- physical entropy of a
   uniform dist equals `C * shannonEntropy`.
-* `H_canonical_uniform_eq_C_shannon` -- canonical uniform dist
-  entropy equals `C * shannonEntropy`.
 * `H_physical_dist_eq_C_shannon_if_uniform_and_equiv` -- general
   uniform physical system entropy theorem.
+
+## Declared in `InformationTheory.Entropy.Uniqueness`
+
+* `H_canonical_uniform_eq_C_shannon` -- canonical uniform dist
+  entropy equals `C * shannonEntropy`.
 
 ## Tags
 
@@ -109,7 +112,7 @@ private lemma replicate_count_zero_of_not_mem
     {i : α} (hi_not_mem : i ∉ s) :
     Multiset.replicate (Multiset.count i s) i = 0 := by
   have h_count_eq_zero : Multiset.count i s = 0 :=
-    Multiset.count_eq_zero.mpr hi_not_mem
+    Nat.eq_zero_of_not_pos (fun h => hi_not_mem (Multiset.count_pos.mp h))
   rw [h_count_eq_zero]
   rw [Multiset.replicate_zero]
 
@@ -538,7 +541,7 @@ private lemma count_not_mem_zero
     {α} [DecidableEq α] {a : α}
     {s : Multiset α} (h_not_mem : a ∉ s) :
   Multiset.count a s = 0 := by
-  exact Multiset.count_eq_zero.mpr h_not_mem
+  exact Nat.eq_zero_of_not_pos (fun h => h_not_mem (Multiset.count_pos.mp h))
 
 /-- The head replicate collapses to `{a}` if `a ∉ s`. -/
 private lemma head_replicate_not_mem
@@ -730,7 +733,8 @@ lemma multichoose_pos_iff (n k : ℕ) :
     0 < Nat.multichoose n k ↔ (n ≠ 0 ∨ k = 0) := by
   by_cases hk : k = 0
   · subst hk
-    simp [Nat.multichoose_zero_right]
+    rw [Nat.multichoose_zero_right]
+    exact ⟨fun _ => Or.inr rfl, fun _ => Nat.one_pos⟩
   · have hkpos : 0 < k := Nat.pos_of_ne_zero hk
     cases n with
     | zero =>
@@ -740,15 +744,16 @@ lemma multichoose_pos_iff (n k : ℕ) :
           rw [Nat.multichoose_eq]
           rw [Nat.zero_add]
           exact (Nat.choose_eq_zero_of_lt hlt)
-        simp [h0, hk]
+        rw [h0]
+        exact ⟨fun h => absurd h (Nat.lt_irrefl 0),
+          fun h => h.elim (fun h0 => absurd rfl h0) (fun hk0 => absurd hk0 hk)⟩
     | succ n' =>
-        have hle : k ≤ n' + k := by
-          simpa [add_comm] using Nat.le_add_left k n'
-        have : 0 < (n' + k).choose k :=
-          Nat.choose_pos hle
-        simpa [Nat.multichoose_eq,
-          Nat.succ_eq_add_one, add_comm,
-          add_left_comm, add_assoc, hk] using this
+        -- `multichoose (n' + 1) k = (n' + k).choose k`, positive since `k ≤ n' + k`
+        refine ⟨fun _ => Or.inl (Nat.succ_ne_zero n'), fun _ => ?_⟩
+        rw [Nat.multichoose_eq]
+        have hidx : n' + 1 + k - 1 = n' + k := by omega
+        rw [hidx]
+        exact Nat.choose_pos (Nat.le_add_left k n')
 
 /-- The Bose-Einstein state space has positive cardinality when `N ≠ 0 ∨ M = 0`. -/
 lemma card_omega_BE_pos (N M : ℕ)

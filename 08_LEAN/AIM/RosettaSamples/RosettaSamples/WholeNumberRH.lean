@@ -11,9 +11,9 @@ your own: copy this file and change the two lexicons.
 
 Whole-number RH is three members of the source read together at one total (`iidEventsTotal`)
 (`RosettaSamples/WholeNumberRH.lean::law`, `../Rosetta/Rosetta/Source.lean::Source.Member.stmt`):
-the one rate (`information`), the distribution of the prime factors over the prime classes, one
+the one rate (`binaryTreeDepth`), the distribution of the prime factors over the prime classes, one
 list, the multichoose's row (`primeFactorsPerClass`), and the covariance of the prime class index and its
-complement in the total’s information (`primeClassAndFactorCovariance`).
+complement in the total’s binary tree depth (`primeClassAndFactorCovariance`).
 A flip address translates to the prime class and one of the prime factors on that prime class
 (`../Rosetta/Rosetta/Foundation/Boxes.lean::rowAddresses`). The distribution is the
 multichoose row and sums to the total
@@ -21,7 +21,7 @@ multichoose row and sums to the total
 `../Rosetta/Rosetta/Interface.lean::Source.Interface.primeFactorsPerClass_units`).
 The weight at index `i` is the number of prime factors on that prime class
 (`../Rosetta/Rosetta/Foundation/Board.lean::ofRow`). The readings are `i` and its
-complement in the total's information
+complement in the total's binary tree depth
 (`../Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`).
 The algebra applies to every board
 (`../Rosetta/Rosetta/Foundation/Board.lean::covariance_is_minus_variance`).
@@ -29,8 +29,8 @@ THE LAW (`law`) is the list of those three members.
 THE STATEMENT (`RiemannHypothesisWN`) is the three members' statements at every total
 (`Source.Law.MembersStmt`), and its proof (`riemannHypothesisWN_proved`) is one call.
 THE LEXICON (`wholeNumbers`): a `Script` of the stone's forms (`Stone.forms`). `N` for
-`iidEventsTotal`, `b` for `information`, `F` for `primeFactors`; `c` for the slot
-`informationOf`, `\sum` for `sumOver`, `f` for `primeFactorsPerClass`. Every term is produced
+`iidEventsTotal`, `b` for `binaryTreeDepth`, `F` for `primeFactors`; `c` for the slot
+`binaryTreeDepthOf`, `\sum` for `sumOver`, `f` for `primeFactorsPerClass`. Every term is produced
 (its field `says`).
 A SECOND LEXICON (`riemannZeta`): the same three terms in the zeta function's symbols, with its
 class and its one object (`riemannZetaStone`). Its symbols `\mathcal{F}` and `\kappa`, for the
@@ -41,30 +41,30 @@ imports `Rosetta` (its first line).
 namespace RosettaSamples.WholeNumberRH
 open Rosetta Rosetta.Stone Rosetta.Source
 
-/-- **WHOLE-NUMBER RH, AS A LAW**: the members it draws, `information`, `primeFactorsPerClass`,
+/-- **WHOLE-NUMBER RH, AS A LAW**: the members it draws, `binaryTreeDepth`, `primeFactorsPerClass`,
 `primeClassAndFactorCovariance` -/
 def law : Source.Law where
-  members := [.information, .primeFactorsPerClass, .primeClassAndFactorCovariance]
+  members := [.binaryTreeDepth, .primeFactorsPerClass, .primeClassAndFactorCovariance]
 
 /-- **Whole-number RH.** At every total, the statements of the law's three members, together
-(`Source.Law.MembersStmt`), each read at the total's folds. `information`: the total's folds, and
-a cost that adds on products reads the total as its `information` times one flip's.
+(`Source.Law.MembersStmt`), each read at the total's folds. `binaryTreeDepth`: the total's folds, and
+a cost that adds on products reads the total as its `binaryTreeDepth` times one flip's.
 `primeFactorsPerClass`: the list of the prime factors on the prime classes is the multichoose's
 row and its sum is the total.
 `primeClassAndFactorCovariance`: the covariance of the prime class index `i` and
-the total's information minus `i` is minus the variance of `i`, cleared of denominators
+the total's binary tree depth minus `i` is minus the variance of `i`, cleared of denominators
 (`../Rosetta/Rosetta/Interface.lean::Source.Interface.primeClassAndFactorCovariance`) -/
 def RiemannHypothesisWN : Prop := ∀ t : ℕ, law.MembersStmt t
 
 /-- **THE STATEMENT'S LEXICON**: the symbols whole-number RH is read in. `N` for the term
-`iidEventsTotal`, `b` for `information`, `F` for `primeFactors`; `c` for the slot
-`informationOf`, `\sum` for `sumOver`, `f` for `primeFactorsPerClass`. Every term is produced -/
+`iidEventsTotal`, `b` for `binaryTreeDepth`, `F` for `primeFactors`; `c` for the slot
+`binaryTreeDepthOf`, `\sum` for `sumOver`, `f` for `primeFactorsPerClass`. Every term is produced -/
 def wholeNumbers : Script Stone.forms where
   name := "Whole-number RH"
   symbol
-    | .iidEventsTotal => "N" | .information => "b" | .primeFactors => "F"
+    | .iidEventsTotal => "N" | .binaryTreeDepth => "b" | .primeFactors => "F"
   slot
-    | .informationOf => "c" | .sumOver => "\\sum" | .primeFactorsPerClass => "f"
+    | .binaryTreeDepthOf => "c" | .sumOver => "\\sum" | .primeFactorsPerClass => "f"
   says _ := .produced
 
 /-- **THE STATEMENT'S STONE, DERIVED FROM THE STONE**: the class binds the script to
@@ -74,16 +74,16 @@ structure WholeNumbers (C t : ℕ) : Prop extends RosettaStone wholeNumbers C t
 theorem wholeNumbersStone (C t : ℕ) : WholeNumbers C t := {}
 
 /-- **THE ZETA FUNCTION'S LEXICON**: the same three terms in the textbook's symbols for the Riemann
-zeta function. `N` for the term `iidEventsTotal`, `\\log N` for `information`, `\\mathcal{F}`
-for `primeFactors`; `\\log` for the slot `informationOf`, `\\sum` for `sumOver`, `\\kappa` for
+zeta function. `N` for the term `iidEventsTotal`, `\\log N` for `binaryTreeDepth`, `\\mathcal{F}`
+for `primeFactors`; `\\log` for the slot `binaryTreeDepthOf`, `\\sum` for `sumOver`, `\\kappa` for
 `primeFactorsPerClass`. `\\mathcal{F}` and `\\kappa` are this sample's own choice. Every term is
 produced -/
 def riemannZeta : Script Stone.forms where
   name := "The Riemann zeta function"
   symbol
-    | .iidEventsTotal => "N" | .information => "\\log N" | .primeFactors => "\\mathcal{F}"
+    | .iidEventsTotal => "N" | .binaryTreeDepth => "\\log N" | .primeFactors => "\\mathcal{F}"
   slot
-    | .informationOf => "\\log" | .sumOver => "\\sum" | .primeFactorsPerClass => "\\kappa"
+    | .binaryTreeDepthOf => "\\log" | .sumOver => "\\sum" | .primeFactorsPerClass => "\\kappa"
   says _ := .produced
 
 /-- **THE ZETA FUNCTION'S STONE, DERIVED FROM THE STONE**: the class binds the script to

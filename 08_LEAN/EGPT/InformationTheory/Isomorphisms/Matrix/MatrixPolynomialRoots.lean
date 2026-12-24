@@ -53,17 +53,17 @@ from the roots.
 * **§1 (proved):** `matrixToProductPoly : List DensePolyRat → PolynomialRat`
   — the row-polynomial product reducer. Forward map; structural.
 * **§2 (proved):** `matrixRootMultiset` via composition with
-  `solvePolynomialEquation` ([Translation3.lean:183](#)). Returns the
+  `solvePolynomialEquation` (`CNF/CNFPolynomialRoots.lean`). Returns the
   literal-atom multiset for T1-image matrices; structural identity
   proved via `solvePolynomialEquation_polySystemFlatten`
-  ([Translation3.lean:224](#)).
+  (`CNF/CNFPolynomialRoots.lean`).
 * **§3 (cited compositional template):** equivalence of the
   root-multiset view with Translation6's prime-atom multiset for
   T1-image matrices. The bridge is `cnfPolynomial`
-  ([Translation3.lean:135](#)) plus `factorListC`
-  ([Translation6.lean §0](#)) — the explicit equality is the matrix-
+  (`CNF/CNFPolynomialRoots.lean`) plus `factorListC`
+  (`EntropyNumber/Factorization.lean`) — the explicit equality is the matrix-
   level analog of `allRoots_eq_literalAtoms`
-  ([Translation3.lean:266](#)).
+  (`CNF/CNFPolynomialRoots.lean`).
 * **§4 (capstone, cited compositional):** GEMM equivalence —
   `prime atoms of (matrixEncodedNat (gemm A B)) =
   liftToPrimeAtoms (prime atoms of A) (prime atoms of B)` for some
@@ -76,7 +76,7 @@ from the roots.
 matching Translations 5 and 6, strictly stronger than Mathlib's
 standard bar. The chain is end-to-end constructive; no `Classical.choice`,
 no Mathlib `Nat.factorization`. Prime extraction routes through
-`Translation6.factorListC` (choice-free).
+`factorListC` (choice-free).
 
 Tagged ID5 (Abadir): adds the polynomial-equation-roots view of the
 matrix-as-Nat collapse, completing the four-views correspondence
@@ -132,21 +132,21 @@ def matrixToProductPoly : List DensePolyRat → PolynomialRat
 
 /-! # §2 — Roots of the product polynomial = literal-atom multiset
 
-`solvePolynomialEquation` ([Translation3.lean:183](#)) is a structural
+`solvePolynomialEquation` (`CNF/CNFPolynomialRoots.lean`) is a structural
 root-finder that returns `[c]` for a `linearFactor c` shape and
 concatenates roots over `mul`. For a matrix product polynomial
 constructed via §1, the structural recursion mirrors the row product:
 each row's roots are extracted, and they are concatenated across rows.
 
 For a CNF-derived matrix (T1 image), `cnfPolynomial`
-([Translation3.lean:135](#)) is exactly this row-product construction
+(`CNF/CNFPolynomialRoots.lean`) is exactly this row-product construction
 applied to a CNF; `solvePolynomialEquation_polySystemFlatten`
-([Translation3.lean:224](#)) gives the structural identity that the
+(`CNF/CNFPolynomialRoots.lean`) gives the structural identity that the
 roots are the flat-mapped literal-atom multiset.
 
 For a general `List DensePolyRat`, the root extraction operates
 homomorphically: `solvePolynomialEquation (mul P Q) = solvePolynomialEquation P ++
-solvePolynomialEquation Q` ([Translation3.lean:193-195](#)). -/
+solvePolynomialEquation Q` (`CNF/CNFPolynomialRoots.lean`). -/
 
 /-- The root multiset of a matrix's product polynomial. Composes
 `matrixToProductPoly` with the structural root-finder
@@ -183,7 +183,7 @@ across matrix rows. -/
 For a T1-image matrix (i.e., one constructed from a `cnfPolynomial`
 chain), `matrixRootMultiset M` is equal to the literal-atom multiset
 of the underlying CNF — the same multiset returned by
-`Translation3.allRoots`. By composition with Translation 6's
+`allRoots`. By composition with Translation 6's
 `matrixEncodedNat` and `factorListC`, the literal-atom multiset is
 bijectively the prime-atom multiset of the encoded ℕ.
 
@@ -192,10 +192,10 @@ The full bridge for T1-image matrices:
 ```
   matrixRootMultiset M
     = solvePolynomialEquation (cnfPolynomial cnf)               (cnf in T1 image)
-    = cnf.flatMap (fun c => c.map atomEntropyRat)               (Translation3:266)
+    = cnf.flatMap (fun c => c.map atomEntropyRat)               (`allRoots_eq_literalAtoms`)
     = literal-atom multiset of cnf
     ≡ prime allocation of cnf's variables                        (CNF/Prime.lean)
-    ≡ Translation6.factorListC (matrixEncodedNat M)              (composed)
+    ≡ factorListC (matrixEncodedNat M)                         (composed)
 ```
 
 For non-T1-image matrices (arbitrary `DensePolyRat` rows), the chain
@@ -216,7 +216,7 @@ via `factorListC`).
 
 Composing:
 
-* `liftToEntropyNat` ([Translation5.lean:162](#)) lifts any binary
+* `liftToEntropyNat` (`Matrix/GemmInputAsNatPair.lean`) lifts any binary
   matrix-pair operation `op : (Matrix × Matrix) → Matrix` to a binary
   operation `EntropyNat × EntropyNat → EntropyNat` on encoded inputs.
 * For `op := gemm` (matrix multiplication), the lifted operation is

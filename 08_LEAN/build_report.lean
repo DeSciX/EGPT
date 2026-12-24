@@ -1,11 +1,10 @@
 import Archive
 -- NOTE: `import PPNP` removed during rehabilitation.
--- The PPNP library (`PPNP/Proofs/*.lean`, `PPNP/Dev/Dev.lean`) still uses the
--- pre-rename module paths `EGPT.*` for its imports (e.g. `import EGPT.NumberTheory.Filter`).
--- Those files were relocated under `Archive/*` and are now imported via `import Archive`.
+-- The PPNP files now live in `Archive/PPNP/` (modules `Archive.PPNP.*`, importing `Archive.*`);
+-- they are not imported by `Archive.lean` and are not built by `lake build Archive`.
 -- The *namespace* inside each Archive file is still `EGPT.*` (e.g. `namespace EGPT.NumberTheory.Core`),
 -- so every theorem reference below using `EGPT.*` resolves correctly through `import Archive` alone.
--- The two Wave-Particle theorems that lived only in PPNP/Proofs/WaveParticleDualityDisproved.lean
+-- The two Wave-Particle theorems that live in Archive/PPNP/Proofs/WaveParticleDualityDisproved.lean
 -- are deferred — see the commented section near the end of this file.
 
 /-!
@@ -160,9 +159,9 @@ A clean run (exit code 0) with no `sorry` in the output confirms:
 -- ═══════════════════════════════════════════════════════════════
 -- PPNP/Proofs: Wave-Particle Duality Disproved   (DEFERRED)
 -- ═══════════════════════════════════════════════════════════════
--- The two theorems below live only in PPNP/Proofs/WaveParticleDualityDisproved.lean,
--- which still uses the legacy `import EGPT.*` paths. Re-enable these once that file
--- has been migrated to `import Archive.*`. The theorems themselves are unchanged.
+-- The two theorems below live in Archive/PPNP/Proofs/WaveParticleDualityDisproved.lean
+-- (imports now `Archive.*`; not built by `lake build Archive`). Superseded in the core by
+-- InformationTheory.Physics.WaveParticle.waveParticleDualityDisproved.
 -- #print axioms PhotonDistributionsHaveClassicalExplanationFromIndividualPaths
 -- #print axioms Wave_Particle_Duality_Disproved_QED
 

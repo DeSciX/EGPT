@@ -9,8 +9,8 @@ HERE=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1])
 CORE=$(python3 -c 'from pathlib import Path; import sys; print((Path(sys.argv[1]).parent / "Rosetta").resolve())' "$HERE")
 D=${1:-$(python3 -c 'import os,sys;print(os.path.realpath(sys.argv[1]))' "$HERE/../../../../_build/RosettaSamples")}
 export ELAN_TOOLCHAIN="$(cat "$HERE/lean-toolchain")"
-LAWS="RosettaSamples.WholeNumberRH.law RosettaSamples.NapierFromCounts.built RosettaSamples.NapierFromTopForm.built"
-SCRIPTS="RosettaSamples.Planck.textbook RosettaSamples.Planck.station RosettaSamples.WholeNumberRH.wholeNumbers RosettaSamples.WholeNumberRH.riemannZeta RosettaSamples.NapierFromCounts.counts RosettaSamples.NapierFromTopForm.topForm"
+LAWS="RosettaSamples.WholeNumberRH.law RosettaSamples.NapierFromCounts.built RosettaSamples.NapierFromTopForm.built RosettaSamples.Satisfiability.built"
+SCRIPTS="RosettaSamples.Planck.textbook RosettaSamples.Planck.station RosettaSamples.WholeNumberRH.wholeNumbers RosettaSamples.WholeNumberRH.riemannZeta RosettaSamples.NapierFromCounts.counts RosettaSamples.NapierFromTopForm.topForm RosettaSamples.Satisfiability.assignmentsScript"
 LK=${LEAN_RUN_LOCK:-$HOME/.lean-run.lock}; TAG="rosetta-samples-build $$ $(date -u +%FT%TZ)"
 n=0
 while ! ( set -o noclobber; echo "$TAG" > $LK ) 2>/dev/null; do n=$((n+1)); [ $n -gt 720 ] && { echo "LEAN LOCK TIMEOUT (held by: $(cat $LK))"; exit 3; }; /bin/sleep 10; done

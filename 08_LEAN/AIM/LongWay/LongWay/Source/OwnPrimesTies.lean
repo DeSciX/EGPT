@@ -29,7 +29,6 @@ the owner, proved from it.
    (leave the first label, or ride it once more) against `Nat.multichoose`'s. The tie to the
    cavity's listing (`count_space_cavity`): the same count as `PlanckLaw.arrangements N M` when
    there are `N + 1` labels, from `PlanckLaw.count_multichoose`. No second listing is built.
-The type test of the owner's two types is in `EntropyNumber/OwnPrimesTypeTest.lean`.
 
 No definition here uses fuel, a clock, a sieve, a search in turn, a remainder or a division.
 -/

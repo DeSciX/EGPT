@@ -1,0 +1,3 @@
+'every_language_in_P_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P_standard_eq_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationTheory.P_eq_NP_info_standard' depends on axioms: [propext, Quot.sound]

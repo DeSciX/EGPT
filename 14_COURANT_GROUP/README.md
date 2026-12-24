@@ -11,6 +11,11 @@ its business plan, which is the plan of record.
 | [DeSciX_Whitepaper.md](DeSciX_Whitepaper.md) | The DeSciX whitepaper, copied from the platform's documentation (`V2_docs/reference/DeSciX_Whitepaper.md`) on 28 September 2026, with its own banner recording which parts of its economic model were superseded on 1 July 2026; two links into that documentation's neighbouring pages do not resolve here |
 | [DeSciX_Community_License_v1.pdf](DeSciX_Community_License_v1.pdf) | The DeSciX Community License, v1, as compiled from the platform's `DSCL/DeSciX_Community_License_v1.tex`; the same bytes as the copy at the root of the author's research repository |
 | [Press_Release_2026-04-01.md](Press_Release_2026-04-01.md) | The EGPT community's press release of 1 April 2026, "EGPT Opens 18.313x", as prepared in the author's studio repository (`projects/launch-april1/press-release-final.md`) |
+| [Stranded_Capital/](Stranded_Capital/README.md) | The Stranded Capital report (16 December 2026, text and PDF) and its 20-slide deck (17 December 2026): who is exposed to stalled data-center construction after the midterms, and what FatSwarm changes on installed hardware |
+| [Get_10X/](Get_10X/README.md) | "Get 10X From the Data Center You Have", a self-contained page (19 November 2026, v2 preview) |
+| [Idle_Cashiers/](Idle_Cashiers/README.md) | "The Idle Cashiers", a self-contained page (18 November 2026) |
+| [Dedicated_Lanes/](Dedicated_Lanes/README.md) | "Dedicated Lanes", a self-contained page (18 November 2026) |
+| [Swarm_Pays/](Swarm_Pays/README.md) | "How the swarm pays the people who power it", a 4-page document (18 November 2026) |
 
 Related parts of the collection: the FRQTL patent, [../11_PATENT/README.md](../11_PATENT/README.md);
 the token economy, [../guide/make-money.md](../guide/make-money.md); the history of the economic model,

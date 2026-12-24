@@ -24,7 +24,7 @@ for polynomial-time functions and polynomial bounds.
 
 ## Main definitions
 
-* `EntropyNumber.Polynomial` — inductive type of constructive polynomials over `EntropyNat`.
+* `EntropyNat.Polynomial` — inductive type of constructive polynomials over `EntropyNat`.
 * `EntropyNumber.Polynomial.eval` — evaluate a polynomial at an `EntropyNat` input.
 * `EntropyNat.IsPolynomial` — a function `EntropyNat → EntropyNat` is polynomial when it
   equals `P.eval` for some `EntropyNumber.Polynomial P`.
@@ -70,7 +70,7 @@ namespace EntropyNat
 /--
 **A constructive polynomial over `EntropyNat`.**
 
-An `EntropyNumber.Polynomial` is any function on `EntropyNat`s that can be built from a
+An `EntropyNat.Polynomial` is any function on `EntropyNat`s that can be built from a
 finite number of additions, multiplications, constants, and the identity
 function.
 -/
@@ -81,7 +81,7 @@ inductive Polynomial : Type
   | mul (p₁ p₂ : Polynomial) : Polynomial
 
 /--
-**Evaluate an `EntropyNumber.Polynomial`.**
+**Evaluate an `EntropyNat.Polynomial`.**
 
 Takes a polynomial `p` and an input `n`, and computes the result by recursively
 applying the native `EntropyNat` arithmetic operations.
@@ -97,7 +97,7 @@ def Polynomial.eval (p : Polynomial) (n : EntropyNat) : EntropyNat :=
 /--
 A predicate asserting that a function `f` from one `EntropyNat` to another is
 computable by a native `EntropyNat` polynomial. The witness for this property is
-the `EntropyNumber.Polynomial` structure itself.
+the `EntropyNat.Polynomial` structure itself.
 -/
 def IsPolynomial (f : EntropyNat → EntropyNat) : Prop :=
   ∃ (P : Polynomial), f = P.eval
@@ -122,11 +122,11 @@ end EntropyNat
 A *minimal*, *computable* arithmetic surface on `EntropyRat`, used by
 `PolynomialRat.eval` below. Each operation works structurally on the
 `(sign, num, den)` triple and produces a freshly normalised canonical form
-via `mkEntropyRat`. **No `Classical.choice`, no `noncomputable`.**
+via `EntropyRat.mk`. **No `Classical.choice`, no `noncomputable`.**
 
-The Mathlib-side rational `EntropyRat.toRat` / `EntropyRat.ofRat` are
-`noncomputable` because they bundle the equivalence with `ℚ`; here we
-deliberately bypass that bundle and operate directly on the underlying
+`EntropyRat.toRat` / `EntropyRat.ofRat` cross to Mathlib's `ℚ` and are computable and free of
+`Classical.choice`, but the arithmetic of `ℚ` (`+`, `*`, `mkRat`) is not; here we
+deliberately stay off `ℚ` and operate directly on the underlying
 `List Bool` form. This keeps Translation 1's axiom closure at
 `{propext, Quot.sound}`.
 -/
@@ -276,8 +276,8 @@ build the constructive bijection `SyntacticCNF k ≃ EntropyNat`. Both
 directions are computable and the closure stays at `{propext, Quot.sound}`.
 
 The handoff explicitly forbids routing the bijection through Mathlib `ℚ`
-(via `entropyRatEquivRat`, `EntropyRat.toRat`, or `EntropyRat.ofRat` —
-all `noncomputable`); the encoders below do **not** touch any of those.
+(via `entropyRatEquivRat`, `EntropyRat.toRat`, or `EntropyRat.ofRat`);
+the encoders below do **not** touch any of those.
 They consume only the canonical `List Bool` substrate of `EntropyRat`.
 
 **Why we avoid `Nat.pair`/`Nat.unpair`.** Mathlib's `Nat.unpair_pair` /
@@ -381,22 +381,6 @@ theorem listBoolFromNat_toNat (l : List Bool) :
       simp [Equiv.boolProdNatEquivNat, Nat.bit]
       cases b <;> simp <;> omega
     omega
-
-/-- The hand-rolled List-Bool / ℕ bijection, image-subtype shape (just
-to expose the round-trip; the forward direction `listBoolToNat` is the
-load-bearing function). -/
-def listBoolEquivImageNat :
-    List Bool ≃ { n : ℕ // ∃ l : List Bool, listBoolToNat l = n } where
-  toFun l := ⟨listBoolToNat l, ⟨l, rfl⟩⟩
-  invFun n := listBoolFromNat n.val
-  left_inv l := by
-    show listBoolFromNat (listBoolToNat l) = l
-    exact listBoolFromNat_toNat l
-  right_inv := by
-    rintro ⟨n, ⟨l, hl⟩⟩
-    apply Subtype.ext
-    show listBoolToNat (listBoolFromNat n) = n
-    rw [← hl, listBoolFromNat_toNat l]
 
 /-! ### `EntropyRat ≃ image ⊆ ℕ` -/
 

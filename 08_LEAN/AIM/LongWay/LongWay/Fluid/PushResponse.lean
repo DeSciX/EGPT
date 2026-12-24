@@ -160,9 +160,6 @@ theorem betweenOf_coefficient (r : Placed → ℤ) (a : Fin 3) (s u : List Place
     betweenOf r a s u = relPosition a s u * relOf r s u := by
   simp only [betweenOf, relPosition, relOf, cov_append]; ring
 
-theorem between_is_betweenOf (a b : Fin 3) (s u : List Placed) :
-    between a b s u = betweenOf (fun p => comp b p.2) a s u := rfl
-
 /-- The push changes the relative drift by `Σ_c A c b × (relative position on c)`. -/
 theorem relOf_pushed (A : Fin 3 → Fin 3 → ℤ) (b : Fin 3) (s u : List Placed) :
     relOf (pushed A b) s u
@@ -401,10 +398,6 @@ theorem push_on_station {R : Type} [CommRing R] (κ L τ₀ ℓ : R) (h : ℕ) (
       ∧ 4 * ((τ₀ * ℓ ^ 2) * ((h ^ 2 : ℕ) : R)) = κ ^ 2 * τ₀ := by
   refine ⟨?_, (StationScale.station_tick κ L τ₀ ℓ h hh hℓ c).1⟩
   rw [position_rate, ← ht]; push_cast; ring
-
-/-- A fixture beside the general statements: at one tick, `v = 432` and the virial reads it. -/
-theorem fixture_one : pushCoeff 1 = 432 ∧ virial 0 0 (placedAfter 1) = 432 ∧ position 1 1 (placedAfter 1) = 864 := by
-  decide
 
 end PushResponse
 end Physics

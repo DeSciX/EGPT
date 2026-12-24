@@ -36,12 +36,15 @@ cardinalities, and shows that in each case the physical entropy equals
 
 ## Main statements
 
-* `card_omega_be` -- BE cardinality is `Nat.multichoose N M`.
 * `card_omega_FD` -- FD cardinality is `Nat.choose N M`.
 * `card_omega_MB` -- MB cardinality is `N ^ M`.
 * `H_BE_from_Multiset_eq_C_shannon` -- BE entropy = C * Shannon.
 * `H_FD_eq_C_shannon` -- FD entropy = C * Shannon.
 * `H_MB_eq_C_shannon` -- MB entropy = C * Shannon.
+
+## Declared in `InformationTheory.Physics.UniformSystems`
+
+* `card_omega_be` -- BE cardinality is `Nat.multichoose N M`.
 
 ## Tags
 

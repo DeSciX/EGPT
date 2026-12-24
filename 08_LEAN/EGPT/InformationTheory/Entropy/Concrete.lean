@@ -691,10 +691,10 @@ noncomputable def shannonEntropyLog2
 /-- The entropy of a fair coin flip is exactly 1 bit. -/
 theorem entropy_fair_coin :
     let coin_flip_dist :=
-      canonicalUniformDist 2 (by norm_num)
+      canonicalUniformDist 2 Nat.two_pos
     shannonEntropyLog2 coin_flip_dist = 1 := by
   let coin_flip_dist :=
-    canonicalUniformDist 2 (by norm_num)
+    canonicalUniformDist 2 Nat.two_pos
   simp only [shannonEntropyLog2, coin_flip_dist,
     canonicalUniformDist]
   have h2_pos : (2 : ℕ) > 0 := by norm_num

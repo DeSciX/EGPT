@@ -17,7 +17,7 @@ A record of `N` flips is a `List Bool` (`RandomWalkPath`); its mass is its numbe
 (`numOnes`). The records of length `N` are the addresses of depth `N`, `TwoStages.allAddr N`,
 listed by recursion; `keep m` keeps the records of a list with `m` trues;
 `swarm A m = keep m (allAddr A)`. These are facts about the listing
-alone: the physics modules (`ThermalTick`, `InverseSquare`, `Counted`, `HopClasses`, …) read
+alone: the physics modules (`ThermalTick`, `InverseSquare`, `Counted`, …) read
 them.
 
 ## Main statements
@@ -122,12 +122,6 @@ theorem keep_true_succ (f : ℕ) : ∀ L : List RandomWalkPath,
         rw [numOnes_true]; rfl
       cases h : Nat.beq (numOnes p) f <;>
         simp only [List.map_cons, keep, e, h, Bool.cond_true, Bool.cond_false, keep_true_succ f L]
-
-theorem keep_true_zero : ∀ L : List RandomWalkPath, keep 0 (L.map (List.cons true)) = []
-  | [] => rfl
-  | p :: L => by
-      have e : Nat.beq (numOnes (true :: p)) 0 = false := by rw [numOnes_true]; rfl
-      simp only [List.map_cons, keep, e, Bool.cond_false, keep_true_zero L]
 
 theorem keep_false (f : ℕ) : ∀ L : List RandomWalkPath,
     keep f (L.map (List.cons false)) = (keep f L).map (List.cons false)

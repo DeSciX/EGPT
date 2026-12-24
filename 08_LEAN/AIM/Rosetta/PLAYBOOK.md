@@ -32,9 +32,9 @@ own `Script` (`Script.lean::Script`). The stone's terms and slots (this table is
 | The stone's name | Its docstring (`Rosetta/Stone.lean`) |
 |---|---|
 | `iidEventsTotal` (a term) | the total, in units: the flip's two values to the stone's folds |
-| `information` (a term) | the total in flips: the stone's folds times the information of one flip |
+| `binaryTreeDepth` (a term) | the total in flips: the stone's folds times the depth-cost of one flip |
 | `primeFactors` (a term) | the total's prime factors: the sum, over its prime classes, of the factors on each class |
-| `informationOf` (a slot) | the information of a count: the cost the member `information` is generic in |
+| `binaryTreeDepthOf` (a slot) | the additive cost of a count: the cost the member `binaryTreeDepth` is generic in |
 | `sumOver` (a slot) | the sum over the total's prime classes |
 | `primeFactorsPerClass` (a slot) | the factors on a class: an entry of the source's list of that name |
 <!-- stone:end -->
@@ -149,7 +149,7 @@ with. This table is written by `tools/doc_lists.py` from the controls.
 | a theorem proved by `sorry` in a compiled module of the package, `Other.Claim` (the root module given), that imports no module of the framework | the axiom audit (`axioms.lean`) | AXIOM Other.claim: [sorryAx] | `tools/controls.sh` |
 | a compiled module of sixteen statements: a variable beside its successor spelled `t + 1`, `1 + t`, `t.succ`, `Nat.succ t`, `t+1`, `succ t`, beside `t + 2`, its double `2 * t` and its predecessor `t - 1`; in a private theorem, a protected one, one in a namespace, a structure's field, a signature past a default value, a match on `n+1`; and an `example`, which it does not read | the level scan (`tools/level_scan.py`, `levelscan.lean`) | level scan: NOT REVIEWED, for each of the fifteen it reads (sixteen declarations listed in all, the field's structure among them; no line for the example) | `tools/controls.sh` |
 | a compiled module of four recursions (a proof by the tactic `induction`, a proof by `Nat.rec`, a recursion on a list, a recursion on `n / 2`), with seven statements the scan does not read (`t + one` with `one` a definition, `Nat.succ (id t)`, `t + u`, `t / 2`, `2 ^ t`, `t <<< 1`, a statement over `List.range fuel`) and a module `Ctl.Foundation.Walk` that states `t + 1` | the level scan (`tools/level_scan.py`, `levelscan.lean`) | level scan: NOT REVIEWED, for each of the four recursions (four declarations listed; no line for the seven statements or for the module under Foundation) | `tools/controls.sh` |
-| a build log whose line `conformance reads:` gives the contract `information_ofCost` to the member `iidEventsTotal` | the documents' lists (`tools/doc_lists.py --conformance`) | doc lists: the members' contracts are not as the conformance check read them | `tools/controls.sh` |
+| a build log whose line `conformance reads:` gives the contract `binaryTreeDepth_ofCost` to the member `iidEventsTotal` | the documents' lists (`tools/doc_lists.py --conformance`) | doc lists: the members' contracts are not as the conformance check read them | `tools/controls.sh` |
 | a law's entry of `MEMBERUSE.json` that lists a member the law leaves out | the member-use check (`tools/member_use.py`) | does not draw Source.Member.noShorterCode | `tools/controls.sh` |
 | a law that draws a member its entry of `MEMBERUSE.json` leaves out | the member-use check (`tools/member_use.py`) | draws Source.Member.dimensions, which its entry does not list | `tools/controls.sh` |
 <!-- controls:end -->

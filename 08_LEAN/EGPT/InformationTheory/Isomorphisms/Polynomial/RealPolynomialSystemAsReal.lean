@@ -111,23 +111,6 @@ theorem densePolyRealListToList_canonicalizeList (P : List DensePolyReal) :
     simp [canonicalizeList, densePolyRealListToList, DensePolyReal.encBits_canonicalize]
     exact ih
 
-theorem densePolyRealListToList_cons (p : DensePolyReal) (rest : List DensePolyReal) :
-    densePolyRealListToList (p :: rest)
-      = densePolyRealListToList (DensePolyReal.canonicalize p :: canonicalizeList rest) := by
-  simp [densePolyRealListToList, canonicalizeList, DensePolyReal.encBits_canonicalize]
-  exact (densePolyRealListToList_canonicalizeList rest).symm
-
-theorem densePolyRealListToList_append (P Q : List DensePolyReal) :
-    densePolyRealListToList (P ++ Q)
-      = densePolyRealListToList (canonicalizeList P ++ canonicalizeList Q) := by
-  induction P with
-  | nil =>
-    simp [canonicalizeList, densePolyRealListToList]
-    exact (densePolyRealListToList_canonicalizeList Q).symm
-  | cons p ps ih =>
-    simp [canonicalizeList, densePolyRealListToList, List.append_assoc,
-      DensePolyReal.encBits_canonicalize, ih]
-
 /-! # §2 — `EntropyReal` landing -/
 
 def densePolyRealListToEntropyReal (P : List DensePolyReal) : EntropyReal :=
@@ -177,27 +160,118 @@ theorem toEntropyReal_canonicalizeList (P : List DensePolyReal) :
 
 /-! # §3 — Lifted list ops (fuel-parameterised decode, image transport) -/
 
-def appendEntropyRealAtFuel (fuelE fuelF : ℕ) (e f : EntropyReal) : EntropyReal :=
-  densePolyRealListToEntropyReal
-    (densePolyRealListFromEntropyRealFuel fuelE e ++
-      densePolyRealListFromEntropyRealFuel fuelF f)
+theorem length_le_densePolyRealListToList (P : List DensePolyReal) :
+    P.length ≤ (densePolyRealListToList P).length := by
+  induction P with
+  | nil => exact Nat.zero_le _
+  | cons p ps ih =>
+    -- length of `[true] ++ encBits p ++ toList ps` is `1 + |encBits p| + |toList ps|`
+    show ps.length + 1 ≤ ([true] ++ DensePolyReal.encBits p ++ densePolyRealListToList ps).length
+    rw [List.length_append, List.length_append]
+    calc ps.length + 1 ≤ (densePolyRealListToList ps).length + 1 := Nat.succ_le_succ ih
+      _ ≤ [true].length + (DensePolyReal.encBits p).length
+            + (densePolyRealListToList ps).length := by
+        show _ ≤ 1 + _ + _
+        omega
 
-def consEntropyRealAtFuel (polyFuel listFuel : ℕ) (pEnc restEnc : EntropyReal) :
-    EntropyReal :=
-  densePolyRealListToEntropyReal
-    (DensePolyReal.ofEntropyRealFuel polyFuel pEnc ::
-      densePolyRealListFromEntropyRealFuel listFuel restEnc)
+theorem densePolyRealListFromList_toList (P : List DensePolyReal) :
+    densePolyRealListFromList (densePolyRealListToList P) = canonicalizeList P := by
+  unfold densePolyRealListFromList
+  apply densePolyRealListParse_toList P ((densePolyRealListToList P).length + 1)
+  have := length_le_densePolyRealListToList P
+  omega
 
-theorem densePolyRealListToEntropyReal_append (P Q : List DensePolyReal) :
-    densePolyRealListToEntropyReal (P ++ Q)
-      = densePolyRealListToEntropyReal (canonicalizeList P ++ canonicalizeList Q) := by
-  unfold densePolyRealListToEntropyReal
-  rw [densePolyRealListToList_append]
+theorem densePolyRealListFromEntropyRealFuel_toList (P : List DensePolyReal) :
+    densePolyRealListFromEntropyRealFuel (densePolyRealListEncFuel P)
+      (densePolyRealListToEntropyReal P)
+      = canonicalizeList P := by
+  unfold densePolyRealListFromEntropyRealFuel
+  rw [listBoolFromEntropyReal_densePolyRealListToList]
+  exact densePolyRealListFromList_toList P
 
-theorem densePolyRealListToEntropyReal_cons (p : DensePolyReal) (rest : List DensePolyReal) :
-    densePolyRealListToEntropyReal (p :: rest)
-      = densePolyRealListToEntropyReal (DensePolyReal.canonicalize p :: canonicalizeList rest) := by
-  unfold densePolyRealListToEntropyReal
-  rw [densePolyRealListToList_cons]
+private theorem densePolyRealListParse_suffix (P : List DensePolyReal) (k : ℕ) (fuel : ℕ)
+    (hf : P.length < fuel) :
+    densePolyRealListParse (fuel + k)
+      (densePolyRealListToList P ++ List.replicate k false)
+      = densePolyRealListParse fuel (densePolyRealListToList P) := by
+  induction P generalizing fuel k with
+  | nil =>
+    cases fuel with
+    | zero => exact absurd hf (Nat.not_lt_zero _)
+    | succ fuel =>
+      cases k with
+      | zero => simp [densePolyRealListToList, densePolyRealListParse]
+      | succ k => simp [densePolyRealListToList, densePolyRealListParse, List.replicate]
+  | cons p ps ih =>
+    cases fuel with
+    | zero => exact absurd hf (Nat.not_lt_zero _)
+    | succ fuel =>
+      have h_ps : ps.length < fuel := by
+        rw [List.length_cons] at hf
+        exact Nat.lt_of_succ_lt_succ hf
+      have h_lhs :
+          densePolyRealListParse (fuel + 1 + k)
+              ([true] ++ DensePolyReal.encBits p ++ densePolyRealListToList ps ++
+                List.replicate k false)
+            = DensePolyReal.canonicalize p ::
+                densePolyRealListParse (fuel + k)
+                  (densePolyRealListToList ps ++ List.replicate k false) := by
+        have hfuel' : fuel + 1 + k = Nat.succ (fuel + k) := by omega
+        rw [hfuel']
+        dsimp [densePolyRealListParse]
+        simp only [List.append_assoc]
+        obtain ⟨hp, htail⟩ :=
+          decodeEncBits_suffix p (densePolyRealListToList ps ++ List.replicate k false)
+        rw [hp, htail]
+      have h_rhs :
+          densePolyRealListParse (fuel + 1)
+              ([true] ++ DensePolyReal.encBits p ++ densePolyRealListToList ps)
+            = DensePolyReal.canonicalize p ::
+                densePolyRealListParse fuel (densePolyRealListToList ps) := by
+        dsimp [densePolyRealListParse]
+        obtain ⟨hp, htail⟩ := decodeEncBits_suffix p (densePolyRealListToList ps)
+        rw [hp, htail]
+      have htol :
+          densePolyRealListToList (p :: ps) ++ List.replicate k false
+            = [true] ++ DensePolyReal.encBits p ++ densePolyRealListToList ps ++
+                List.replicate k false := by
+        simp [densePolyRealListToList, List.append_assoc]
+      rw [htol, h_lhs, ih k fuel h_ps]
+      simpa [densePolyRealListToList, List.append_assoc] using h_rhs.symm
+
+theorem densePolyRealListFromList_suffix (P : List DensePolyReal) (k : ℕ) :
+    densePolyRealListFromList (densePolyRealListToList P ++ List.replicate k false)
+      = densePolyRealListFromList (densePolyRealListToList P) := by
+  unfold densePolyRealListFromList
+  rw [List.length_append, List.length_replicate]
+  have hfuel :
+      (densePolyRealListToList P).length + k + 1
+        = (densePolyRealListToList P).length + 1 + k := by
+    omega
+  rw [hfuel]
+  exact densePolyRealListParse_suffix P k ((densePolyRealListToList P).length + 1)
+    (Nat.lt_succ_of_le (length_le_densePolyRealListToList P))
+
+theorem densePolyRealListFromEntropyRealFuel_ge_toList (P : List DensePolyReal) (fuel : ℕ)
+    (h : densePolyRealListEncFuel P ≤ fuel) :
+    densePolyRealListFromEntropyRealFuel fuel (densePolyRealListToEntropyReal P)
+      = canonicalizeList P := by
+  unfold densePolyRealListFromEntropyRealFuel
+  rw [listBoolFromEntropyReal_densePolyRealListToList_ge P fuel h,
+      densePolyRealListFromList_suffix P (fuel - densePolyRealListEncFuel P),
+      densePolyRealListFromList_toList]
+
+theorem densePolyRealListFromEntropyReal_toCanonicalList (P : List DensePolyReal)
+    (h : densePolyRealListEncFuel P ≤ densePolyRealListDecodeReadCap) :
+    densePolyRealListFromEntropyReal (densePolyRealListToEntropyReal P) = canonicalizeList P := by
+  unfold densePolyRealListFromEntropyReal
+  exact densePolyRealListFromEntropyRealFuel_ge_toList P densePolyRealListDecodeReadCap h
+
+theorem densePolyRealListToEntropyReal_ofFuel (P : List DensePolyReal) :
+    densePolyRealListToEntropyReal
+      (densePolyRealListFromEntropyRealFuel (densePolyRealListEncFuel P)
+        (densePolyRealListToEntropyReal P))
+      = densePolyRealListToEntropyReal P := by
+  rw [densePolyRealListFromEntropyRealFuel_toList, toEntropyReal_canonicalizeList]
 
 end InformationTheory

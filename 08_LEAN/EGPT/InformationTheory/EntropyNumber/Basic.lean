@@ -28,6 +28,8 @@ The natural numbers viewed as compressed binary paths. An `EntropyNat` is a list
 * `EntropyNat.toNat` / `EntropyNat.ofNat` — the bijection with `ℕ`.
 * `entropyNatEquivNat` — the bundled `Equiv`.
 * `EntropyNat.add` / `EntropyNat.mul` — arithmetic via the equivalence.
+* `ParticlePath`, `equivParticlePathToNat`, `CanonicalSymmetricParticlePath` — the Physics names,
+  aliases of `EntropyNat`, `entropyNatEquivNat` and `RandomWalkPath`.
 
 ## Main results
 
@@ -101,6 +103,19 @@ def entropyNatEquivNat : EntropyNat ≃ ℕ :=
   invFun   := EntropyNat.ofNat,
   left_inv := EntropyNat.toNat_ofNat,
   right_inv := EntropyNat.ofNat_toNat }
+
+/-! ### The Physics names
+
+One implementation, two names: the Physics proofs read a count as a particle's path. -/
+
+/-- A particle's path: an `EntropyNat` under the name the Physics proofs use. -/
+abbrev ParticlePath := EntropyNat
+
+/-- `ParticlePath ≃ ℕ`: `entropyNatEquivNat` under the Physics name. -/
+abbrev equivParticlePathToNat : ParticlePath ≃ ℕ := entropyNatEquivNat
+
+/-- The canonical representation of a particle path: a `RandomWalkPath` under its old name. -/
+abbrev CanonicalSymmetricParticlePath := RandomWalkPath
 
 namespace EntropyNat
 

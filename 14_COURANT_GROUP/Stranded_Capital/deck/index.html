@@ -1,0 +1,318 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stranded capital after the midterms</title><style>:root {--bg:#F2F4F3;--ink:#17202D;--muted:#525C6A;--navy:#14213D;--blue:#2B66D9;--blue2:#9DB8EC;--tint:#DCE6F8;--amber:#C27A12;--amberTint:#F5E6CC;--card:#FBFCFC;--line:#CDD3DA}
+body {font-family:"Inter", Arial, sans-serif;line-height:1.35;color:var(--ink)}
+section {padding:112px 128px 112px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:44px;box-sizing:border-box}
+h1, h2, h3 {font-family:"Space Grotesk", Arial, sans-serif;margin:0}
+h2 {font-size:60px;line-height:1.1;font-weight:600;color:var(--navy)}
+h3 {font-size:40px;line-height:1.15;font-weight:600;color:var(--navy)}
+p {margin:0}
+.lead {font-size:32px;color:var(--muted);max-width:1500px}
+.src {font-size:24px;color:var(--muted);margin-top:auto}
+.legend {font-size:28px;color:var(--muted)}
+.key {display:inline-block;width:28px;height:20px;border-radius:4px;vertical-align:middle}
+.key.op {background:var(--blue)}
+.key.plan {background:var(--line)}
+
+.dark {background:var(--navy);color:#EEF2F7}
+.dark h1, .dark h2 {color:#F4F6F9}
+.kicker {font-size:28px;font-weight:600;color:#9DB8EC;letter-spacing:0.04em}
+.cover {justify-content:center;gap:40px;padding:128px 160px}
+.cover h1 {font-size:120px;line-height:1.02;font-weight:600}
+.cover .sub, .divider .sub {font-size:40px;color:#C3CFE3;max-width:1300px}
+.cover .meta {font-size:26px;color:#A8B4CA;margin-top:48px}
+.divider {justify-content:center;padding:128px 160px}
+.divider h2 {font-size:96px}
+
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.card {background:var(--card);border-radius:16px;padding:52px 52px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.card .txt {font-size:34px;color:var(--muted);line-height:1.4}
+.card.accent {background:var(--tint)}
+
+.nums4 {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.numcard {background:var(--card);border-radius:16px;padding:48px 40px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.numcard .big {font-family:"Space Grotesk", Arial, sans-serif;font-size:72px;font-weight:600;color:var(--blue);line-height:1}
+.numcard .huge {font-size:168px}
+.numcard .cap {font-size:32px;color:var(--muted);line-height:1.35}
+.numcard.tall {padding:72px 64px}
+.numcard.amber .big {color:var(--amber)}
+.cards .numcard .big {font-size:96px}
+.cards .numcard .big.mid {font-size:76px}
+
+.timeline {display:flex;flex-direction:column;border-top:3px solid var(--navy)}
+.tl-row {display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:24px 0;border-bottom:2px solid var(--line)}
+.tl-date {font-family:"Space Grotesk", Arial, sans-serif;font-size:34px;font-weight:600;color:var(--blue)}
+.tl-text {font-size:32px}
+
+.bars {display:flex;flex-direction:column;gap:36px}
+.brow {display:flex;align-items:center;gap:24px}
+.brow.tight {gap:24px}
+.bname {width:380px;font-size:32px;font-weight:600;text-align:right;flex-shrink:0}
+.bname.wide {width:480px}
+.bars.dense {gap:24px}
+.bars.dense .bar {height:50px}
+.bar {height:60px;border-radius:6px;background:var(--blue);flex-shrink:0}
+.bar.mod {background:var(--blue2)}
+.bar.warn {background:var(--amber)}
+.bar.plan {background:var(--line);display:flex}
+.bar.op {height:60px;border-radius:6px;background:var(--blue)}
+.bval {font-size:32px;color:var(--ink)}
+
+.cols2 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.cols3 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.col {background:var(--card);border-radius:16px;padding:52px 52px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;border-top:8px solid var(--line)}
+.col.good {border-top-color:var(--blue)}
+.col.bad {border-top-color:var(--amber)}
+.col ul {margin:0;padding-left:36px;display:flex;flex-direction:column;gap:28px;font-size:33px;line-height:1.35}
+
+.tbl {border-collapse:collapse;width:100%;font-size:36px}
+.tbl th {text-align:left;padding:24px 26px;color:#F4F6F9;font-weight:600;font-size:28px}
+.tbl tr.head {background:var(--navy)}
+.tbl td {padding:32px 26px;border-bottom:2px solid var(--line)}
+.tbl td.hi {background:var(--tint);font-weight:600}
+.tbl td.soft {color:var(--muted)}
+.tbl.small {font-size:27px}
+.tbl.small td {padding:9px 24px}
+.tbl.small th {padding:16px 24px;font-size:24px}
+
+.close {gap:48px}
+.qlist {margin:0;padding-left:40px;display:flex;flex-direction:column;gap:40px;font-size:38px;line-height:1.35;color:#E3E9F2;max-width:1500px}
+.qlist b {color:#FFFFFF}
+
+.lkeys {display:flex;gap:40px;flex-wrap:wrap}
+.lk {font-size:26px;color:var(--muted)}
+.key.k0 {background:transparent;border:3px dashed var(--blue2);box-sizing:border-box}
+.key.k1 {background:#C9D9F5}
+.key.k2 {background:#7FA3E6}
+.key.k3 {background:var(--blue)}
+.ladder {display:flex;flex-direction:column;gap:26px}
+.lrow {display:flex;align-items:center;gap:24px}
+.lrow.total {padding-bottom:26px;border-bottom:2px solid var(--line)}
+.lname {width:240px;font-size:32px;font-weight:600;text-align:right;flex-shrink:0}
+.lrow.total .lname {color:var(--navy)}
+.ltrack {width:760px;height:56px;display:flex;flex-shrink:0}
+.seg {height:56px;flex-shrink:0;box-sizing:border-box}
+.seg.s0 {border:3px dashed var(--blue2);border-radius:6px 0 0 6px}
+.seg.s1 {background:#C9D9F5}
+.seg.s2 {background:#7FA3E6}
+.seg.s3 {background:var(--blue);border-radius:0 6px 6px 0}
+.lmark {position:absolute;left:400px;top:-10px;width:0;height:76px;border-left:3px dashed var(--navy)}
+.lval {font-size:30px;color:var(--ink)}
+
+.steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.step {background:var(--card);border-radius:16px;padding:44px 40px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box;border-top:10px solid var(--line)}
+.step .stepnum {font-family:"Space Grotesk", Arial, sans-serif;font-size:96px;font-weight:600;line-height:1;color:var(--navy)}
+.step .txt {font-size:30px;color:var(--muted);line-height:1.4}
+.step.s-meas {border-top-color:var(--navy)}
+.step.s-a {border-top-color:#C9D9F5}
+.step.s-b {border-top-color:#7FA3E6}
+.step.s-c {border-top-color:var(--blue);background:var(--tint)}
+.step.s-c .stepnum {color:var(--blue)}
+
+.hero {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.hero .numcard {padding:48px 56px;gap:18px}
+.hero .numcard .big {font-size:150px}
+.hero .numcard .cap {font-size:30px}
+.dash {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.dash .numcard {padding:30px 28px;gap:12px}
+.dash .numcard .big {font-size:52px}
+.dash .numcard .cap {font-size:24px}
+body{margin:0;background:#14213D;color:#EEF2F7;font-family:Arial,sans-serif;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+main>section{width:1920px;height:1080px;box-sizing:border-box;overflow:auto}
+main>section[hidden]{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;display:flex;gap:20px;align-items:center;justify-content:center;background:#14213D;z-index:10}
+nav span{color:#EEF2F7;font:18px Arial}
+nav button{font:18px Arial;padding:8px 20px;background:#EEF2F7;border:0;color:#14213D;border-radius:3px}nav button:disabled{opacity:.4}
+button:focus-visible{outline:4px solid #C27A12;outline-offset:3px}
+@media print{body{overflow:visible}#stage{position:static;transform:none!important}main>section,main>section[hidden]{display:block!important;break-after:page}nav{display:none}}
+</style></head><body><main id="stage"><section id="cover" class="dark cover">
+<p class="kicker">December 2026 · FatSwarm market analysis</p>
+<h1>Stranded capital<br>after the midterms</h1>
+<p class="sub">Who is exposed, who has capacity, and what a software upgrade changes</p>
+<p class="meta">Analysis as of December 16, 2026. One figure is measured; scenario figures are modelled and labelled.</p>
+</section>
+<section id="headline">
+<h2>The five run 11 GW of AI capacity today;<br>their 2026 budgets were buying 77 GW</h2>
+<div class="hero">
+<div class="numcard amber"><p class="big">11 GW</p><p class="cap">AI capacity running now at Amazon, Microsoft, Alphabet, Meta and Oracle: 14% of plan</p></div>
+<div class="numcard"><p class="big">77 GW</p><p class="cap">AI capacity their 2026 capex was buying: today’s fleet plus about 16.5 GW of new halls filled with new chips</p></div>
+</div>
+<div class="dash">
+<div class="numcard"><p class="big">~$825B</p><p class="cap">2026 capex guidance of the five</p></div>
+<div class="numcard"><p class="big">16.5 GW</p><p class="cap">new power that capex would build, at ~$50B per GW</p></div>
+<div class="numcard amber"><p class="big">44 of 45</p><p class="cap">ballot measures restricting data centers passed, Nov 3</p></div>
+<div class="numcard"><p class="big">35 GW</p><p class="cap">with FatSwarm software on what runs (45%)</p></div>
+<div class="numcard"><p class="big">116 GW</p><p class="cap">adding new chips in existing halls (151%)</p></div>
+</div>
+<p class="src">AI capacity in H200-equivalent GW. Sources: company Q3 2026 guidance; Oracle Q2 FY27; TNND. Capacity figures are this analysis’s scenario model; FatSwarm at 2.5× (measured Nov 19 on Xeon 6; team’s basis on GPUs).</p>
+</section>
+
+<section id="headline-chart">
+<h2>Without a new data center, FatSwarm takes the five<br>from 14% of their 2026 plan to 151%</h2>
+<div class="lkeys"><p class="lk"><span class="key k0"></span> Frozen, as run today</p><p class="lk"><span class="key k1"></span> + FatSwarm software</p><p class="lk"><span class="key k2"></span> + new Nvidia chips in existing power</p><p class="lk"><span class="key k3"></span> + FatSwarm on the new chips</p></div>
+<div class="ladder"><div class="lrow total"><p class="lname">All five</p><div class="ltrack"><div class="seg s0" style="width:56px"></div><div class="seg s1" style="width:124px"></div><div class="seg s2" style="width:84px"></div><div class="seg s3" style="width:340px"></div><div class="lmark"></div></div><p class="lval">14% → 45% → 66% → <b>151%</b></p></div><div class="lrow"><p class="lname">AWS</p><div class="ltrack"><div class="seg s0" style="width:60px"></div><div class="seg s1" style="width:136px"></div><div class="seg s2" style="width:88px"></div><div class="seg s3" style="width:360px"></div><div class="lmark"></div></div><p class="lval">15% → 49% → 71% → <b>161%</b></p></div><div class="lrow"><p class="lname">Microsoft</p><div class="ltrack"><div class="seg s0" style="width:64px"></div><div class="seg s1" style="width:148px"></div><div class="seg s2" style="width:96px"></div><div class="seg s3" style="width:388px"></div><div class="lmark"></div></div><p class="lval">16% → 53% → 77% → <b>174%</b></p></div><div class="lrow"><p class="lname">Google</p><div class="ltrack"><div class="seg s0" style="width:52px"></div><div class="seg s1" style="width:116px"></div><div class="seg s2" style="width:76px"></div><div class="seg s3" style="width:308px"></div><div class="lmark"></div></div><p class="lval">13% → 42% → 61% → <b>138%</b></p></div><div class="lrow"><p class="lname">Meta</p><div class="ltrack"><div class="seg s0" style="width:48px"></div><div class="seg s1" style="width:112px"></div><div class="seg s2" style="width:76px"></div><div class="seg s3" style="width:296px"></div><div class="lmark"></div></div><p class="lval">12% → 40% → 59% → <b>133%</b></p></div><div class="lrow"><p class="lname">Oracle</p><div class="ltrack"><div class="seg s0" style="width:56px"></div><div class="seg s1" style="width:84px"></div><div class="seg s2" style="width:84px"></div><div class="seg s3" style="width:336px"></div><div class="lmark"></div></div><p class="lval">14% → 35% → 56% → <b>140%</b></p></div></div>
+<p class="src">AI output as a share of what one year of 2026 capex was buying (dashed line = 100%). Capex at ~$50B/GW; new chips ~4× an H200 per MW (InferenceX); FatSwarm at 2.5× on every GPU, old and new (team’s basis); power held fixed. Modelled.</p>
+</section>
+<section id="headline-path">
+<h2>With FatSwarm on every GPU, the five pass<br>their plan without a single new data center</h2>
+<div class="steps">
+<div class="step s-meas"><p class="stepnum">2.5×</p><h3>Measured today</h3><p class="txt">Gnat ran at 2.5× an H200 per megawatt on Xeon 6 servers, November 19, 2026</p></div>
+<div class="step s-a"><p class="stepnum">45%</p><h3>Software only</h3><p class="txt">FatSwarm on the GPUs and general-purpose servers already running</p></div>
+<div class="step s-b"><p class="stepnum">66%</p><h3>+ chips in existing halls</h3><p class="txt">About a third of the budget buys new chips for power already connected</p></div>
+<div class="step s-c"><p class="stepnum">151%</p><h3>+ FatSwarm on them</h3><p class="txt">More than the budgets planned to build, on the power already connected</p></div>
+</div>
+<p class="lead">Mosquito (20×+) and Honey Bee (30×+) are targets beyond these figures, not results.</p>
+<p class="src">Share of what 2026 budgets were buying, the five combined. Detail by company on slide 18.</p>
+</section>
+<section id="gw-gap">
+<h2>Nearly as much power is being built as runs today</h2>
+<div class="pair">
+<div class="numcard tall"><p class="big huge">65 GW</p><p class="cap">of US data centers running</p></div>
+<div class="numcard tall amber"><p class="big huge">58 GW</p><p class="cap">under construction (Wood Mackenzie counts nearly 80 GW)</p></div>
+</div>
+<p class="lead">Most of the gap is built on borrowed and pledged money: AI-linked debt issuance passed $680B through October. That building now meets moratoriums, grid queues and a federal bill.</p>
+<p class="src">Sources: Cleanview via DCD; Wood Mackenzie; Federal Reserve Financial Stability Report.</p>
+</section>
+<section id="bottom-line">
+<h2>AI capacity became a permission problem,<br>not a capital problem</h2>
+<div class="cards">
+<div class="card"><h3>New building is blocked</h3><p class="txt">Restrictions passed in 44 of 45 ballot measures. Six states have moratoriums, and a federal bill would pause AI sites of 20 MW and up.</p></div>
+<div class="card"><h3>The debt loop is exposed</h3><p class="txt">Nvidia’s late 10-Q shows up to $118B of guarantees behind customers’ data centers. Lenders now charge more for debt on campuses not yet built.</p></div>
+<div class="card accent"><h3>Running power is what counts</h3><p class="txt">FatSwarm adds AI output to megawatts already permitted and running, on installed hardware, without tying the buyer to one chip vendor.</p></div>
+</div>
+<p class="src">Sources: AP via OPB, Ballotpedia, ppc.land, Nvidia 10-Q via TIKR, Reuters/LSEG via FourWeekMBA.</p>
+</section>
+<section id="rules">
+<h2>The new rules target new data centers;<br>running ones keep going</h2>
+<div class="timeline"><div class="tl-row"><p class="tl-date">Jun 18</p><p class="tl-text">FERC orders all six grid operators to justify or reform how large loads connect</p></div><div class="tl-row"><p class="tl-date">Nov 3</p><p class="tl-text">Restrictions pass in 44 of 45 counted ballot measures; Democrats win both chambers</p></div><div class="tl-row"><p class="tl-date">Nov 4–7</p><p class="tl-text">Texas elects a governor pledging to pause new data centers; Georgia plans a pause</p></div><div class="tl-row"><p class="tl-date">Dec 3</p><p class="tl-text">Six state moratoriums in force; four states pause data-center tax incentives</p></div><div class="tl-row"><p class="tl-date">Dec 9</p><p class="tl-text">Hawley bill: one-year pause on AI data centers of 20 MW or more, upgrades included</p></div></div>
+<p class="src">Sources: Willkie, TNND, NBC, ABC13, NeoTeo, Ballotpedia, ppc.land. All dates 2026.</p>
+</section>
+<section id="debt-loop">
+<h2>Nvidia now stands behind its customers’ new campuses</h2>
+<div class="nums4">
+<div class="numcard"><p class="big">$118B</p><p class="cap">maximum guarantee exposure in Nvidia’s Dec 9 10-Q</p></div>
+<div class="numcard"><p class="big">$105B</p><p class="cap">of it backing one OpenAI affiliate’s Ohio leases</p></div>
+<div class="numcard"><p class="big">+118bp</p><p class="cap">data-center project bond spreads in three months, vs +18 for big clouds</p></div>
+<div class="numcard"><p class="big">~1,200bp</p><p class="cap">cost of insuring CoreWeave debt against default</p></div>
+</div>
+<p class="lead">Nvidia invests in customers and guarantees their leases; they borrow against the guarantees and buy Nvidia GPUs. A permit delay or a tenant default sends the risk back to the supplier.</p>
+<p class="src">Sources: Nvidia 10-Q via TIKR; Reuters/LSEG via FourWeekMBA; Private Equity Wire.</p>
+</section>
+<section id="promised">
+<h2>Stargate has 15 GW planned for every GW running</h2>
+<p class="legend"><span class="key op"></span> running now &nbsp;&nbsp; <span class="key plan"></span> contracted or planned, not yet running</p>
+<div class="bars"><div class="brow"><p class="bname">OpenAI Stargate</p><div class="bar plan" style="width:828px"><div class="bar op" style="width:55px"></div></div><p class="bval">15.0× · 0.6 of 9.0 GW</p></div><div class="brow"><p class="bname">IREN</p><div class="bar plan" style="width:460px"><div class="bar op" style="width:44px"></div></div><p class="bval">10.4× · 0.48 of 5.0 GW</p></div><div class="brow"><p class="bname">Nebius</p><div class="bar plan" style="width:460px"><div class="bar op" style="width:83px"></div></div><p class="bval">5.6× · 0.9 of 5.0 GW</p></div><div class="brow"><p class="bname">Oracle for OpenAI</p><div class="bar plan" style="width:524px"><div class="bar op" style="width:110px"></div></div><p class="bval">4.8× · 1.2 of 5.7 GW</p></div><div class="brow"><p class="bname">CoreWeave</p><div class="bar plan" style="width:423px"><div class="bar op" style="width:156px"></div></div><p class="bval">2.7× · 1.7 of 4.6 GW</p></div><div class="brow"><p class="bname">xAI (Memphis)</p><div class="bar plan" style="width:184px"><div class="bar op" style="width:169px"></div></div><p class="bval">1.1× · 1.84 of 2.0 GW</p></div></div>
+<p class="src">Sources: company Q3 2026 results; Oracle Q2 FY27; Epoch AI (Stargate, Apr 2026); Cleanview (xAI). Nebius figure is its end-2026 target.</p>
+</section>
+<section id="part-fleet" class="dark divider">
+<p class="kicker">Part 2</p>
+<h2>FatSwarm on hardware that already runs</h2>
+<p class="sub">Measured: 2.5X an Nvidia H200 in AI output per megawatt, on Xeon 6 servers, November 19, 2026.</p>
+</section>
+<section id="fleet-gens">
+<h2>Every server CPU since 2016 beats an H200<br>per megawatt in the swarm</h2>
+<div class="bars dense"><div class="brow tight"><p class="bname wide">Xeon E5 v4 (2016)</p><div class="bar mod" style="width:356px"></div><p class="bval">1.08</p></div><div class="brow tight"><p class="bname wide">Xeon Skylake (2017)</p><div class="bar mod" style="width:419px"></div><p class="bval">1.27</p></div><div class="brow tight"><p class="bname wide">Xeon Cascade Lake (2019)</p><div class="bar mod" style="width:462px"></div><p class="bval">1.40</p></div><div class="brow tight"><p class="bname wide">Xeon Ice Lake (2021)</p><div class="bar mod" style="width:508px"></div><p class="bval">1.54</p></div><div class="brow tight"><p class="bname wide">AMD EPYC Genoa (2022)</p><div class="bar mod" style="width:858px"></div><p class="bval">2.60</p></div><div class="brow tight"><p class="bname wide">Xeon Sapphire Rapids (2023)</p><div class="bar mod" style="width:591px"></div><p class="bval">1.79</p></div><div class="brow tight"><p class="bname wide">Xeon Emerald Rapids (2023)</p><div class="bar mod" style="width:686px"></div><p class="bval">2.08</p></div><div class="brow tight"><p class="bname wide">Xeon 6 (2024)</p><div class="bar " style="width:825px"></div><p class="bval">2.50 measured</p></div></div>
+<p class="src">AI output per MW in H200s (H200 = 1.00). Xeon 6 measured; others modelled from it by memory bandwidth per socket watt (spec sheets).</p>
+</section>
+<section id="fleet-value">
+<h2>A paid-off fleet becomes AI capacity<br>for the price of its power</h2>
+<div class="cards">
+<div class="numcard"><p class="big">1.5</p><p class="cap">H200s of AI output per MW from a mixed 2016–2023 fleet (modelled)</p></div>
+<div class="numcard"><p class="big">$177M</p><p class="cap">of H200 servers not bought: 10,000 servers giving half their time to the swarm</p></div>
+<div class="numcard"><p class="big mid">$0.08–0.10</p><p class="cap">per H200-equivalent hour in energy on owned servers, vs ~$1.10 for an owned H200</p></div>
+</div>
+<p class="lead">Rented spot Xeon 6 capacity costs about $3.09 per H200-equivalent hour, near H200 spot rental at $3.32. Its value is availability in any region within the hour, not price.</p>
+<p class="src">Sources: AMCompute (H200 server ~$340K, ~10 kW); Holori (AWS spot); Spheron (H200 rental). Power at $0.08/kWh, PUE 1.3.</p>
+</section>
+<section id="depreciation">
+<h2>Earning longer halves the yearly cost<br>of the same servers</h2>
+<p class="legend">Annual depreciation per $1 billion of servers, by useful life</p>
+<div class="bars"><div class="brow"><p class="bname">5 years</p><div class="bar " style="width:800px"></div><p class="bval">$200M a year</p></div><div class="brow"><p class="bname">6 years</p><div class="bar " style="width:668px"></div><p class="bval">$167M a year</p></div><div class="brow"><p class="bname">8 years</p><div class="bar mod" style="width:500px"></div><p class="bval">$125M a year</p></div><div class="brow"><p class="bname">10 years</p><div class="bar mod" style="width:400px"></div><p class="bval">$100M a year</p></div></div>
+<p class="lead">Servers are usually written off over five to six years. If even 2016 Xeons still beat an H200 per megawatt, replacement can wait until a server is no longer worth its megawatt. Book life is for auditors to judge from actual use.</p>
+</section>
+<section id="exposure">
+<h2>Who has the megawatts,<br>and who has only the money</h2>
+<div class="cols2">
+<div class="col good"><h3>Has capacity</h3>
+<ul><li><b>AWS, Microsoft, Google:</b> ~6.2, ~5.4, ~4.7 GW running; cash flow pays for building</li>
+<li><b>xAI:</b> ~1.8 GW running, the largest US campus; little left to build</li>
+<li><b>Meta:</b> ~3.1 GW running; exposed through its guarantee on Hyperion’s $27B debt</li></ul></div>
+<div class="col bad"><h3>At risk</h3>
+<ul><li><b>Stargate:</b> ~0.6 GW running against more than 9 GW planned</li>
+<li><b>Oracle:</b> ~$135B debt; free cash flow −$24.4B last quarter</li>
+<li><b>CoreWeave:</b> 2.9 GW still to build, on debt above its market value</li>
+<li><b>Nebius, IREN:</b> large gaps, cushioned by prepayments and owned power</li></ul></div>
+</div>
+<p class="src">Hyperscaler running GW are Q1 2026 estimates (Lambda Finance). Other figures: company results and filings, Q3 2026 to Dec 14.</p>
+</section>
+<section id="part-freeze" class="dark divider">
+<p class="kicker">Part 3 · Scenario</p>
+<h2>Building stops completely</h2>
+<p class="sub">No new buildings and no new power. Only a software upgrade with FatSwarm can add AI output.</p>
+</section>
+<section id="us-output">
+<h2>Software alone could triple US AI output<br>on today’s power</h2>
+<p class="lead">About 20 GW of AI servers and 20 GW of general-purpose servers run today. GPUs typically run at 10–20% of peak; the team’s basis for the swarm is at least 60%, taken here as 2.5X.</p>
+<table class="tbl"><tr class="head"><th>Server time given to the swarm</th><th>AI servers at 2.5X</th><th>+ general-purpose</th><th>Total</th><th>vs today’s ~20</th></tr>
+<tr><td>30%</td><td>~50</td><td>~8.8</td><td>~59</td><td><b>2.9×</b></td></tr>
+<tr><td>50%</td><td>~50</td><td>~14.6</td><td>~65</td><td><b>3.2×</b></td></tr>
+<tr><td>100%</td><td>~50</td><td>~29</td><td>~79</td><td><b>3.9×</b></td></tr></table>
+<p class="src">H200-equivalent GW. AI share of power from Gartner (31% in 2026). GPU gain is the team’s stated basis, not yet measured on H100/H200 at scale.</p>
+</section>
+<section id="coverage">
+<h2>Frozen, CoreWeave nearly covers its contracts;<br>Stargate cannot</h2>
+<p class="legend">Share of power owed to customers that running GPUs can deliver with FatSwarm at 2.5×</p>
+<div class="bars dense"><div class="brow"><p class="bname">xAI</p><div class="bar " style="width:759px"></div><p class="bval"><b>230%</b> · 2.3× what it planned</p></div><div class="brow"><p class="bname">CoreWeave</p><div class="bar " style="width:304px"></div><p class="bval"><b>92%</b> · 111–222% at 3–6×</p></div><div class="brow"><p class="bname">Oracle for OpenAI</p><div class="bar warn" style="width:175px"></div><p class="bval"><b>53%</b> · 63–126% at 3–6×</p></div><div class="brow"><p class="bname">Nebius</p><div class="bar warn" style="width:148px"></div><p class="bval"><b>45%</b> · 54–108% at 3–6×</p></div><div class="brow"><p class="bname">IREN</p><div class="bar warn" style="width:79px"></div><p class="bval"><b>24%</b> · 29–58% at 3–6×</p></div><div class="brow"><p class="bname">OpenAI Stargate</p><div class="bar warn" style="width:56px"></div><p class="bval"><b>17%</b> · 20–40% at 3–6×</p></div></div>
+<p class="src">Running GPU GW × 2.5 against contracted or secured GW, taken at face value. Whether a contract in megawatts can be met with output is a question for each contract.</p>
+</section>
+<section id="budgets">
+<h2>With FatSwarm on all chips, all nine pass plan</h2>
+<table class="tbl small"><tr class="head"><th>Share of what 2026 capex was buying</th><th>Freeze</th><th>+ FatSwarm</th><th>+ new chips in existing power</th><th>+ FatSwarm on the new chips</th></tr>
+<tr><td><b>AWS</b></td><td>15%</td><td class="hi">49%</td><td>71%</td><td class="soft">161%</td></tr><tr><td><b>Microsoft</b></td><td>16%</td><td class="hi">53%</td><td>77%</td><td class="soft">174%</td></tr><tr><td><b>Google</b></td><td>13%</td><td class="hi">42%</td><td>61%</td><td class="soft">138%</td></tr><tr><td><b>Meta</b></td><td>12%</td><td class="hi">40%</td><td>59%</td><td class="soft">133%</td></tr><tr><td><b>Oracle</b></td><td>14%</td><td class="hi">35%</td><td>56%</td><td class="soft">140%</td></tr><tr><td><b>CoreWeave</b></td><td>36%</td><td class="hi">90%</td><td>136%</td><td class="soft">321%</td></tr><tr><td><b>Nebius</b></td><td>29%</td><td class="hi">74%</td><td>118%</td><td class="soft">290%</td></tr><tr><td><b>xAI</b></td><td>53%</td><td class="hi">134%</td><td>167%</td><td class="soft">302%</td></tr><tr><td><b>IREN</b></td><td>40%</td><td class="hi">100%</td><td>143%</td><td class="soft">317%</td></tr></table>
+<p class="src">One year of capex at ~$50B/GW; new chips ~4× an H200 per MW (InferenceX); refresh at ~$26B/GW; power held fixed.</p>
+</section>
+<section id="measured">
+<h2>What is measured, and what is modelled</h2>
+<div class="cols3">
+<div class="col good"><h3>Measured</h3><ul><li>Gnat (router v0): 2.5× an H200 and 103× an Intel server in AI output per MW, Nov 19, 2026</li></ul></div>
+<div class="col"><h3>Team’s stated basis</h3><ul><li>GPUs from 10–20% to at least 60% of peak; 2.5× used</li><li>Swarm runs across WebGPU, Metal and Intel; no cell carries the model</li></ul></div>
+<div class="col bad"><h3>Modelled or targeted</h3><ul><li>Older CPUs, scaled by memory bandwidth per watt</li><li>Hyperscaler 50/50 server split; ~$50B per GW</li><li>Mosquito 20×+, Honey Bee 30×+ are targets</li></ul></div>
+</div>
+</section>
+<section id="open" class="dark close">
+<h2>Open questions before partners see this</h2>
+<ul class="qlist">
+<li><b>Prepayment:</b> no source shows AWS prepaid Nvidia; say “committed”, not “prepaid”.</li>
+<li><b>Upgrades:</b> Hawley’s bill covers upgrades too; software on installed hardware is the strongest form of the argument.</li>
+<li><b>Take-or-pay:</b> confirm the 60–85% floor on colocation power before quoting it.</li>
+<li><b>Licensing:</b> Courant Group terms for data-center owners are planned, not final.</li>
+<li><b>Federal path:</b> watch whether the new Congress pre-empts or adds to state moratoriums.</li>
+</ul>
+</section></main><nav aria-label="Slide navigation"><button id="previous" type="button">Previous</button><span id="position" aria-live="polite"></span><button id="next" type="button">Next</button></nav><script>(function(){
+ 'use strict';
+ const byId=id=>document.getElementById(id);
+ const sections=[...document.querySelectorAll('main > section')];
+ let current=0;
+ function resize(){
+  const scale=Math.min(innerWidth/1920,(innerHeight-64)/1080);
+  byId('stage').style.transform='scale('+Math.max(.1,scale)+')';
+ }
+ function go(index){
+  current=Math.max(0,Math.min(sections.length-1,index));
+  sections.forEach((s,i)=>{s.hidden=i!==current;s.setAttribute('aria-hidden',String(i!==current));});
+  byId('position').textContent=(current+1)+' / '+sections.length;
+  byId('previous').disabled=current===0;byId('next').disabled=current===sections.length-1;
+  history.replaceState(null,'','#'+sections[current].id);resize();
+ }
+ const at=()=>Math.max(0,sections.findIndex(s=>s.id===location.hash.slice(1)));
+ byId('previous').onclick=()=>go(current-1);byId('next').onclick=()=>go(current+1);
+ addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(current+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1);}
+ });
+ addEventListener('resize',resize);
+ addEventListener('hashchange',()=>go(at()));
+ go(at());
+})();
+</script></body></html>

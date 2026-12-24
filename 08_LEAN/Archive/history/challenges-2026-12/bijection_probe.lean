@@ -1,0 +1,19 @@
+import InformationTheory.EntropyNumber.Basic
+import InformationTheory.EntropyNumber.Int
+import InformationTheory.EntropyNumber.Rat
+import InformationTheory.EntropyNumber.Real
+import InformationTheory.EntropyNumber.ContinuumHypothesis
+import InformationTheory.Complexity.SetRFL
+import InformationTheory.Complexity.PPNP
+import InformationTheory.Complexity.StandardComplexity
+
+open InformationTheory
+#print axioms InformationTheory.EntropyNat.entropyNatEquivNat
+#print axioms entropyIntEquivInt
+#print axioms entropyRatEquivRat
+#print axioms entropyRealEquivReal
+#print axioms cardinality_is_beth
+#print axioms InformationTheory.P_eq_NP
+#print axioms InformationTheory.P_eq_NP_info
+#print axioms InformationTheory.P_eq_NP_info_standard
+#print axioms InformationTheory.L_SAT_in_P_standard

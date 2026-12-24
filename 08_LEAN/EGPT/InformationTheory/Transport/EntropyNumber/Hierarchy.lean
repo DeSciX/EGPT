@@ -14,6 +14,12 @@ public import InformationTheory.Transport.EntropyNumber.Real
 
 This file holds the readings of `InformationTheory.EntropyNumber.Hierarchy` in Mathlib's cardinals: the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+* `cardinal_of_level` — cardinalities follow the Beth sequence.
+* `cardinal_L0_operator` — the L0-to-L0 operator space has
+  cardinality `ℶ₂`.
 -/
 
 @[expose] public section

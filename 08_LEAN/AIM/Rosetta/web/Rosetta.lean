@@ -1,5 +1,6 @@
 import Rosetta.Foundation.Basics
 import Rosetta.Foundation.Ladder
+import Rosetta.Foundation.Table
 import Rosetta.Foundation.Ring
 import Rosetta.Foundation.RingStep
 import Rosetta.Foundation.RingNormal

@@ -17,21 +17,26 @@ public import Mathlib.Algebra.Order.Ring.Unbundled.Rat
 
 The rationals viewed as asymmetric particle history PMFs. An `EntropyRat` is a
 `List Bool` in canonical form `sign :: 1…1 ++ 0…0` where the count of `true`s
-is the numerator and the count of `false`s is the denominator. This gives a
-bijection `EntropyRat ≃ ℚ`.
+is the numerator and the count of `false`s is the denominator.
 
 ## Main definitions
 
 * `EntropyRat.IsCanonical` — predicate for canonical rational form.
 * `EntropyRat` — the subtype `{ l : List Bool // EntropyRat.IsCanonical l }`.
 * `EntropyRat.num` / `EntropyRat.den` / `EntropyRat.sign` — projections.
-* `EntropyRat.toRat` / `EntropyRat.ofRat` — bijection with `ℚ`.
-* `entropyRatEquivRat` — the bundled equivalence `EntropyRat ≃ ℚ`.
+* `EntropyRat.ofRat` — the canonical form of a rational of Mathlib.
 
 ## Main results
 
-(No standalone theorems; the key result is the construction of the
-equivalence `entropyRatEquivRat : EntropyRat ≃ ℚ`.)
+* `EntropyRat.parts` — the facts of the canonical form, on the projections.
+* `EntropyRat.toRat` — the rational a canonical form spells, by the constructor of `ℚ`.
+* `entropyRatEquivRat` — the equivalence `EntropyRat ≃ ℚ` (`ofRat_toRat`, `toRat_ofRat`), free of
+  `Classical.choice`.
+
+## The transport side
+
+`InformationTheory.Transport.EntropyNumber.Rat` holds one fact, `EntropyRat.toRat_eq_mkRat`, which
+names Lean's `mkRat` and so depends on `Classical.choice`. This file is free of choice.
 -/
 
 @[expose] public section
@@ -110,5 +115,87 @@ def EntropyRat.ofRat (q_in : ℚ) : EntropyRat :=
       dsimp [s, p]
       have h_num_zero : q_in.num = 0 := Int.natAbs_eq_zero.mp hp_eq_zero
       rw [h_num_zero]; simp⟩
+
+/-- THE PARTS OF A CANONICAL FORM: the list is its sign, then `num` trues, then `den` falses; the
+denominator is positive, the two counts are coprime, and zero carries the sign `true`. The facts
+the predicate `IsCanonical` holds, stated on the projections. -/
+theorem EntropyRat.parts (r : EntropyRat) :
+    r.val = [r.sign] ++ List.replicate r.num true ++ List.replicate r.den false ∧
+    r.den > 0 ∧ Nat.Coprime r.num r.den ∧ (r.num = 0 → r.sign = true) := by
+  rcases r with ⟨l, s, p, q, h, hq, hc, hz⟩
+  subst h
+  have hn : EntropyRat.num ⟨[s] ++ List.replicate p true ++ List.replicate q false,
+      ⟨s, p, q, rfl, hq, hc, hz⟩⟩ = p := by
+    simp [EntropyRat.num, List.count_append, List.count_replicate]
+  have hd : EntropyRat.den ⟨[s] ++ List.replicate p true ++ List.replicate q false,
+      ⟨s, p, q, rfl, hq, hc, hz⟩⟩ = q := by
+    simp [EntropyRat.den, List.count_append, List.count_replicate]
+  have hs : EntropyRat.sign ⟨[s] ++ List.replicate p true ++ List.replicate q false,
+      ⟨s, p, q, rfl, hq, hc, hz⟩⟩ = s := by
+    simp [EntropyRat.sign]
+  rw [hn, hd, hs]
+  exact ⟨rfl, hq, hc, hz⟩
+
+/-- Decodes the rational `p/q` from its canonical `List Bool` representation, by the constructor
+of `ℚ` itself: the canonical form already holds a positive denominator and coprime counts, so
+nothing is normalised (`mkRat` is not called). -/
+def EntropyRat.toRat (r : EntropyRat) : ℚ where
+  num := if r.sign then (r.num : ℤ) else -(r.num : ℤ)
+  den := r.den
+  den_nz := Nat.pos_iff_ne_zero.mp r.parts.2.1
+  reduced := by
+    have h := r.parts.2.2.1
+    cases r.sign <;> simpa using h
+
+/-- the sign of the canonical form of a rational -/
+theorem EntropyRat.ofRat_sign (q : ℚ) : (EntropyRat.ofRat q).sign = decide (0 ≤ q.num) := by
+  simp [EntropyRat.ofRat, EntropyRat.sign]
+
+/-- the numerator count of the canonical form of a rational -/
+theorem EntropyRat.ofRat_num (q : ℚ) : (EntropyRat.ofRat q).num = q.num.natAbs := by
+  simp [EntropyRat.ofRat, EntropyRat.num, List.count_append, List.count_replicate]
+
+/-- the denominator count of the canonical form of a rational -/
+theorem EntropyRat.ofRat_den (q : ℚ) : (EntropyRat.ofRat q).den = q.den := by
+  simp [EntropyRat.ofRat, EntropyRat.den, List.count_append, List.count_replicate]
+
+/-- a canonical form, decoded and encoded again, is itself -/
+theorem EntropyRat.ofRat_toRat (r : EntropyRat) : EntropyRat.ofRat r.toRat = r := by
+  apply Subtype.ext
+  obtain ⟨hv, hq, hc, hz⟩ := r.parts
+  rw [hv]
+  show [decide (0 ≤ (if r.sign then (r.num : ℤ) else -(r.num : ℤ)))]
+      ++ List.replicate (if r.sign then (r.num : ℤ) else -(r.num : ℤ)).natAbs true
+      ++ List.replicate r.den false = _
+  cases hs : r.sign with
+  | true =>
+    have h0 : (0 : ℤ) ≤ (r.num : ℤ) := Int.natCast_nonneg _
+    simp only [ite_true, Int.natAbs_natCast, decide_eq_true h0]
+  | false =>
+    have hp : r.num ≠ 0 := fun h0 => by have := hz h0; rw [hs] at this; cases this
+    have hlt : ¬ (0 : ℤ) ≤ -(r.num : ℤ) := fun h =>
+      hp (Int.ofNat.inj (Int.le_antisymm (Int.neg_nonneg.mp h) (Int.natCast_nonneg _)))
+    simp only [Bool.false_eq_true, ite_false, Int.natAbs_neg, Int.natAbs_natCast,
+      decide_eq_false hlt]
+
+/-- a rational, encoded and decoded again, is itself -/
+theorem EntropyRat.toRat_ofRat (q : ℚ) : (EntropyRat.ofRat q).toRat = q := by
+  apply Rat.ext
+  · show (if (EntropyRat.ofRat q).sign then ((EntropyRat.ofRat q).num : ℤ)
+        else -((EntropyRat.ofRat q).num : ℤ)) = q.num
+    rw [EntropyRat.ofRat_sign, EntropyRat.ofRat_num]
+    by_cases h : 0 ≤ q.num
+    · rw [decide_eq_true h, if_pos rfl]; exact Int.natAbs_of_nonneg h
+    · rw [decide_eq_false h, if_neg Bool.false_ne_true,
+        Int.ofNat_natAbs_of_nonpos (Int.le_of_lt (Int.not_le.mp h)), Int.neg_neg]
+  · exact EntropyRat.ofRat_den q
+
+/-- The canonical equivalence `EntropyRat ≃ ℚ`: forward `toRat`, back `ofRat`. Both directions are
+computable and the declaration prints `propext` and `Quot.sound` only. -/
+def entropyRatEquivRat : EntropyRat ≃ ℚ where
+  toFun := EntropyRat.toRat
+  invFun := EntropyRat.ofRat
+  left_inv := EntropyRat.ofRat_toRat
+  right_inv := EntropyRat.toRat_ofRat
 
 end InformationTheory

@@ -129,6 +129,7 @@ def ReadHead.run : ReadHead → ReadHead
   | { remaining := _ :: rest, steps := s } =>
       ReadHead.run { remaining := rest, steps := s + 1 }
 termination_by head => head.remaining.length
+decreasing_by exact Nat.lt_succ_self _
 
 /--
 **The time complexity of a program in the computation model**: the number
@@ -143,17 +144,6 @@ def timeComplexity (prog : ComputerProgram) : ℕ :=
 /-!
 ### Core Theorems: Time Complexity = Tape Length
 -/
-
-set_option linter.flexible false in
-/--
-After running the read head on a tape, the remaining tape is empty.
-Every bit has been processed.
--/
-theorem ReadHead.run_exhausts (head : ReadHead) :
-    (head.run).remaining = [] := by
-  induction head using ReadHead.run.induct with
-  | case1 s => simp [ReadHead.run]; exact rfl
-  | case2 bit rest s ih => simp [ReadHead.run]; exact ih
 
 set_option linter.flexible false in
 /--
@@ -195,20 +185,6 @@ theorem timeComplexity_eq_length
     (prog : ComputerProgram) :
     timeComplexity prog = prog.length := by
   simp [timeComplexity, ReadHead.init, ReadHead.run_steps]
-
-/--
-Time complexity of the empty program is zero.
--/
-@[simp] theorem timeComplexity_nil :
-    timeComplexity ([] : ComputerProgram) = 0 :=
-  timeComplexity_eq_length []
-
-/--
-Time complexity of a single instruction is one.
--/
-@[simp] theorem timeComplexity_singleton (b : Bool) :
-    timeComplexity [b] = 1 :=
-  timeComplexity_eq_length [b]
 
 /-! ## Chain 1 declarations — NDM address walk, entropy
     walk, circuit eval
@@ -282,7 +258,12 @@ theorem literalAddress_lt_two_k {k : ℕ}
     literalAddress lit < 2 * k := by
   simp only [literalAddress, Literal.toNat]
   have h := lit.particle_idx.isLt
-  by_cases hp : lit.polarity <;> simp [hp] <;> omega
+  -- the polarity bit adds 0 or 1 to `2 * idx`, and `idx < k`
+  cases lit.polarity
+  · show 2 * lit.particle_idx.val + 0 < 2 * k
+    omega
+  · show 2 * lit.particle_idx.val + 1 < 2 * k
+    omega
 
 /--
 **NDM address-space walk: endpoint-free clause-by-clause address
@@ -365,10 +346,11 @@ theorem ndmWalkComplexity_polynomial {k : ℕ}
     have h_mul_le := Nat.mul_le_mul_right (2 * k) h_head_bound
     have h_head_cost :
         ((head.map literalAddressPath).map EntropyNat.toNat).sum
-          ≤ k * (2 * k) := by linarith
+          ≤ k * (2 * k) := Nat.le_trans h_head_le h_mul_le
     have h_tail_cost := ih h_tail_bound
     simp only [Function.comp, List.map_map] at h_head_cost h_tail_cost ⊢
-    linarith
+    calc _ ≤ k * (2 * k) + tail.length * (k * (2 * k)) := Nat.add_le_add h_head_cost h_tail_cost
+      _ = (tail.length + 1) * (k * (2 * k)) := by rw [Nat.add_mul, Nat.one_mul, Nat.add_comm]
 
 /-!
 ### NDM Entropy Walk: Conditional Entropy Inside the Machine
@@ -454,20 +436,6 @@ private theorem ndmEntropyStep_composite {k : ℕ}
       state.composite := by
   simp [ndmEntropyStep]
 
-/-- The composite field is preserved by the full foldl walk. -/
-private theorem ndmEntropyWalk_foldl_composite {k : ℕ}
-    (cnf : List (Clause k))
-    (init : NDMEntropyWalkState k) :
-    (cnf.foldl
-      (fun state clause =>
-        ndmEntropyStep clause state) init).composite =
-      init.composite := by
-  induction cnf generalizing init with
-  | nil => simp
-  | cons head tail ih =>
-    simp only [List.foldl_cons]
-    rw [ih, ndmEntropyStep_composite]
-
 /-- Helper: the foldl accumulation pattern for totalEntropy. -/
 private theorem ndmEntropyWalk_foldl_total {k : ℕ}
     (cnf : List (Clause k))
@@ -526,38 +494,6 @@ theorem ndmEntropyWalk_determines_sat {k : ℕ}
     a cnf h_clauses_nonempty).symm.trans
     (evalCNF_true_iff_cnfSharesFactor a cnf).symm
 
-/-- Helper: the foldl accumulation pattern for
-addressRecord. -/
-private theorem ndmEntropyWalk_foldl_addressRecord
-    {k : ℕ}
-    (cnf : List (Clause k))
-    (init : NDMEntropyWalkState k) :
-    (cnf.foldl
-      (fun state clause =>
-        ndmEntropyStep clause state)
-          init).addressRecord =
-      init.addressRecord ++
-        cnf.map (fun clause =>
-          clause.map literalAddressPath) := by
-  induction cnf generalizing init with
-  | nil => simp
-  | cons head tail ih =>
-    simp only [List.foldl_cons, List.map_cons]
-    rw [ih]
-    simp [ndmEntropyStep, List.append_assoc]
-
-/--
-**The entropy walk's address record equals the NDM address walk.**
--/
-theorem ndmEntropyWalk_addresses_eq {k : ℕ}
-    (cnf : SyntacticCNF k)
-    (composite : ℕ) :
-    (ndmEntropyWalk cnf composite).addressRecord =
-      ndmAddressWalk cnf := by
-  unfold ndmEntropyWalk ndmAddressWalk
-  rw [ndmEntropyWalk_foldl_addressRecord]
-  simp [NDMEntropyWalkState.init]
-
 /--
 **SAT iff exists composite with zero entropy walk.**
 -/
@@ -579,38 +515,6 @@ theorem ndmEntropyWalk_sat_iff_exists_zero {k : ℕ}
     exact ⟨a,
       (ndmEntropyWalk_determines_sat cnf a
         h_clauses_nonempty).mpr h_sat⟩
-
-/-- Helper: the foldl accumulation pattern for clauseEntropies
-length. -/
-private theorem
-    ndmEntropyWalk_foldl_clauseEntropies_length
-    {k : ℕ}
-    (cnf : List (Clause k))
-    (init : NDMEntropyWalkState k) :
-    (cnf.foldl
-      (fun state clause =>
-        ndmEntropyStep clause state)
-          init).clauseEntropies.length =
-      init.clauseEntropies.length + cnf.length := by
-  induction cnf generalizing init with
-  | nil => simp
-  | cons head tail ih =>
-    simp only [List.foldl_cons, List.length_cons]
-    rw [ih]
-    simp [ndmEntropyStep, List.length_append]
-    omega
-
-/--
-**The entropy walk clause count equals the CNF clause count.**
--/
-theorem ndmEntropyWalk_clauseEntropies_length {k : ℕ}
-    (cnf : SyntacticCNF k)
-    (composite : ℕ) :
-    (ndmEntropyWalk cnf composite).clauseEntropies.length =
-      cnf.length := by
-  unfold ndmEntropyWalk
-  rw [ndmEntropyWalk_foldl_clauseEntropies_length]
-  simp [NDMEntropyWalkState.init]
 
 /-! ## Circuit SAT via NDM Address Space
 
@@ -644,9 +548,31 @@ addresses.
 -/
 def literalAddressesFromAssignment {k : ℕ}
     (a : Vector Bool k) : Finset ℕ :=
-  Finset.image
-    (fun i => literalAddress (chosenLiteral a i))
-    Finset.univ
+  ⟨((List.finRange k).map (fun i => literalAddress (chosenLiteral a i)) : Multiset ℕ),
+    (List.nodup_finRange k).map (by
+      -- `2 * i + bit_i = 2 * j + bit_j` with both bits at most 1 forces `i = j`
+      intro i j h
+      apply Fin.ext
+      have h' : 2 * i.val + (if a.get i = true then 1 else 0)
+          = 2 * j.val + (if a.get j = true then 1 else 0) := h
+      have hb : ∀ b : Bool, (if b = true then 1 else 0 : ℕ) ≤ 1 := fun b => by
+        cases b
+        · exact Nat.zero_le 1
+        · exact Nat.le_refl 1
+      have h1 := hb (a.get i)
+      have h2 := hb (a.get j)
+      generalize (if a.get i = true then 1 else 0 : ℕ) = x at h' h1
+      generalize (if a.get j = true then 1 else 0 : ℕ) = y at h' h2
+      omega)⟩
+
+private theorem mem_literalAddressesFromAssignment {k : ℕ}
+    (a : Vector Bool k) (n : ℕ) :
+    n ∈ literalAddressesFromAssignment a ↔
+      ∃ i, literalAddress (chosenLiteral a i) = n := by
+  show n ∈ (((List.finRange k).map (fun i => literalAddress (chosenLiteral a i)) :
+      List ℕ) : Multiset ℕ) ↔ _
+  rw [Multiset.mem_coe, List.mem_map]
+  exact ⟨fun ⟨i, _, hi⟩ => ⟨i, hi⟩, fun ⟨i, hi⟩ => ⟨i, List.mem_finRange i, hi⟩⟩
 
 /--
 **The fundamental bridge: `evalLiteral lit a = true` iff
@@ -663,8 +589,7 @@ theorem evalLiteral_iff_mem_literalAddresses {k : ℕ}
     have h_pol :=
       (evalLiteral_eq_true_iff_polarity_eq lit a).mp
         h_eval
-    simp only [literalAddressesFromAssignment,
-      Finset.mem_image, Finset.mem_univ, true_and]
+    rw [mem_literalAddressesFromAssignment]
     refine ⟨lit.particle_idx, ?_⟩
     -- literalAddress lit =
     --   literalAddress (chosenLiteral a lit.particle_idx)
@@ -673,9 +598,7 @@ theorem evalLiteral_iff_mem_literalAddresses {k : ℕ}
     unfold literalAddress chosenLiteral
     simp only [Literal.toNat, h_pol]
   · intro h_mem
-    simp only [literalAddressesFromAssignment,
-      Finset.mem_image, Finset.mem_univ,
-      true_and] at h_mem
+    rw [mem_literalAddressesFromAssignment] at h_mem
     rcases h_mem with ⟨i, h_addr_eq⟩
     -- h_addr_eq : literalAddress lit =
     --   literalAddress (chosenLiteral a i)

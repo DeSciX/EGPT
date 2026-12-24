@@ -173,16 +173,6 @@ theorem two_windows_drift (b : Fin 3) (s : List Placed) (m n : ℕ) (x : Fin 3 �
   refine ⟨?_, window_drift_walls b s (m + n) x⟩
   rw [window_drift_walls, window_drift_walls, window_drift_walls, walk_add]; ring
 
-/-- (W2) the same for the flux -/
-theorem two_windows_flux (b : Fin 3) (s : List Placed) (m n : ℕ) (x : Fin 3 → ℤ) :
-    (windowFlux b (run b m x) (advance s) - windowFlux b (run b m x) s)
-        + (windowFlux b (run b n (walk b m x)) (advance s) - windowFlux b (run b n (walk b m x)) s)
-      = windowFlux b (run b (m + n) x) (advance s) - windowFlux b (run b (m + n) x) s
-    ∧ windowFlux b (run b (m + n) x) (advance s) - windowFlux b (run b (m + n) x) s
-      = wallFlux b x s - wallFlux b (walk b (m + n) x) s := by
-  refine ⟨?_, window_flux_walls b s (m + n) x⟩
-  rw [window_flux_walls, window_flux_walls, window_flux_walls, walk_add]; ring
-
 /-- the run from `x` cut into windows of the lengths `ls`, laid end to end -/
 def cut (b : Fin 3) : List ℕ → (Fin 3 → ℤ) → List (List (Fin 3 → ℤ))
   | [], _ => []

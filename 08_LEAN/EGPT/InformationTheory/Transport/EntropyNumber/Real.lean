@@ -14,6 +14,15 @@ public import InformationTheory.Transport.EntropyNumber.Rat
 
 This file holds the readings of `InformationTheory.EntropyNumber.Real` in Mathlib's reals and cardinals: the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+* `wholeRead`, `fracRead`, `evaluate_binary_sequence` — the reader of a bit stream as a real number,
+  `(ℕ → Bool) → ℝ`.
+* `entropyRealEquivReal` — an equivalence `EntropyReal ≃ ℝ`, taken from the equality of the two
+  cardinals by `Classical.choice`.
+* `cardinal_entropyReal_eq_two_pow_aleph0` — `#EntropyReal = 2 ^ ℵ₀`.
+* `cardinal_entropyReal` — `#EntropyReal = ℶ₁`.
 -/
 
 @[expose] public section
@@ -61,26 +70,25 @@ noncomputable def wholeRead (seq : ℕ → Bool) : ℤ :=
   (if seq (2 * 0) then 1 else -1) *
     (∑' n : ℕ, (if seq (2 * (n + 1)) then (1 : ℤ) else 0) * (2 ^ n : ℤ))
 
-/-- The "Clean Forward Trip": an explicit, constructive surjection from
-information space (`ℕ → Bool`) to the classical continuum (`ℝ`).
+/-- THE READER of a bit stream (`ℕ → Bool`) as a real number: an explicit map, the whole part
+`wholeRead` plus the fractional part `fracRead`.
 
-We split the infinite sequence of bits into even and odd indices:
-- The even bits encode an integer (sign + finite binary expansion).
-- The odd bits encode a fractional part in `[0, 1]` via standard binary series.
+- The even bits spell an integer (bit `0` the sign, then the whole digits).
+- The odd bits spell a fractional part in `[0, 1]` by the standard binary series.
 
-This proves constructively that the discrete information space can generate
-every point in the continuous real line, without invoking `Classical.choice`. -/
+Both parts are infinite sums (`tsum`) and the value is one of Mathlib's reals, so the declaration
+is `noncomputable` and `#print axioms evaluate_binary_sequence` lists `Classical.choice`. That the
+reader reaches every real is `read_digitsOf` (`LongWay/Transport/RealReading.lean`). -/
 noncomputable def evaluate_binary_sequence (seq : ℕ → Bool) : ℝ :=
   (wholeRead seq : ℝ) + fracRead seq
 
-/-- The emergent reals have exactly the same cardinality as `ℝ`
-(the continuum).
+/-- The hierarchy's bijection `EntropyReal ≃ ℝ`, taken by `Classical.choice` from the equality of
+the two cardinals (`cardinal_entropyReal_eq_two_pow_aleph0`, `Cardinal.mk_real`). Neither of its
+directions is the formatter `evaluate_binary_sequence`.
 
-While the forward map (`evaluate_binary_sequence`) is a constructive
-surjection, the return map (`ℝ → EntropyReal`) requires `Classical.choice`
-to select a canonical binary representation for duals (e.g., `0.0111...` vs
-`0.1000...`). We isolate this classical dependency to the `Equiv` itself,
-keeping the generative forward direction clean. -/
+The formatter is a different statement: it is onto ℝ and one-to-one on the streams up to equal
+value (`entropyRealReadEquiv`, `LongWay/Transport/RealReading.lean`); it is not a bijection of
+`EntropyReal`. -/
 noncomputable def entropyRealEquivReal : EntropyReal ≃ ℝ :=
   have h : mk EntropyReal = mk ℝ := by
     calc

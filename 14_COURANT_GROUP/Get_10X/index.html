@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get 10X From the Data Center You Have</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an assembly manual. One objective pinned at the top, six numbered plates that each answer the question the last one raised. */
+:root{
+  --paper:#f3f5f1; --plate:#ffffff; --ink:#15213a; --soft:#56617a; --rule:#cdd3d6;
+  --work:#e8a400; --swarm:#0b7f86; --idle:#b9c0c7; --bad:#b4472e;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f1626; --plate:#172036; --ink:#e9edf3; --soft:#9aa6bb; --rule:#2c3852;
+  --work:#f2b824; --swarm:#39b6bd; --idle:#46526b; --bad:#e2775c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --plate:#172036; --ink:#e9edf3; --soft:#9aa6bb; --rule:#2c3852;
+  --work:#f2b824; --swarm:#39b6bd; --idle:#46526b; --bad:#e2775c; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+.spine{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--plate);border-bottom:3px solid var(--work)}
+.spine div{max-width:780px;margin:0 auto;padding:8px 20px;display:flex;gap:14px;align-items:center;overflow-x:auto;white-space:nowrap}
+.spine b{font:700 .9rem var(--display);font-stretch:80%;letter-spacing:.02em}
+.spine a{font:500 .76rem var(--mono);color:var(--plate);opacity:.6;text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.spine a.on{opacity:1;border-bottom-color:var(--work)}
+main{max-width:780px;margin:0 auto;padding:36px 20px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2{font-family:var(--display);font-stretch:80%;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6.4vw,3.3rem);font-weight:800;line-height:1.02;letter-spacing:-.01em}
+h1 span{display:block;color:var(--swarm)}
+h2{font-size:clamp(1.5rem,4.4vw,2rem);font-weight:700;line-height:1.1}
+p{margin:0;max-width:65ch}
+.lede{font-size:1.15rem}
+header{display:flex;flex-direction:column;gap:18px}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:60px}
+.num{font:500 .8rem var(--mono);color:var(--swarm);letter-spacing:.06em;text-transform:uppercase}
+.so{border-left:4px solid var(--work);padding:4px 0 4px 14px;font-weight:500}
+.plate{background:var(--plate);border:1.5px solid var(--ink);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.plate svg{display:block;width:100%;height:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 .9rem var(--body);color:var(--ink);background:var(--plate);border:1.5px solid var(--ink);border-radius:4px;padding:7px 12px;cursor:pointer}
+button:hover{background:var(--paper)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--plate)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--swarm);outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.read div{border-top:1.5px solid var(--rule);padding-top:6px;font-size:.82rem;color:var(--soft)}
+.read b{display:block;font:500 1.5rem/1.1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--soft)}
+ol.path{margin:0;padding:0;list-style:none;display:grid;gap:0;counter-reset:p}
+ol.path li{counter-increment:p;display:grid;grid-template-columns:2.2em 1fr;gap:4px 8px;padding:9px 0;border-top:1.5px solid var(--rule)}
+ol.path li::before{content:counter(p);font:500 1rem var(--mono);color:var(--swarm)}
+ol.path a{color:var(--ink);font-weight:600;text-decoration-color:var(--rule)}
+ol.path small{grid-column:2;color:var(--soft);font-size:.88rem}
+table.dash{width:100%;border-collapse:collapse;font-size:.92rem}
+table.dash th,table.dash td{padding:7px 8px;border-bottom:1.5px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+table.dash th:first-child,table.dash td:first-child{text-align:left}
+table.dash thead th{font:500 .78rem var(--mono);color:var(--soft);border-bottom-color:var(--ink)}
+table.dash td{font-family:var(--mono)}
+table.dash td:first-child{font-family:var(--body)}
+table.dash tr.same td{color:var(--soft)}
+table.dash tr.key td{font-weight:600;background:color-mix(in srgb,var(--work) 18%,transparent)}
+.dashwrap{overflow-x:auto}
+.ink{stroke:var(--ink);fill:none;stroke-width:1.5}
+.lbl{font:500 12px var(--mono);fill:var(--soft)}
+.name{font:600 13px var(--body);fill:var(--ink)}
+.bld{fill:var(--plate);stroke:var(--ink);stroke-width:1.5}
+.bld.new{stroke-dasharray:4 4;fill:none}
+.wk circle,.wk path{stroke:var(--ink);stroke-width:1.5;fill:var(--plate);transition:fill .2s}
+.wk.idle circle,.wk.idle path{fill:var(--idle)}
+.wk.busy circle,.wk.busy path{fill:var(--work)}
+.wk.lead circle,.wk.lead path{fill:var(--swarm)}
+.fillw{fill:var(--work)} .fills{fill:var(--swarm)} .filli{fill:var(--idle)}
+.peer rect{stroke:var(--ink);stroke-width:1.5;fill:var(--plate);transition:fill .15s}
+.peer.busy rect{fill:var(--work)}
+.dot{fill:var(--swarm);stroke:var(--ink);stroke-width:1}
+.meter{position:relative;height:34px;border:1.5px solid var(--ink);border-radius:4px;background:var(--idle);overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;left:10%;width:21%;background:var(--work);border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink)}
+.scale{display:flex;justify-content:space-between;font:400 .75rem var(--mono);color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.tiles span{border:1.5px solid var(--ink);border-radius:4px;padding:8px 2px;text-align:center;font:500 .72rem var(--mono);background:var(--paper);overflow:hidden;text-overflow:ellipsis}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.two>div{border:1.5px solid var(--rule);border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.two h3{margin:0;font:600 .9rem var(--body)}
+.two code{font:500 1.05rem var(--mono);word-break:break-all}
+.two small{color:var(--soft)}
+.bad{color:var(--bad)} .good{color:var(--swarm)}
+.pool{display:flex;height:44px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.pool span{display:flex;align-items:center;justify-content:center;font:500 .8rem var(--mono);color:var(--ink);transition:flex-grow .35s;min-width:0;overflow:hidden;border-right:1.5px solid var(--ink)}
+.pool span:last-child{border-right:0}
+.rows{display:grid;gap:6px}
+.rows div{display:grid;grid-template-columns:1fr auto auto auto auto;gap:8px;align-items:center;font-size:.9rem}
+.rows b{font:500 .95rem var(--mono);min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.rows em{font:400 .8rem var(--mono);color:var(--soft);font-style:normal;min-width:5ch;text-align:right}
+.rows button{padding:2px 10px}
+ol.fly{margin:0;padding-left:1.3em;display:grid;gap:6px;max-width:65ch}
+ol.fly li{padding:2px 8px;border-left:3px solid transparent;transition:border-color .2s,background .2s}
+ol.fly li.on{border-left-color:var(--work);background:var(--plate)}
+.node rect{stroke:var(--ink);stroke-width:1.5;fill:var(--plate);transition:fill .2s}
+.node.on rect{fill:var(--work)}
+footer{border-top:1.5px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:10px;font-size:.88rem;color:var(--soft)}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="spine"><div>
+  <b>10× FROM THE DATA CENTER YOU HAVE</b>
+  <a href="#objective">Objective</a><a href="#bookshelf">1 Why not</a><a href="#number">2 The number</a><a href="#rounding">3 What stops it</a><a href="#any-order">4 The unlock</a><a href="#routing">5 Delivery</a><a href="#shares">6 Who is paid</a><a href="#flywheel">7 Why it grows</a>
+</div></div>
+<main>
+<header id="objective">
+  <p>The bookshelf numbers are arithmetic. Measured and reported figures are labelled.</p>
+  <h1>Don't build ten new data centers. <span>Get 10× from the data center you already have.</span></h1>
+  <p class="lede">AI needs ten times the computing it has. The industry's answer is to build. This page walks through the other answer: the machines already built spend most of their paid time waiting, and that waiting can be put to work.</p>
+  <div class="plate">
+    <svg viewBox="0 0 720 190" role="img" aria-label="Two ways to get ten times the output: build ten data centers, or get ten times from one">
+      <text class="name" x="16" y="22">The usual answer: build ten more</text>
+      <g id="tenb"></g>
+      <text class="lbl" x="16" y="178">ten times the land, power, chips and years</text>
+      <line class="ink" x1="400" y1="8" x2="400" y2="182" style="stroke:var(--rule)"/>
+      <text class="name" x="424" y="22">The objective: the one you have, at 10×</text>
+      <rect class="bld" x="424" y="70" width="70" height="84"/><rect class="ink" x="436" y="82" width="12" height="12"/><rect class="ink" x="458" y="82" width="12" height="12"/><rect class="ink" x="436" y="104" width="12" height="12"/><rect class="ink" x="458" y="104" width="12" height="12"/>
+      <rect class="filli" x="520" y="134" width="26" height="20"/><rect class="ink" x="520" y="134" width="26" height="20"/><text class="lbl" x="533" y="170" text-anchor="middle">1×</text>
+      <rect class="fillw" x="566" y="44" width="26" height="110"/><rect class="ink" x="566" y="44" width="26" height="110"/><text class="lbl" x="579" y="170" text-anchor="middle">10×</text>
+      <text class="lbl" x="606" y="60">same building</text><text class="lbl" x="606" y="76">same machines</text><text class="lbl" x="606" y="92">same power bill</text>
+    </svg>
+    <p class="note"><b>Reported:</b> data-center vacancy in Northern Virginia is 0.2% (CBRE, first half of 2026); the median wait to connect new power is 61 months (Berkeley Lab, Queued Up 2026); Microsoft's chief executive has said he has "a bunch of chips sitting in inventory that I can't plug in".</p>
+  </div>
+  <p>Building is slow because room and power have run out. So the objective is the second picture. The rest of the page is one argument in seven steps, and each step answers the question the last one raises.</p>
+  <ol class="path">
+    <li><a href="#bookshelf">Why don't more cores help?</a><small>Ten workers, one bookshelf: the work waits on memory and goes together in one order.</small></li>
+    <li><a href="#number">Where is the 10× hiding?</a><small>In one dashboard number: the share of paid time spent working.</small></li>
+    <li><a href="#rounding">What stops it?</a><small>Rounding: a four-digit bank account that pays a different balance for every order.</small></li>
+    <li><a href="#any-order">What unlocks it?</a><small>Work that gives the same answer in any order.</small></li>
+    <li><a href="#routing">How is it delivered?</a><small>Each token's work is routed to machines that are already waiting.</small></li>
+    <li><a href="#shares">Who is paid for the extra capacity?</a><small>Everyone who powers it holds shares.</small></li>
+    <li><a href="#flywheel">Why does it keep growing?</a><small>Each part turns the next.</small></li>
+  </ol>
+</header>
+
+<section id="bookshelf">
+  <span class="num">Step 1 · Why don't more cores help?</span>
+  <h2>You hire ten workers and still do it all yourself</h2>
+  <p>A complicated bookshelf takes one person ten hours. You hire ten workers, hoping to finish in one. Then you read the manual: the pieces only go together in one fixed order, one at a time. Everyone is paid. Only you can work.</p>
+  <div class="plate">
+    <div class="bar">
+      <button id="b1a" aria-pressed="true">Fixed order, one piece at a time</button>
+      <button id="b1b" aria-pressed="false">Any order, all at once</button>
+    </div>
+    <svg id="s1" viewBox="0 0 720 230" role="img" aria-label="Eleven people and ten bookshelf pieces"></svg>
+    <div class="read">
+      <div><b id="r1h">10.0 h</b>on the clock</div>
+      <div><b id="r1w">1</b>people working</div>
+      <div><b>11</b>people paid</div>
+    </div>
+  </div>
+  <p>That is a machine in a data center today. The workers are its processor cores, CPU or GPU. A model writes one token at a time, each token is built in a fixed order, and every step waits for its data to arrive from memory. The machine is memory bound: the cores are ready, with nothing in their hands. Adding cores adds people standing around the bookshelf.</p>
+  <p>Now suppose you find a way to assemble the pieces out of order. You stop building and start managing. Each worker takes a piece, the pieces come back whenever they are done, and the shelf is finished in an hour by the eleven people you were paying anyway. Press the second button to see it.</p>
+  <p class="so">So more cores are not the answer: the machine is waiting on memory, not short of hands. The crew you already pay is the answer. Which raises the question: how much is there to gain?</p>
+</section>
+
+<section id="number">
+  <span class="num">Step 2 · Where is the 10× hiding?</span>
+  <h2>In one number: the share of paid time spent working</h2>
+  <p><b>There is no free lunch here.</b> No work was saved: the shelf still holds ten worker-hours of assembly. The crew costs the same every hour, working or waiting. What changed is how much of the paid time is spent working, and that is plain arithmetic.</p>
+  <div class="plate">
+    <div class="dashwrap"><table class="dash">
+      <thead><tr><th>The dashboard</th><th>Fixed order</th><th>Any order</th></tr></thead>
+      <tbody>
+        <tr class="same"><td>Work in one shelf</td><td>10 worker-hours</td><td>10 worker-hours</td></tr>
+        <tr class="same"><td>Crew paid each hour</td><td>11 people</td><td>11 people</td></tr>
+        <tr><td>Time to finish one shelf</td><td>10 h</td><td>1 h</td></tr>
+        <tr><td>Shelves in a 10-hour day</td><td>1</td><td>10</td></tr>
+        <tr><td>Paid hours per shelf</td><td>110</td><td>11</td></tr>
+        <tr class="key"><td>Share of paid time spent assembling</td><td>9%</td><td>91%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">10 of 110 paid hours is 9%. 10 of 11 is 91%. The first two rows do not move: same work, same cost per hour, ten times the output.</p>
+  </div>
+  <p>The last row is the number every optimization starts from. Once you can see it, you choose what to optimize for: ten shelves in the same day, the same shelf nine hours sooner, or the same output from a smaller crew.</p>
+  <p>A data center has the same row. Its power and space are paid for whether the chips compute or wait, and the chips mostly wait. Even one top GPU is a crew where most hands are idle.</p>
+  <div class="plate">
+    <div class="meter" role="img" aria-label="A GPU computed 10 to 31 percent of the time during decode"><i></i></div>
+    <div class="scale"><span>0%</span><span>share of time the chip was computing</span><span>100%</span></div>
+    <p class="note"><b>Reported measurement:</b> 10% to 31% compute occupancy while writing tokens, on one NVIDIA H100 with models of 13 billion weights or fewer (Recasens et al., March 2025: "no model exceeds 35%"). The rest of the time the chip waits on memory. No figure has been published for the H200. Colocation leases commonly fix 60% to 85% of the power bill whether or not it is used (reported, CBRE).</p>
+  </div>
+  <p class="so">So the 10× is not new work squeezed out of the machines. It is paid time that is already there. The question becomes: what stops a data center from using it?</p>
+</section>
+
+<section id="rounding">
+  <span class="num">Step 3 · What stops it?</span>
+  <h2>Rounding makes the order matter</h2>
+  <p>A computer holds every number in a fixed count of digits. Numbers like π and e never end, so they are cut off, and so is almost every result of a multiplication or a division. What gets cut off depends on what else is in the number at that moment. A bank account shows how.</p>
+  <p>Your account can hold only four digits, and you start with $9,999. Every round, four things happen: a friend lends you $0.49, you lend out all but $9 (at first, $9,990), that loan is repaid, and you repay your friend $0.51 (the $0.49 plus 2 cents of interest). On paper each round costs you 2 cents, so after 2,000 rounds you should have $9,959.</p>
+  <div class="plate">
+    <div class="bar"><button id="b7">Run 2,000 rounds</button><span class="note">Same four transactions every round. Only their order changes.</span></div>
+    <svg id="s7" viewBox="0 0 720 270" role="img" aria-label="Account balance over 2,000 rounds in three orders, against the exact ledger"></svg>
+    <div class="read">
+      <div><b id="r7a">$9,999</b>fixed order</div>
+      <div><b id="r7b">$9,999</b>random order</div>
+      <div><b id="r7c">$9,999</b>order that keeps it full</div>
+      <div><b id="r7d" class="good">$9,999.00</b>exact ledger, any order</div>
+    </div>
+  </div>
+  <p><b>Fixed order.</b> The $0.49 arrives while the account shows $9,999. There is no room for cents, so it is rounded away. When you repay $0.51, the account drops to $9,998.49 and shows $9,998. You lose a dollar a round for a 2-cent cost.</p>
+  <p><b>The order that keeps the account full.</b> Make the big loan first. With $9 left, the cents fit: $9.49, then $8.98. When the $9,990 comes back, $9,998.98 rounds up to $9,999. You never pay the interest at all.</p>
+  <p><b>Random order.</b> Each small payment lands sometimes while the big loan is out and sometimes not. Run it again and you get a different balance.</p>
+  <p>Three orders, three balances, none of them right. Only a ledger that keeps every cent gives $9,959.00, and it gives it in any order. That is why today's AI has to do its steps in one order on one kind of machine: change the order and you change the answer.</p>
+  <div class="plate">
+    <p class="note"><b>How fast it adds up.</b> In our GPU heat death calculator, which updates the calculation John von Neumann made in <i>The Computer and the Brain</i>, a 16-bit number that loses one part in 65,536 at each operation has lost 99% of itself after about 302,000 operations. A GPU doing 2,000 trillion operations a second gets through those in under 0.2 nanoseconds.</p>
+  </div>
+  <p class="so">So rounding is what nails the bookshelf to one order. The question becomes: what if nothing were rounded?</p>
+</section>
+
+<section id="any-order">
+  <span class="num">Step 4 · What unlocks it?</span>
+  <h2>Work that gives the same answer in any order</h2>
+  <p>Take the rounding away and the order stops mattering. That is the exact ledger from the bank account, applied to the model's arithmetic.</p>
+  <p>We call the property DOO: deterministic and out of order. A token's work splits into units that each depend only on their own inputs. Any worker can do any unit, the results can come back in any order, and they add up to exactly the same answer every time. Try it: the eight numbers below are added in your browser, in whatever order you shuffle them.</p>
+  <div class="plate">
+    <div class="tiles" id="tiles"></div>
+    <div class="bar"><button id="b3">Shuffle the order and add again</button><span class="note" id="r3n">1 order tried</span></div>
+    <div class="two">
+      <div><h3>Rounded arithmetic (floating point)</h3><code id="r3f"></code><small><span id="r3fd" class="bad">1</span> different answer(s) so far</small></div>
+      <div><h3>Whole-number arithmetic (DOO)</h3><code id="r3i"></code><small><span class="good">1</span> answer, every order</small></div>
+    </div>
+    <p class="note">This is the property on eight numbers, computed live. It is not the engine.</p>
+  </div>
+  <p class="so">So the pieces can now go together out of order. The question becomes: who does each piece?</p>
+</section>
+
+<section id="routing">
+  <span class="num">Step 5 · How is it delivered?</span>
+  <h2>Route each token's work to machines that are already waiting</h2>
+  <p>Large models are built from many specialists, and each token uses only a few of them. Today a token is passed down a line of machines, each waiting for the last. With DOO the token's units go out at once to the peers that already hold the right specialist, return in any order, and are put back together into the same token. You are the manager from step 1, and the waiting cores are the crew.</p>
+  <div class="plate">
+    <div class="bar">
+      <button id="b4a" aria-pressed="false">Down the line, one after another</button>
+      <button id="b4b" aria-pressed="true">Out to the swarm, all at once</button>
+    </div>
+    <svg id="s4" viewBox="0 0 720 330" role="img" aria-label="A token routed to eight peers"></svg>
+    <div class="read">
+      <div><b id="r4t">1.0</b>relative wait</div>
+      <div><b id="r4o">—</b>order the pieces arrived</div>
+      <div><b id="r4a">Paris</b>the token, every run</div>
+    </div>
+    <p class="note"><b>What we have measured:</b> a real 35-billion-weight model run as separate processes on one machine, one running the token and two others doing every specialist unit. 359 units were done twice by different workers and came back byte for byte identical, and the answer matched the single run. The wait shown above is arithmetic: eight equal steps in a row against the same eight at once. The run has not yet crossed a network, and its speed at real size has not been measured.</p>
+  </div>
+  <p class="so">So the crew is any machine that can take a unit: in the data center you have, or owned by someone else. The question becomes: why would they join?</p>
+</section>
+
+<section id="shares">
+  <span class="num">Step 6 · Who is paid for the extra capacity?</span>
+  <h2>Everyone who powers the swarm holds shares</h2>
+  <p>Because every unit of work can be checked and counted, it can be paid the way ASCAP pays songwriters: count the plays, collect the period's pool, and pay each person their share of the plays. Our accounting is called DIP, for Digital IP, kept on a blockchain by DeSciX. What a participant holds are DIP shares.</p>
+  <div class="plate">
+    <div class="pool" id="pool" role="img" aria-label="The month's pool split by share of work"></div>
+    <div class="rows" id="rows"></div>
+    <p class="note">Units and shares here are made up to show the rule. Nobody wins a draw: 2% of the work is 2% of the pool.</p>
+  </div>
+  <p>Node owners receive their DIP share of the month's pool in EGPT. Users accrue DIP in DAITA, the DeSciX platform token, in proportion to their use, and DAITA can purchase any community's DIP, including EGPT, in the DeSciX platform's allocated share of airdrops. A user who never buys a node still holds DIP shares in what the swarm earns.</p>
+  <p class="so">So capacity is added by the people who are paid for it, not by one company building ten more halls. The last question: why does it keep going?</p>
+</section>
+
+<section id="flywheel">
+  <span class="num">Step 7 · Why does it keep growing?</span>
+  <h2>Each part turns the next</h2>
+  <div class="plate">
+    <svg id="s6" viewBox="0 0 720 330" role="img" aria-label="The flywheel: nodes, users, licences, EGPT"></svg>
+    <div class="bar"><button id="b6" aria-pressed="false">Pause</button></div>
+  </div>
+  <ol class="fly" id="fly">
+    <li>More nodes give the swarm more capacity, so more users can be served.</li>
+    <li>More users bring more queries: the work node owners are paid for, and the lessons that improve the swarm.</li>
+    <li>A better swarm is worth more to data centers, so more of them license it through The Courant Group to run in the halls they already have.</li>
+    <li>Licence proceeds buy EGPT on the open market, the token node owners earn and users can exchange into. Owning a node and using the swarm become more attractive, and the wheel turns again.</li>
+  </ol>
+  <p class="so">Back to the objective. Same building, same machines, same power bill, same work in every answer. More of the paid time spent working. That is how you get 10× from the data center you already have.</p>
+</section>
+
+<footer>
+  <p><b>What this page does not say.</b> 10× is the objective and the arithmetic of the bookshelf. It is not a measured result for any data center. The page does not promise any amount, price, return or listing, and it is not an offer to sell anything.</p>
+  <p>The fuller account is in "How the swarm pays the people who power it" and the DAITA whitepaper.</p>
+</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=x=>Math.max(0,Math.min(1,x)), lerp=(a,b,t)=>a+(b-a)*t;
+function anim(key,dur,fn){anim.t=anim.t||{};const id=(anim.t[key]=(anim.t[key]||0)+1);
+  if(RM){fn(1);return}
+  const t0=performance.now();(function f(n){if(anim.t[key]!==id)return;const t=clamp((n-t0)/dur);fn(t);if(t<1)requestAnimationFrame(f)})(t0)}
+function press(on,off){on.setAttribute('aria-pressed','true');off.setAttribute('aria-pressed','false')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* spine: mark the step in view */
+(function(){
+  const links=[...document.querySelectorAll('.spine a')];
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)io.observe(el)});
+  links[0].classList.add('on');
+})();
+
+/* intro: ten buildings */
+(function(){let h='';
+  for(let i=0;i<10;i++){const x=16+(i%5)*72,y=40+Math.floor(i/5)*62;
+    h+=`<rect class="bld${i?' new':''}" x="${x}" y="${y}" width="56" height="48"/>`;
+    if(!i)h+=`<rect class="ink" x="${x+10}" y="${y+10}" width="10" height="10"/><rect class="ink" x="${x+34}" y="${y+10}" width="10" height="10"/>`}
+  $('#tenb').innerHTML=h})();
+
+/* 1 bookshelf */
+(function(){
+  const X=i=>40+i*64; let h='';
+  for(let i=0;i<11;i++)h+=`<g class="wk" id="wk${i}" transform="translate(${X(i)},30)"><circle r="11"/><path d="M-14 44v-14a14 14 0 0 1 28 0v14z"/></g>`;
+  h+=`<text class="name" x="40" y="96" text-anchor="middle">you</text><path class="ink" d="M104 88v6h576v-6"/><text class="lbl" x="392" y="110" text-anchor="middle">ten hired workers</text>`;
+  for(let i=0;i<10;i++)h+=`<rect class="fillw" id="pf${i}" x="${X(i+1)-24}" width="48" y="200" height="0"/><rect class="ink" x="${X(i+1)-24}" y="130" width="48" height="70" rx="2"/><text class="lbl" x="${X(i+1)}" y="220" text-anchor="middle">${i+1}</text>`;
+  h+=`<text class="lbl" x="40" y="170" text-anchor="middle">pieces</text>`;
+  $('#s1').innerHTML=h;
+  let rate=[];
+  function set(mode,t){
+    for(let i=0;i<10;i++){const f=mode==='seq'?clamp(t*10-i):clamp(t*rate[i]);
+      const r=$('#pf'+i);r.setAttribute('height',70*f);r.setAttribute('y',200-70*f);
+      $('#wk'+(i+1)).setAttribute('class','wk '+(mode==='seq'?'idle':(f<1?'busy':'')))}
+    $('#wk0').setAttribute('class','wk '+(mode==='seq'?(t<1?'busy':''):'lead'));
+    $('#r1h').textContent=(mode==='seq'?10*t:t).toFixed(1)+' h';
+    $('#r1w').textContent=mode==='seq'?1:11}
+  function go(mode){rate=[...Array(10)].map(()=>1+Math.random()*.8);rate[Math.floor(Math.random()*10)]=1;
+    anim('s1',mode==='seq'?7000:1400,t=>set(mode,t))}
+  $('#b1a').onclick=()=>{press($('#b1a'),$('#b1b'));go('seq')};
+  $('#b1b').onclick=()=>{press($('#b1b'),$('#b1a'));go('any')};
+  set('seq',1);
+})();
+
+/* 3 rounding: the four-digit bank account */
+(function(){
+  const N=2000,r4=v=>{const a=Math.abs(v);if(a<10000)return v;const f=Math.pow(10,String(a).length-4);return Math.sign(v)*Math.round(a/f)*f};
+  const seqs={a:L=>[49,-L,L,-51],c:L=>[-L,49,-51,L],b:L=>{const s=Math.random()<.5,r=Math.random()<.5,q=[];if(!s)q.push(49);q.push(-L);if(s)q.push(49);if(r)q.push(-51);q.push(L);if(!r)q.push(-51);return q}};
+  const sim=k=>{let b=999900;const out=[b];for(let i=0;i<N;i++){for(const d of seqs[k](b-900))b=r4(b+d);out.push(b)}return out};
+  const X=i=>70+i/N*500,Y=c=>240-(c/100-7900)/2200*210,usd=c=>'$'+Math.round(c/100).toLocaleString('en-US');
+  let S={};
+  let h='';for(const v of [8000,8500,9000,9500,10000])h+=`<line x1="70" x2="570" y1="${Y(v*100)}" y2="${Y(v*100)}" style="stroke:var(--rule)"/><text class="lbl" x="62" y="${Y(v*100)+4}" text-anchor="end">${v.toLocaleString('en-US')}</text>`;
+  for(const i of [0,500,1000,1500,2000])h+=`<text class="lbl" x="${X(i)}" y="258" text-anchor="middle">${i.toLocaleString('en-US')}</text>`;
+  h+=`<text class="lbl" x="640" y="258" text-anchor="middle">rounds</text>`;
+  for(const [k,c,w,d] of [['a','--bad',2,''],['b','--soft',2,'4 3'],['c','--work',2.5,''],['d','--swarm',2.5,'']])h+=`<polyline id="ln${k}" fill="none" style="stroke:var(${c});stroke-width:${w}" stroke-dasharray="${d}"/><text class="name" id="lb${k}" x="578"></text>`;
+  $('#s7').innerHTML=h;
+  function draw(t){const n=Math.round(N*t);
+    for(const k of 'abcd'){let p='';for(let i=0;i<=n;i+=20)p+=X(i)+','+Y(S[k][i])+' ';p+=X(n)+','+Y(S[k][n]);$('#ln'+k).setAttribute('points',p)}
+    $('#r7a').textContent=usd(S.a[n]);$('#r7b').textContent=usd(S.b[n]);$('#r7c').textContent=usd(S.c[n]);$('#r7d').textContent='$'+(S.d[n]/100).toLocaleString('en-US',{minimumFractionDigits:2});
+    const yb=Y(S.b[N]);
+    [['a','fixed',Y(S.a[N])+4],['b','random',Math.min(Math.max(yb+4,62),Y(S.a[N])-12)],['c','keeps it full',22],['d','exact',46]].forEach(([k,w,y])=>{const e=$('#lb'+k);e.setAttribute('y',y);e.textContent=t<1?'':w+' '+(k==='d'?'$'+(S.d[N]/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','):usd(S[k][N]))})}
+  function go(){S={a:sim('a'),b:sim('b'),c:sim('c'),d:[...Array(N+1)].map((_,i)=>999900-2*i)};anim('s7',3500,draw)}
+  $('#b7').onclick=go;
+  S={a:sim('a'),b:sim('b'),c:sim('c'),d:[...Array(N+1)].map((_,i)=>999900-2*i)};draw(1);
+})();
+
+/* 4 any order */
+(function(){
+  const V=[100000000.1,0.2,-99999999.7,0.3,700000.4,-700000.5,3.3,0.001];
+  const I=V.map(v=>BigInt(Math.round(v*1000)));
+  const seen=new Set();let n=0,order=V.map((_,i)=>i);
+  function show(){
+    $('#tiles').innerHTML=order.map(i=>`<span>${V[i]}</span>`).join('');
+    let f=0,s=0n;for(const i of order){f+=V[i];s+=I[i]}
+    seen.add(String(f));n++;
+    const neg=s<0n,a=(neg?-s:s),w=a/1000n,d=String(a%1000n).padStart(3,'0');
+    $('#r3f').textContent=String(f);$('#r3i').textContent=(neg?'-':'')+w+'.'+d;
+    $('#r3fd').textContent=seen.size;$('#r3n').textContent=n+(n===1?' order tried':' orders tried')}
+  $('#b3').onclick=()=>{order=shuffle(order);show()};
+  show();
+})();
+
+/* 4 routing */
+(function(){
+  const C=[360,150],P=[...Array(8)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/4;return[360+290*Math.cos(a),150+112*Math.sin(a)]});
+  let h='';
+  P.forEach(p=>h+=`<line class="ink" style="stroke:var(--rule)" x1="${C[0]}" y1="${C[1]}" x2="${p[0]}" y2="${p[1]}"/>`);
+  P.forEach((p,i)=>h+=`<g class="peer" id="pe${i}"><rect x="${p[0]-30}" y="${p[1]-16}" width="60" height="32" rx="4"/><text class="lbl" x="${p[0]}" y="${p[1]+4}" text-anchor="middle">peer ${i+1}</text></g>`);
+  h+=`<rect x="${C[0]-52}" y="${C[1]-22}" width="104" height="44" rx="4" style="fill:var(--plate);stroke:var(--ink);stroke-width:2"/><text class="name" x="${C[0]}" y="${C[1]+5}" text-anchor="middle">one token</text>`;
+  for(let i=0;i<8;i++)h+=`<rect class="fills" id="sg${i}" x="${232+i*32}" y="292" width="28" height="0"/><rect class="ink" x="${232+i*32}" y="292" width="28" height="22" rx="2"/>`;
+  h+=`<text class="lbl" x="360" y="284" text-anchor="middle">the token, put back together</text>`;
+  for(let i=0;i<8;i++)h+=`<circle class="dot" id="dt${i}" r="6" cx="-20" cy="-20"/>`;
+  $('#s4').innerHTML=h;
+  const seg=(i,on)=>$('#sg'+i).setAttribute('height',on?22:0);
+  const dot=(i,x,y)=>{const d=$('#dt'+i);d.setAttribute('cx',x);d.setAttribute('cy',y)};
+  function chain(t){const path=[C,...P,C],u=t*9,k=Math.min(8,Math.floor(u)),f=u-k;
+    for(let i=1;i<8;i++)dot(i,-20,-20);
+    if(t<1)dot(0,lerp(path[k][0],path[k+1][0],f),lerp(path[k][1],path[k+1][1],f));else dot(0,-20,-20);
+    for(let i=0;i<8;i++){seg(i,u>=i+1);$('#pe'+i).setAttribute('class','peer'+(k===i+1&&t<1?' busy':''))}
+    $('#r4t').textContent=(8*t).toFixed(1);$('#r4o').textContent='1 2 3 4 5 6 7 8'}
+  let w=[],ord=[];
+  function swarm(t){for(let i=0;i<8;i++){const p=P[i],a=w[i]+.25;
+      if(t<.3)dot(i,lerp(C[0],p[0],t/.3),lerp(C[1],p[1],t/.3));
+      else if(t<w[i])dot(i,p[0],p[1]);
+      else if(t<a)dot(i,lerp(p[0],C[0],(t-w[i])/.25),lerp(p[1],C[1],(t-w[i])/.25));
+      else dot(i,-20,-20);
+      $('#pe'+i).setAttribute('class','peer'+(t>=.3&&t<w[i]?' busy':''));seg(i,t>=a)}
+    $('#r4t').textContent=t.toFixed(1);
+    $('#r4o').textContent=ord.filter(i=>t>=w[i]+.25).map(i=>i+1).join(' ')||'—'}
+  function plan(){w=[...Array(8)].map(()=>.35+Math.random()*.4);w[Math.floor(Math.random()*8)]=.75;ord=w.map((_,i)=>i).sort((a,b)=>w[a]-w[b])}
+  $('#b4a').onclick=()=>{press($('#b4a'),$('#b4b'));anim('s4',8000,chain)};
+  $('#b4b').onclick=()=>{press($('#b4b'),$('#b4a'));plan();anim('s4',2200,swarm)};
+  plan();swarm(1);
+})();
+
+/* 5 shares */
+(function(){
+  const who=[['Node owner A',40,'--work'],['Node owner B',25,'--swarm'],['User C',20,'--idle'],['User D',15,'--rule']];
+  function draw(){const tot=who.reduce((s,w)=>s+w[1],0);
+    $('#pool').innerHTML=who.map(w=>`<span style="flex:${w[1]} 0 0;background:var(${w[2]})">${tot?Math.round(100*w[1]/tot):0}%</span>`).join('');
+    $('#rows').innerHTML=who.map((w,i)=>`<div><span>${w[0]}</span><button data-i="${i}" data-d="-5" aria-label="Less work for ${w[0]}">−</button><b>${w[1]}</b><button data-i="${i}" data-d="5" aria-label="More work for ${w[0]}">+</button><em>${tot?(100*w[1]/tot).toFixed(1):'0.0'}%</em></div>`).join('')}
+  $('#rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=who[+b.dataset.i];w[1]=Math.max(0,Math.min(200,w[1]+ +b.dataset.d));draw()};
+  draw();
+})();
+
+/* 6 flywheel */
+(function(){
+  const c=[360,165],R=[250,112],N=['More nodes','More users and queries','More data-center licences','Licence proceeds buy EGPT'];
+  const pos=a=>[c[0]+R[0]*Math.cos(a),c[1]+R[1]*Math.sin(a)];
+  let h=`<ellipse class="ink" cx="${c[0]}" cy="${c[1]}" rx="${R[0]}" ry="${R[1]}" stroke-dasharray="5 6"/>`;
+  h+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="92" ry="36" style="fill:var(--swarm);fill-opacity:.15;stroke:var(--swarm);stroke-width:2"/><text class="name" x="${c[0]}" y="${c[1]-2}" text-anchor="middle">DIP shares</text><text class="lbl" x="${c[0]}" y="${c[1]+15}" text-anchor="middle">a share of each month's pool</text>`;
+  N.forEach((n,i)=>{const p=pos(-Math.PI/2+i*Math.PI/2);h+=`<g class="node" id="nd${i}"><rect x="${p[0]-100}" y="${p[1]-18}" width="200" height="36" rx="4"/><text class="name" x="${p[0]}" y="${p[1]+5}" text-anchor="middle">${n}</text></g>`});
+  h+=`<circle class="dot" id="orb" r="8" style="fill:var(--work)"/>`;
+  $('#s6').innerHTML=h;
+  const li=[...$('#fly').children];let a=-Math.PI/2,run=!RM,last=0;
+  function put(){const p=pos(a);$('#orb').setAttribute('cx',p[0]);$('#orb').setAttribute('cy',p[1]);
+    const k=((Math.round((a+Math.PI/2)/(Math.PI/2))%4)+4)%4;
+    for(let i=0;i<4;i++){$('#nd'+i).setAttribute('class','node'+(i===k?' on':''));li[i].className=i===k&&!RM?'on':''}}
+  function tick(n){if(run){a+=(last?(n-last):16)*0.00045}last=n;put();requestAnimationFrame(tick)}
+  $('#b6').onclick=e=>{run=!run;e.target.textContent=run?'Pause':'Play';e.target.setAttribute('aria-pressed',String(!run))};
+  if(RM){$('#b6').hidden=true;put()}else requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

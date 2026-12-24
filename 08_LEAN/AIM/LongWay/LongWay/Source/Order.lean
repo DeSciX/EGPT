@@ -55,17 +55,11 @@ the order of `ℕ+` transported across `logEquivPNat`. -/
 instance logLinearOrder : LinearOrder ConstructibleLog :=
   LinearOrder.lift' (fun a : ConstructibleLog => a.src) log_src_injective
 
-theorem log_le_iff (a b : ConstructibleLog) : a ≤ b ↔ a.src ≤ b.src := Iff.rfl
-theorem log_lt_iff (a b : ConstructibleLog) : a < b ↔ a.src < b.src := Iff.rfl
-
 /-- the logarithm of 1, the zero of `log_add` -/
 def logOne : ConstructibleLog := logEquivPNat.symm 1
 
 /-- whole-number scaling: `k • a` is the logarithm of `a.src ^ k` -/
 def logNsmul (k : ℕ) (a : ConstructibleLog) : ConstructibleLog := logEquivPNat.symm (a.src ^ k)
-
-theorem log_add_src (a b : ConstructibleLog) : (log_add a b).src = a.src * b.src := rfl
-theorem logNsmul_src (k : ℕ) (a : ConstructibleLog) : (logNsmul k a).src = a.src ^ k := rfl
 
 theorem log_add_comm (a b : ConstructibleLog) : log_add a b = log_add b a :=
   log_ext (mul_comm a.src b.src)
@@ -100,30 +94,12 @@ theorem log_add_le_add_right {a b : ConstructibleLog} (h : a ≤ b) (c : Constru
   rw [← PNat.coe_le_coe, PNat.mul_coe, PNat.mul_coe]
   exact Nat.mul_le_mul_right _ ((PNat.coe_le_coe _ _).mpr h)
 
-/-- `log_add` respects the order strictly -/
-theorem log_add_lt_add_right {a b : ConstructibleLog} (h : a < b) (c : ConstructibleLog) :
-    log_add a c < log_add b c := by
-  show a.src * c.src < b.src * c.src
-  rw [← PNat.coe_lt_coe, PNat.mul_coe, PNat.mul_coe]
-  exact Nat.mul_lt_mul_of_pos_right ((PNat.coe_lt_coe _ _).mpr h) c.src.pos
-
 /-- the order reflects through `log_add` -/
 theorem log_le_of_add_le_add_left {a b c : ConstructibleLog} (h : log_add a b ≤ log_add a c) :
     b ≤ c := by
   have h1 : a.src * b.src ≤ a.src * c.src := h
   rw [← PNat.coe_le_coe, PNat.mul_coe, PNat.mul_coe] at h1
   exact (PNat.coe_le_coe _ _).mp (Nat.le_of_mul_le_mul_left h1 a.src.pos)
-
-/-- scaling is monotone in the logarithm -/
-theorem logNsmul_mono (k : ℕ) {a b : ConstructibleLog} (h : a ≤ b) : logNsmul k a ≤ logNsmul k b := by
-  show a.src ^ k ≤ b.src ^ k
-  rw [← PNat.coe_le_coe, PNat.pow_coe, PNat.pow_coe]
-  exact Nat.pow_le_pow_left ((PNat.coe_le_coe _ _).mpr h) k
-
-/-- scaling adds over whole numbers -/
-theorem logNsmul_add (j k : ℕ) (a : ConstructibleLog) :
-    logNsmul (j + k) a = log_add (logNsmul j a) (logNsmul k a) :=
-  log_ext (pow_add a.src j k)
 
 /-- **The Mathlib instance**: `ConstructibleLog` is an additive commutative cancellative monoid
 under `log_add`, with `logOne` as zero and `logNsmul` as its whole-number scaling. -/

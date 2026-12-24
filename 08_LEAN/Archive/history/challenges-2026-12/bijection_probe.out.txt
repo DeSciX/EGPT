@@ -1,0 +1,9 @@
+Lean/Archive/history/challenges-2026-12/bijection_probe.lean:11:14: error(lean.unknownIdentifier): Unknown constant `InformationTheory.EntropyNat.entropyNatEquivNat`
+'InformationTheory.entropyIntEquivInt' depends on axioms: [propext, Quot.sound]
+'InformationTheory.entropyRatEquivRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationTheory.entropyRealEquivReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationTheory.cardinality_is_beth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationTheory.P_eq_NP' depends on axioms: [propext, Quot.sound]
+'InformationTheory.P_eq_NP_info' depends on axioms: [propext, Quot.sound]
+'InformationTheory.P_eq_NP_info_standard' depends on axioms: [propext, Quot.sound]
+'InformationTheory.L_SAT_in_P_standard' depends on axioms: [propext, Classical.choice, Quot.sound]

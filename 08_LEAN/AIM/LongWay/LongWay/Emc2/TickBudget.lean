@@ -7,6 +7,7 @@
 module
 
 public import InformationTheory.Basic
+public import InformationTheory.EntropyNumber.Int
 public import LongWay.RH.Conservation
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
@@ -29,7 +30,7 @@ No statement here uses `Classical.choice`.
 * `TickBudget.pairs_are_the_spread` — forward × back = `N² ×` variance of the forward reading:
   `Conservation.covariance_is_minus_variance` at a budget of one hop.
 * `TickBudget.budget_sq` — hops² = drift² + 4 × opposite pairs.
-* `TickBudget.drift_eq_position` — the drift is the path's position, `calcParticlePosition 0`.
+* `TickBudget.drift_eq_position` — the drift is the path's position from the origin, `calcParticlePosition`, read in `ℤ` by `entropyIntEquivInt`.
 -/
 
 @[expose] public section
@@ -122,12 +123,6 @@ theorem budget_sq (p : RandomWalkPath) :
   unfold drift pairs
   rw [← tick_conservation p]; ring
 
-/-- Hops² − drift² = 4 × (`N² ×` variance of the forward reading). -/
-theorem within_is_four_spreads (p : RandomWalkPath) :
-    (p.length : ℤ) * p.length - drift p * drift p
-      = 4 * ((p.length : ℤ) * forward p - forward p * forward p) := by
-  rw [budget_sq, pairs_are_the_spread]
-
 /-- the forward hops are the path's count of `true` -/
 theorem forward_eq_numOnes : ∀ p : RandomWalkPath, forward p = (numOnes p : ℤ)
   | [] => rfl
@@ -139,8 +134,9 @@ theorem forward_eq_numOnes : ∀ p : RandomWalkPath, forward p = (numOnes p : �
       · simp only [forward, numOnes] at ih ⊢
         rw [ih]; simp; ring
 
-/-- The drift is the position the path walks to from the origin. -/
-theorem drift_eq_position (p : RandomWalkPath) : drift p = calcParticlePosition 0 p := by
+/-- The drift is the position the path walks to from the origin, read in `ℤ`. -/
+theorem drift_eq_position (p : RandomWalkPath) :
+    drift p = entropyIntEquivInt (calcParticlePosition (entropyIntEquivInt.symm 0) p) := by
   have hc := tick_conservation p
   have hf := forward_eq_numOnes p
   have hle : numOnes p ≤ p.length := List.count_le_length
@@ -148,7 +144,7 @@ theorem drift_eq_position (p : RandomWalkPath) : drift p = calcParticlePosition 
     rw [Nat.cast_sub hle, ← hf, ← hc]; ring
   unfold drift
   rw [hb, hf]
-  simp [calcParticlePosition]
+  simp [calcParticlePosition, Equiv.apply_symm_apply]
 
 end TickBudget
 end Physics

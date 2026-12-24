@@ -120,9 +120,6 @@ structure EntropyComplex where
 /-- THE UPCAST OF A BIT STREAM: the real part is the empty share; the stream is the imaginary part -/
 def EntropyReal.toComplexE (x : EntropyReal) : EntropyComplex := ⟨EntropyShare.empty, x⟩
 
-/-- the imaginary part of the upcast is the stream -/
-theorem EntropyReal.toComplexE_im (x : EntropyReal) : (EntropyReal.toComplexE x).im = x := rfl
-
 /-- THE SOURCE AT THE TOP FORM of budget `2^t`: the bit streams' source, upcast. Its own primes and
 its covariance are the source's, computed from the budget -/
 instance complexSource (t : ℕ) : IIDParticleSource EntropyComplex t where

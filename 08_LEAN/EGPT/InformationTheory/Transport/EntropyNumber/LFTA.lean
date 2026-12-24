@@ -14,6 +14,13 @@ public import InformationTheory.EntropyNumber.RotaEntropy
 
 This file holds the readings of `InformationTheory.EntropyNumber.LFTA` in Mathlib's reals and finitely supported functions: the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+* `factorListC_perm`, `factorListC_count_eq` — the constructive list against Mathlib's.
+* `lfta_real`, `fta_via_information` — `log n = Σ_p v_p(n) log p` in `Real.log` and in `Real.logb 2`.
+* `recordEquivFactorization` — `PrimeRecord ≃ {f : ℕ →₀ ℕ // ∀ p ∈ f.support, Nat.Prime p}`.
+* `boseEquivC_trans_eq` — the `Equiv` back to Mathlib's fundamental theorem of arithmetic.
 -/
 
 @[expose] public section

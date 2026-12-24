@@ -12,7 +12,7 @@ uses. Built-for-extraction: every operation is a plain `def`, never
 `noncomputable`; the JS-fixture round-trips close by `decide` on the
 underlying `List Bool` substrate.
 
-Closure target: `{propext, Quot.sound}` — the same bar as the three P=NP
+Closure target: `{propext, Quot.sound}` — the same bar as the P=NP
 chains and Translation 1/2/3.
 
 Tagged ID5 (Abadir): supplies a constructive, computable polynomial
@@ -119,31 +119,6 @@ def DensePolyRat.toPolynomialRat : DensePolyRat → PolynomialRat
         (PolynomialRat.const a)
         (PolynomialRat.mul PolynomialRat.id
           (DensePolyRat.toPolynomialRat as))
-
-/-- **Bridge lemma.** Dense Horner evaluation agrees with
-`PolynomialRat.eval` on the Horner-factored tree. Choice-free; closure
-`{propext, Quot.sound}`. -/
-theorem DensePolyRat.eval_eq_polyEval (p : DensePolyRat) (x : EntropyRat) :
-    DensePolyRat.eval p x
-      = (DensePolyRat.toPolynomialRat p).eval x := by
-  induction p with
-  | nil =>
-    show EntropyRat.zero
-       = (PolynomialRat.const EntropyRat.zero).eval x
-    rfl
-  | cons a as ih =>
-    -- LHS reduces by `DensePolyRat.eval` cons-case;
-    -- RHS reduces by `toPolynomialRat` cons-case + `PolynomialRat.eval`
-    -- on add/mul/const/id. Both sides land on
-    --   `add a (mul x (...as...))`
-    -- where the residual differs only by which of
-    --   `DensePolyRat.eval as x`   vs   `(toPolynomialRat as).eval x`
-    -- appears in the right factor — closed by `ih`.
-    show EntropyRat.add a
-          (EntropyRat.mul x (DensePolyRat.eval as x))
-       = EntropyRat.add a
-          (EntropyRat.mul x ((DensePolyRat.toPolynomialRat as).eval x))
-    rw [ih]
 
 /-! ## Concrete fixtures from `EGPTPolynomial.js`
 

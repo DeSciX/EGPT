@@ -27,9 +27,9 @@ own, by one path: the distribution, ONE LIST (the signature `primeFactorsPerClas
 many prime factors is its sum (`Interface.lean::Source.Interface.primeClass`,
 `Source.Interface.primeFactors`).
 
-The folds of the counts at a total are the signature `information`. The folds of each kind are
+The folds of the counts at a total are the signature `binaryTreeDepth`. The folds of each kind are
 the signature `entropyInFolds`, and its contract `entropyInFolds_spec` writes the folds of four
-kinds from `information` (`Interface.lean::Source.Interface`). A kind's space at `t` folds is
+kinds from `binaryTreeDepth` (`Interface.lean::Source.Interface`). A kind's space at `t` folds is
 its object's space, `(Obj.ofKind k).space t` (`Foundation/Objects.lean::Obj.ofKind`,
 `Obj.space`), and its folds are that space's `scale` (`Foundation/Ladder.lean::Space.scale`).
 `Segment n` is the packed row of `n` folds (`Foundation/Ladder.lean::Segment`).
@@ -106,7 +106,7 @@ in `tools/import_gate.py`; the import gate fails on another import (its lines `L
 | the same total in a ring | `Foundation/Board.lean::units_ofRow` followed by `Interface.lean::Source.Interface.primeFactorsPerClass_units` (ring example in `Rosetta/RowCheck.lean`) |
 | a budgeted member | `Source.Member.stmt m u`, proved by `Source.Member.holds m u` (`Source.lean::stmt`, `holds`) |
 | a global member | `Source.Member.stmt .onlyOneEquiv` or `.infoTransportIsIdentity`, proved by `Source.Member.holds` at that member, with no budget (`Source.lean::stmt`, `holds`) |
-| one contract of a member | a projection of the member's statement, with an object of the source in scope: `(@Source.Member.holds .information u {}).1`, `.2` (`Source.lean::Source.Member.holds`) |
+| one contract of a member | a projection of the member's statement, with an object of the source in scope: `(@Source.Member.holds .binaryTreeDepth u {}).1`, `.2` (`Source.lean::Source.Member.holds`) |
 | the source at a budget | `({} : Source u)`: an object is its budget (`Source.lean::Source`, a class with no `where`) |
 | a kind of number as an object; its space at `t` folds; its folds | `Obj.ofKind k`; `(Obj.ofKind k).space t`; `((Obj.ofKind k).space t).scale` (`Foundation/Objects.lean::Obj.ofKind`, `Obj.space`) |
 | a member at the scale of a kind's space | `@Source.Member.holds m ((Obj.ofKind k).space t).scale {}` |
@@ -128,6 +128,7 @@ in `tools/import_gate.py`; the import gate fails on another import (its lines `L
 | an object | `Obj.flip`, `Obj.budget`, `Obj.join family` (the cases of `Family` and `Dim`: "The cases", above) |
 | the folds of a built law's word | `((B.obj w).space f).scale` (`Built.lean::Built`, its field `obj`; `Foundation/Objects.lean::Obj.space`) |
 | two objects of the same folds, as one | `Space.sameEntropyEquiv a b h` (keeps the cell: the member `infoTransportIsIdentity`) |
+| a table of a space (`x : Fin m → s.Carrier`, `m` rows, each a thing of the space; a free listing, not a thing of the budget): the things it holds, the things it leaves, and the space as the two side by side | `s.Held x`, `s.Left x`, `s.heldOrLeft x`; a table that leaves nothing: `s.left_empty_iff x` (`Foundation/Table.lean::Held`, `Left`, `heldOrLeft`, `left_empty_iff`) |
 | a law | `Source.Law` (its one field `members`); its statement `L.MembersStmt u`, proved by `L.membersHold u` |
 
 ## How to add things
@@ -234,9 +235,9 @@ Keep the three apart in every report, page and slide.
 <!-- mandates:begin -->
 | Contract | Its docstring (`Rosetta/Interface.lean`) |
 |---|---|
-| `information_ofCost` | MANDATE, ONE RATE: a cost that adds when counts multiply reads the total of `2 ^ y` as the total's `information` times its reading of one flip |
+| `binaryTreeDepth_ofCost` | MANDATE, ONE RATE: a cost that adds when counts multiply reads the total of `2 ^ y` as the total's `binaryTreeDepth` times its reading of one flip |
 | `primeFactorsPerClass_spec` | MANDATE, THE MULTICHOOSE: THE DISTRIBUTION IS THE MULTICHOOSE'S ROW. On a total of `2 ^ y` events the list is the row of the multichoose at `y` (`Foundation/Basics.lean::multichooseRow`) |
-| `primeClassAndFactorCovariance` | MANDATE, STRICT CONSERVATION: on the distribution of the total, the entry at position b weighs b against the remaining information. The covariance is minus the variance, cleared of denominators (`Foundation/Board.lean::ofRow`). |
+| `primeClassAndFactorCovariance` | MANDATE, STRICT CONSERVATION: on the distribution of the total, the entry at position b weighs b against the remaining binary tree depth. The covariance is minus the variance, cleared of denominators (`Foundation/Board.lean::ofRow`). |
 | `noShorterCode` | MANDATE, NO SHORTER CODE: THE TOTAL IS THE SHORTEST CODE. No one-to-one coding of the total's `2 ^ y` things into tapes shorter than `y` exists |
 | `onlyOneEquiv` | MANDATE, ONE CONSTRUCTION, THE STRONG FORM: a map of every row to itself that sends each half to the matching half, with the same carry, at every fold, moves no cell |
 <!-- mandates:end -->

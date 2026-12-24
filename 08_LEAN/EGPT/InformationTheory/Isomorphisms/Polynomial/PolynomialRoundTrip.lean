@@ -109,9 +109,7 @@ theorem den_pos (r : EntropyRat) : 0 < EntropyRat.den r := by
 theorem toQ_eq (r : EntropyRat) :
     toQ r = (if EntropyRat.sign r then (EntropyRat.num r : ℚ) else -(EntropyRat.num r : ℚ))
       / (EntropyRat.den r : ℚ) := by
-  show mkRat (if EntropyRat.sign r then (EntropyRat.num r : ℤ) else -(EntropyRat.num r : ℤ))
-      (EntropyRat.den r) = _
-  rw [Rat.mkRat_eq_div]
+  rw [toQ, EntropyRat.toRat_eq_mkRat, Rat.mkRat_eq_div]
   split_ifs <;> push_cast <;> rfl
 
 theorem mk_val (s : Bool) (n d : ℕ) :
@@ -153,25 +151,74 @@ theorem toQ_mk (s : Bool) (n d : ℕ) (hd : 0 < d) :
     · rw [div_div_div_cancel_right₀ hgq]
     · rw [neg_div, div_div_div_cancel_right₀ hgq, neg_div]
 
+/-- The projections of `EntropyRat.mk` on coprime counts with a positive denominator, read off
+the canonical list (no division in `ℚ`). -/
+theorem mk_proj_coprime (s : Bool) (n d : ℕ) (hd : 0 < d) (hc : Nat.Coprime n d) :
+    (EntropyRat.mk s n d).sign = (if n = 0 then true else s) ∧
+      (EntropyRat.mk s n d).num = n ∧ (EntropyRat.mk s n d).den = d := by
+  have hg : Nat.gcd n d = 1 := hc
+  have hd0 : d ≠ 0 := Nat.pos_iff_ne_zero.mp hd
+  have hval : (EntropyRat.mk s n d).val =
+      [if n = 0 then true else s] ++ List.replicate n true ++ List.replicate d false := by
+    rw [mk_val]; simp only [hg, Nat.one_ne_zero, if_false, Nat.div_one, hd0]
+  exact proj_of_val _ _ _ _ hval
+
 theorem toQ_zero : toQ EntropyRat.zero = 0 := by
-  rw [EntropyRat.zero, toQ_mk _ _ _ Nat.one_pos]; simp
+  obtain ⟨hs, hn, hd⟩ := mk_proj_coprime true 0 1 Nat.one_pos rfl
+  apply Rat.ext
+  · show (if EntropyRat.sign (EntropyRat.mk true 0 1)
+        then (EntropyRat.num (EntropyRat.mk true 0 1) : ℤ)
+        else -(EntropyRat.num (EntropyRat.mk true 0 1) : ℤ)) = _
+    rw [hs, hn]; rfl
+  · show EntropyRat.den (EntropyRat.mk true 0 1) = _
+    rw [hd]; rfl
 
 theorem toQ_one : toQ EntropyRat.one = 1 := by
-  rw [EntropyRat.one, toQ_mk _ _ _ Nat.one_pos]; simp
+  obtain ⟨hs, hn, hd⟩ := mk_proj_coprime true 1 1 Nat.one_pos rfl
+  apply Rat.ext
+  · show (if EntropyRat.sign (EntropyRat.mk true 1 1)
+        then (EntropyRat.num (EntropyRat.mk true 1 1) : ℤ)
+        else -(EntropyRat.num (EntropyRat.mk true 1 1) : ℤ)) = _
+    rw [hs, hn]; rfl
+  · show EntropyRat.den (EntropyRat.mk true 1 1) = _
+    rw [hd]; rfl
 
 theorem toQ_ofNat (n : ℕ) : toQ (EntropyRat.ofNat n) = n := by
-  rw [EntropyRat.ofNat, toQ_mk _ _ _ Nat.one_pos]; simp
+  obtain ⟨hs, hn, hd⟩ := mk_proj_coprime true n 1 Nat.one_pos (Nat.gcd_one_right n)
+  apply Rat.ext
+  · show (if EntropyRat.sign (EntropyRat.mk true n 1)
+        then (EntropyRat.num (EntropyRat.mk true n 1) : ℤ)
+        else -(EntropyRat.num (EntropyRat.mk true n 1) : ℤ)) = _
+    rw [hs, hn, ite_self, if_pos rfl]; rfl
+  · show EntropyRat.den (EntropyRat.mk true n 1) = _
+    rw [hd]; rfl
 
 theorem toQ_neg (r : EntropyRat) : toQ (EntropyRat.neg r) = - toQ r := by
-  rw [EntropyRat.neg, toQ_mk _ _ _ (den_pos r), toQ_eq]
-  cases EntropyRat.sign r <;> simp [neg_div]
+  obtain ⟨-, hq, hc, hz⟩ := r.parts
+  obtain ⟨hs, hn, hd⟩ := mk_proj_coprime (!r.sign) r.num r.den hq hc
+  apply Rat.ext
+  · show (if EntropyRat.sign (EntropyRat.mk (!r.sign) r.num r.den)
+        then (EntropyRat.num (EntropyRat.mk (!r.sign) r.num r.den) : ℤ)
+        else -(EntropyRat.num (EntropyRat.mk (!r.sign) r.num r.den) : ℤ)) =
+      -(if r.sign then (r.num : ℤ) else -(r.num : ℤ))
+    rw [hs, hn]
+    by_cases h0 : r.num = 0
+    · rw [if_pos h0, if_pos rfl, hz h0, if_pos rfl, h0]; rfl
+    · rw [if_neg h0]
+      cases r.sign
+      · exact (Int.neg_neg _).symm
+      · rfl
+  · show EntropyRat.den (EntropyRat.mk (!r.sign) r.num r.den) = r.den
+    exact hd
 
 theorem signed_natAbs (c : ℤ) :
     (if decide (0 ≤ c) then ((c.natAbs : ℕ) : ℚ) else -((c.natAbs : ℕ) : ℚ)) = (c : ℚ) := by
-  by_cases h : 0 ≤ c
-  · rw [ite_eq_left (by simpa using h), Nat.cast_natAbs, abs_of_nonneg h]
-  · rw [ite_eq_right (by simpa using h), Nat.cast_natAbs, abs_of_neg (not_le.mp h)]
-    push_cast; ring
+  -- the sign test reduces on each constructor; the casts are Rat's own
+  cases c with
+  | ofNat n => exact (Rat.intCast_natCast n).symm
+  | negSucc n =>
+    show -((n + 1 : ℕ) : ℚ) = _
+    rw [show Int.negSucc n = -(((n + 1 : ℕ)) : ℤ) from rfl, Rat.intCast_neg, Rat.intCast_natCast]
 
 theorem toQ_add (a b : EntropyRat) : toQ (EntropyRat.add a b) = toQ a + toQ b := by
   have ha := den_pos a
@@ -204,13 +251,54 @@ theorem toQ_sub (a b : EntropyRat) : toQ (EntropyRat.sub a b) = toQ a - toQ b :=
 theorem num_pos_of_toQ_ne_zero (r : EntropyRat) (h : toQ r ≠ 0) : 0 < EntropyRat.num r := by
   rcases Nat.eq_zero_or_pos (EntropyRat.num r) with h0 | hpos
   · exfalso; apply h
-    rw [toQ_eq, h0]; simp
+    obtain ⟨-, -, hc, hz⟩ := r.parts
+    have hd1 : r.den = 1 := by
+      have := hc; unfold Nat.Coprime at this; rw [h0, Nat.gcd_zero_left] at this; exact this
+    apply Rat.ext
+    · show (if r.sign then (r.num : ℤ) else -(r.num : ℤ)) = 0
+      rw [hz h0, if_pos rfl, h0]; rfl
+    · show r.den = 1
+      exact hd1
   · exact hpos
 
 theorem toQ_inv (r : EntropyRat) (h : toQ r ≠ 0) : toQ (EntropyRat.inv r) = (toQ r)⁻¹ := by
   have hn := num_pos_of_toQ_ne_zero r h
-  rw [EntropyRat.inv, toQ_mk _ _ _ hn, toQ_eq r]
-  cases EntropyRat.sign r <;> simp [hn.ne', inv_div, neg_div]
+  obtain ⟨-, hq, hc, -⟩ := r.parts
+  obtain ⟨hs, hn', hd'⟩ := mk_proj_coprime r.sign r.den r.num hn (Nat.Coprime.symm hc)
+  rw [if_neg (Nat.pos_iff_ne_zero.mp hq)] at hs
+  show EntropyRat.toRat (EntropyRat.mk r.sign r.den r.num) = Rat.inv (EntropyRat.toRat r)
+  unfold Rat.inv
+  cases hsr : r.sign <;> rw [hsr] at hs hn' hd'
+  · have hlt : (EntropyRat.toRat r).num < 0 := by
+      show (if r.sign then (r.num : ℤ) else -(r.num : ℤ)) < 0
+      rw [hsr, if_neg Bool.false_ne_true]
+      exact Int.neg_neg_of_pos (Int.natCast_pos.mpr hn)
+    rw [dif_pos hlt]
+    apply Rat.ext
+    · show (if EntropyRat.sign (EntropyRat.mk false r.den r.num)
+          then (EntropyRat.num (EntropyRat.mk false r.den r.num) : ℤ)
+          else -(EntropyRat.num (EntropyRat.mk false r.den r.num) : ℤ)) = -((r.den : ℕ) : ℤ)
+      rw [hs, hn']; rfl
+    · show EntropyRat.den (EntropyRat.mk false r.den r.num) =
+        (if r.sign then (r.num : ℤ) else -(r.num : ℤ)).natAbs
+      rw [hd', hsr, if_neg Bool.false_ne_true, Int.natAbs_neg, Int.natAbs_natCast]
+  · have hnlt : ¬ (EntropyRat.toRat r).num < 0 := by
+      show ¬ (if r.sign then (r.num : ℤ) else -(r.num : ℤ)) < 0
+      rw [hsr, if_pos rfl]
+      exact Int.not_lt.mpr (Int.natCast_nonneg _)
+    have hgt : (EntropyRat.toRat r).num > 0 := by
+      show (if r.sign then (r.num : ℤ) else -(r.num : ℤ)) > 0
+      rw [hsr, if_pos rfl]
+      exact Int.natCast_pos.mpr hn
+    rw [dif_neg hnlt, dif_pos hgt]
+    apply Rat.ext
+    · show (if EntropyRat.sign (EntropyRat.mk true r.den r.num)
+          then (EntropyRat.num (EntropyRat.mk true r.den r.num) : ℤ)
+          else -(EntropyRat.num (EntropyRat.mk true r.den r.num) : ℤ)) = ((r.den : ℕ) : ℤ)
+      rw [hs, hn']; rfl
+    · show EntropyRat.den (EntropyRat.mk true r.den r.num) =
+        (if r.sign then (r.num : ℤ) else -(r.num : ℤ)).natAbs
+      rw [hd', hsr, if_pos rfl, Int.natAbs_natCast]
 
 theorem toQ_div (a b : EntropyRat) (h : toQ b ≠ 0) :
     toQ (EntropyRat.div a b) = toQ a / toQ b := by
@@ -293,13 +381,14 @@ theorem toPoly_mul (p q : DensePolyRat) :
 theorem length_add (p q : DensePolyRat) :
     (DensePolyRat.add p q).length = max p.length q.length := by
   induction p generalizing q with
-  | nil => simp [DensePolyRat.add]
+  | nil => exact (Nat.zero_max _).symm
   | cons a as ih =>
     cases q with
-    | nil => simp [DensePolyRat.add]
+    | nil => exact (Nat.max_zero _).symm
     | cons b bs =>
       show (EntropyRat.add a b :: DensePolyRat.add as bs).length = _
-      rw [List.length_cons, ih]; simp only [List.length_cons]; omega
+      rw [List.length_cons, ih, List.length_cons, List.length_cons]
+      exact (Nat.succ_max_succ _ _).symm
 
 theorem length_mul_cons (a : EntropyRat) (as q : DensePolyRat) (hq : q ≠ []) :
     (DensePolyRat.mul (a :: as) q).length = as.length + q.length := by
@@ -310,10 +399,17 @@ theorem length_mul_cons (a : EntropyRat) (as q : DensePolyRat) (hq : q ≠ []) :
     | cons b bs =>
       show (DensePolyRat.add ((b :: bs).map _)
         (EntropyRat.zero :: DensePolyRat.mul [] (b :: bs))).length = _
-      simp [length_add, DensePolyRat.mul]
+      -- `mul [] _ = []`, so the sum has length `max (|bs| + 1) 1 = |bs| + 1`
+      rw [length_add, List.length_map]
+      show max (bs.length + 1) (0 + 1) = 0 + (bs.length + 1)
+      rw [Nat.zero_add, Nat.zero_add]
+      exact Nat.max_eq_left (Nat.succ_le_succ (Nat.zero_le _))
   | cons a' as' ih =>
     show (DensePolyRat.add (q.map _) (EntropyRat.zero :: DensePolyRat.mul (a' :: as') q)).length = _
-    rw [length_add, List.length_cons, ih a']; simp; omega
+    rw [length_add, List.length_cons, ih a', List.length_map, List.length_cons]
+    -- `max |q| (|as'| + |q| + 1) = |as'| + |q| + 1`
+    rw [Nat.max_eq_right (by omega)]
+    omega
 
 /-! ## §2 — The crossing: Mathlib's coefficient–value Equiv at the nodes `2^j` -/
 
@@ -687,10 +783,12 @@ theorem length_newtonToMonomialAux :
     intro xs basis result _ hb hlen
     cases tail with
     | nil =>
-      rw [DensePolyRat.newtonToMonomialAux, length_add, List.length_map]; simp
+      rw [DensePolyRat.newtonToMonomialAux, length_add, List.length_map]
+      show max result.length basis.length = max result.length (basis.length + 1 - 1)
+      rw [Nat.add_sub_cancel]
     | cons c' rest =>
       cases xs with
-      | nil => simp at hlen
+      | nil => exact absurd hlen (by show ¬ (rest.length + 1 + 1 ≤ 0 + 1); omega)
       | cons xi xsRest =>
         have hunfold : DensePolyRat.newtonToMonomialAux (xi :: xsRest) basis (c :: c' :: rest) result
             = DensePolyRat.newtonToMonomialAux xsRest
@@ -701,11 +799,21 @@ theorem length_newtonToMonomialAux :
         cases basis with
         | nil => exact absurd rfl hb
         | cons b0 bs =>
-          rw [ih xsRest _ _ (by simp) (by
-              rw [← List.length_pos_iff_ne_nil, length_mul_cons _ _ _ (by simp)]; simp)
-            (by simp at hlen ⊢; omega)]
-          rw [length_add, List.length_map, length_mul_cons _ _ _ (by simp)]
-          simp; omega
+          -- the new basis `mul (b0 :: bs) [-xi, 1]` has length `|bs| + 2`, so it is not empty
+          have hbasis : DensePolyRat.mul (b0 :: bs) [EntropyRat.neg xi, EntropyRat.one] ≠ [] :=
+            fun h => by
+              have hl := congrArg List.length h
+              rw [length_mul_cons _ _ _ (List.cons_ne_nil _ _)] at hl
+              exact absurd hl (by show ¬ (bs.length + 2 = 0); omega)
+          have hlen' : (c' :: rest).length ≤ xsRest.length + 1 := by
+            have h2 : rest.length + 1 + 1 ≤ xsRest.length + 1 + 1 := hlen
+            show rest.length + 1 ≤ xsRest.length + 1
+            omega
+          rw [ih xsRest _ _ (List.cons_ne_nil _ _) hbasis hlen']
+          rw [length_add, List.length_map, length_mul_cons _ _ _ (List.cons_ne_nil _ _)]
+          show max (max result.length (bs.length + 1)) (bs.length + 2 + (rest.length + 1) - 1)
+            = max result.length (bs.length + 1 + (rest.length + 1 + 1) - 1)
+          omega
 
 end Bridge
 

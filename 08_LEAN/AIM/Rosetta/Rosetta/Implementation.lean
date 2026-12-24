@@ -12,11 +12,11 @@ namespace Rosetta
 
 /-- **THE SOURCE**: the one implementation of `Source.Interface` -/
 def Source.implementation : Source.Interface where
-  information N := Nat.log2 N
+  binaryTreeDepth N := Nat.log2 N
   primeFactorsPerClass N := multichooseRow (Nat.log2 N)
   entropyInFolds N k := ((Obj.ofKind k).space (Nat.log2 N)).scale
-  information_spec := Entropy.log2_two_pow'
-  information_ofCost y _ _ c add := Entropy.cost_two_pow_log2 c add y
+  binaryTreeDepth_spec := Entropy.log2_two_pow'
+  binaryTreeDepth_ofCost y _ _ c add := Entropy.cost_two_pow_log2 c add y
   primeFactorsPerClass_spec := Entropy.multichooseRow_log2
   primeFactorsPerClass_units := Entropy.multichooseRow_units
   primeClassAndFactorCovariance N R _ := Board.covariance_is_minus_variance (Nat.log2 N : R) _

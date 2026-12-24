@@ -181,41 +181,10 @@ theorem encBits_length (p : DensePolyReal) :
   simp [List.length_append, List.length_replicate, List.length_map]
   omega
 
-theorem listBoolFromEntropyReal_encBits (p : DensePolyReal) :
-    listBoolFromEntropyReal (encFuel p) (toEntropyReal p) = encBits p := by
-  rw [← encBits_length]
-  exact listBoolFromEntropyReal_toReal (encBits p)
-
-/-- **Round-trip on the encoding image** (operational inverse of
-`toEntropyReal`). Matches Translation 6's constant-lift decode shape. -/
-theorem ofEntropyRealFuel_toCanonical (p : DensePolyReal) :
-    ofEntropyRealFuel (encFuel p) (toEntropyReal p) = canonicalize p := by
-  simp only [ofEntropyRealFuel, canonicalize, toCoeffBits, encBits,
-    listBoolFromEntropyReal_encBits, unaryLenDecode_unaryLen]
-  have hlen : (List.map evalEntropyRealZero p).length = p.length := by simp
-  rw [← hlen, List.take_length]
-  simp [List.map_map]
-
 theorem toEntropyReal_canonicalize (p : DensePolyReal) :
     toEntropyReal (canonicalize p) = toEntropyReal p := by
   unfold toEntropyReal encBits toCoeffBits canonicalize
   congr 1 <;> simp [List.length_map, evalEntropyRealZero_constant]
-
-/-- Forward round-trip on the encoding image. -/
-theorem toEntropyReal_ofEntropyRealFuel (p : DensePolyReal) :
-    toEntropyReal (ofEntropyRealFuel (encFuel p) (toEntropyReal p)) = toEntropyReal p := by
-  rw [ofEntropyRealFuel_toCanonical, toEntropyReal_canonicalize]
-
-/-- Full round-trip for canonical polynomials. -/
-theorem ofEntropyRealFuel_toSelf (p : DensePolyReal) (h : IsCanonical p) :
-    ofEntropyRealFuel (encFuel p) (toEntropyReal p) = p := by
-  rw [ofEntropyRealFuel_toCanonical]
-  exact h.symm
-
-theorem encFuelFromBits_encBits (p : DensePolyReal) (suffix : List Bool) :
-    encFuelFromBits (encBits p ++ suffix) = encFuel p := by
-  unfold encFuelFromBits encFuel InformationTheory.encFuel encBits toCoeffBits
-  simp [unaryLenDecode_unaryLen, List.length_map]
 
 private theorem unaryLenDecode_encBits_suffix (p : DensePolyReal) (suffix : List Bool) :
     unaryLenDecode (encBits p ++ suffix) = (p.length, p.toCoeffBits ++ suffix) := by
@@ -268,20 +237,6 @@ theorem ofEntropyRealFuel_ge_toCanonical (p : DensePolyReal) (fuel : ℕ)
   have hlen : p.toCoeffBits.length = p.length := by simp [toCoeffBits]
   rw [← hlen, List.take_prefix_append]
   simp [canonicalize, toCoeffBits]
-
-theorem encFuelFromBits_listBoolFromEntropyReal_ge (p : DensePolyReal) (fuel : ℕ)
-    (h : encFuel p ≤ fuel) :
-    encFuelFromBits (listBoolFromEntropyReal fuel (toEntropyReal p)) = encFuel p := by
-  rw [listBoolFromEntropyReal_toEntropyReal_ge p fuel h, encFuelFromBits_encBits]
-
-theorem decodeFuel_eq_encFuel (p : DensePolyReal) (h : encFuel p ≤ decodeReadCap) :
-    decodeFuel (toEntropyReal p) = encFuel p := by
-  unfold decodeFuel
-  exact encFuelFromBits_listBoolFromEntropyReal_ge p decodeReadCap h
-
-theorem decodeFuel_ge_encFuel (p : DensePolyReal) (h : encFuel p ≤ decodeReadCap) :
-    encFuel p ≤ decodeFuel (toEntropyReal p) := by
-  rw [decodeFuel_eq_encFuel p h]
 
 theorem ofEntropyReal_toEntropyReal (p : DensePolyReal) (h : encFuel p ≤ decodeReadCap) :
     ofEntropyReal (toEntropyReal p) = canonicalize p := by
@@ -347,20 +302,6 @@ def densePolyRealToEntropyNat (p : DensePolyReal) : EntropyNat :=
 
 def densePolyRealFromEntropyNat (e : EntropyNat) : DensePolyReal :=
   (listBoolFromNat (entropyNatEquivNat e)).map constantEntropyReal
-
-theorem densePolyRealFromEntropyNat_proj_round_trip (p : DensePolyReal) :
-    (densePolyRealFromEntropyNat (densePolyRealToEntropyNat p)).map
-        evalEntropyRealZero
-      = DensePolyReal.toCoeffBits p := by
-  unfold densePolyRealFromEntropyNat densePolyRealToEntropyNat
-  rw [Equiv.apply_symm_apply, listBoolFromNat_toNat]
-  rw [List.map_map]
-  show (DensePolyReal.toCoeffBits p).map
-        (evalEntropyRealZero ∘ constantEntropyReal) =
-       DensePolyReal.toCoeffBits p
-  rw [show evalEntropyRealZero ∘ constantEntropyReal = id from
-        funext (fun b => evalEntropyRealZero_constant b)]
-  exact List.map_id _
 
 /-! # §3 — Capstone -/
 

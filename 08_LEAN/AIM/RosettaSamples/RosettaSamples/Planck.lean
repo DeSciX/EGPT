@@ -11,11 +11,11 @@ words. To write your own: copy this file and change the lexicons.
 
 A lexicon is a `Script` of the stone's forms (`Stone.forms`): it gives each term its word.
 THE STATION IS A FORMATTER OF THE STONE (`station`): `temperature` for the term
-`iidEventsTotal`, `entropy` for `information`, `quanta in the station` for `primeFactors`;
-`price` for the slot `informationOf`, `sum over the bus lines` for `sumOver`, `tickets on a bus
+`iidEventsTotal`, `entropy` for `binaryTreeDepth`, `quanta in the station` for `primeFactors`;
+`price` for the slot `binaryTreeDepthOf`, `sum over the bus lines` for `sumOver`, `tickets on a bus
 line` for `primeFactorsPerClass`. Every term is PRODUCED (its field `says`).
-THE TEXTBOOK'S LEXICON (`textbook`): `T` for `iidEventsTotal`, `S` for `information`, `N` for
-`primeFactors`; `ln` for `informationOf`. Its typed lines print neither the slot `sumOver` nor
+THE TEXTBOOK'S LEXICON (`textbook`): `T` for `iidEventsTotal`, `S` for `binaryTreeDepth`, `N` for
+`primeFactors`; `ln` for `binaryTreeDepthOf`. Its typed lines print neither the slot `sumOver` nor
 `primeFactorsPerClass`, and it gives them no name (the empty string). Its three lines are TYPED
 as the textbook prints them: `1/T = dS/dU`,
 `S = k ln W` and `1/(e^(h f/(k T)) − 1)`. Their shapes are other than the stone's forms, and the
@@ -28,31 +28,31 @@ open Rosetta Rosetta.Stone
 
 open Tex in
 /-- **THE TEXTBOOK'S LEXICON**: its symbols for the stone's three terms and for the one slot its
-lines print, `informationOf`. Its three lines are typed as the textbook prints them, and the
+lines print, `binaryTreeDepthOf`. Its three lines are typed as the textbook prints them, and the
 gate lists them. `k`, `h` and `e` are
 constants written and owed (`Tex.owed`); `f`, `W`, `dS` and `dU` are the textbook's free names -/
 def textbook : Script Stone.forms where
   name := "Planck's law, the textbook"
   symbol
-    | .iidEventsTotal => "T" | .information => "S" | .primeFactors => "N"
+    | .iidEventsTotal => "T" | .binaryTreeDepth => "S" | .primeFactors => "N"
   slot
-    | .informationOf => "ln" | .sumOver => "" | .primeFactorsPerClass => ""
+    | .binaryTreeDepthOf => "ln" | .sumOver => "" | .primeFactorsPerClass => ""
   says
     | .iidEventsTotal => .typed (eq (div (num .unit) (ref .iidEventsTotal)) (div (sym "dS") (sym "dU")))
-    | .information => .typed (eq (ref .information) (mul (owed "k") (call .informationOf (sym "W"))))
+    | .binaryTreeDepth => .typed (eq (ref .binaryTreeDepth) (mul (owed "k") (call .binaryTreeDepthOf (sym "W"))))
     | .primeFactors => .typed (div (num .unit) (sub (pow (owed "e") (div (mul (owed "h") (sym "f"))
         (mul (owed "k") (ref .iidEventsTotal)))) (num .unit)))
 /-- **THE STATION'S LEXICON**: the Blackbody Bus Station is a formatter of the stone. Its word for
-the term `iidEventsTotal` is the temperature, for `information` the entropy, for `primeFactors`
-the quanta in the station; for the slot `informationOf` the price, for `sumOver` the sum over the
+the term `iidEventsTotal` is the temperature, for `binaryTreeDepth` the entropy, for `primeFactors`
+the quanta in the station; for the slot `binaryTreeDepthOf` the price, for `sumOver` the sum over the
 bus lines, for `primeFactorsPerClass` the tickets on a bus line. Every term is produced -/
 def station : Script Stone.forms where
   name := "The blackbody bus station"
   symbol
-    | .iidEventsTotal => "temperature" | .information => "entropy"
+    | .iidEventsTotal => "temperature" | .binaryTreeDepth => "entropy"
     | .primeFactors => "quanta in the station"
   slot
-    | .informationOf => "price" | .sumOver => "sum over the bus lines"
+    | .binaryTreeDepthOf => "price" | .sumOver => "sum over the bus lines"
     | .primeFactorsPerClass => "tickets on a bus line"
   says _ := .produced
 

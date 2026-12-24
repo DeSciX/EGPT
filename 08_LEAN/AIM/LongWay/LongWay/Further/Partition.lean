@@ -153,17 +153,6 @@ theorem between_even_right (f g : α → R) :
         fun d hd => h d (List.mem_cons_of_mem _ (List.mem_append_right _ hd))
       rw [between, between_even_right f g t _ h1, between_even_right f g t _ h2, h0]; ring
 
-/-- (P3) THE CARRY ZERO. If `f` has equal totals in the two halves at every join of `2^t`
-units, it carries no covariance with any reading. -/
-theorem cov_zero_of_even_left (f g : α → R) (t : ℕ) (L : List α) (hL : L.length = 2 ^ t)
-    (even : ∀ d ∈ halfGaps t f L, d = 0) : cov f g L = 0 := by
-  rw [cov_eq_between f g t L hL, between_even_left f g t L even]
-
-/-- (P3) the same, when `g` has equal totals in the two halves at every join -/
-theorem cov_zero_of_even_right (f g : α → R) (t : ℕ) (L : List α) (hL : L.length = 2 ^ t)
-    (even : ∀ d ∈ halfGaps t g L, d = 0) : cov f g L = 0 := by
-  rw [cov_eq_between f g t L hL, between_even_right f g t L even]
-
 /-! ## (P6) Variance as squares -/
 
 /-- (P6) for `2^t` units, the variance is the between total of the reading with itself -/

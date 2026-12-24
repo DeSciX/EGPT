@@ -59,10 +59,6 @@ def tickN : ℕ → (Field ≃ Field)
   | 0 => Equiv.refl Field
   | n + 1 => (tickN n).trans tickEquiv
 
-theorem tickN_zero (φ : Field) : tickN 0 φ = φ := rfl
-
-theorem tickN_succ (n : ℕ) (φ : Field) : tickN (n + 1) φ = tick (tickN n φ) := rfl
-
 /-- the tick commutes with its iterates -/
 theorem tick_comm : ∀ (k : ℕ) (ψ : Field), tick (tickN k ψ) = tickN k (tick ψ)
   | 0, _ => rfl

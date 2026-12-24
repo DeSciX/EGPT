@@ -8,6 +8,7 @@ module
 
 public import LongWay.Source.ShortestCode
 public import InformationTheory.Entropy.SourceCoding
+import LongWay.Source.PopulationDrift
 
 /-!
 # The shortest code, tied to the real-valued source coding theorem (not core)
@@ -53,7 +54,18 @@ theorem computableEntropyCeil_fair (m : ℕ) : computableEntropyCeil 1 1 m = m *
     rw [ite_eq_right (Nat.pos_iff_ne_zero.1 (Nat.two_pow_pos _))]
     apply decide_eq_true
     show (2 ^ (m * 2)) &&& (2 ^ (m * 2) - 1) = 0
-    rw [Nat.and_two_pow_sub_one_eq_mod, Nat.mod_self]
+    -- bit by bit: `2^(m*2)` has only bit `m*2`, and `2^(m*2) - 1 < 2^(m*2)` lacks that bit
+    apply Nat.eq_of_testBit_eq
+    intro i
+    rw [Nat.testBit_and, Nat.testBit_two_pow, Nat.zero_testBit]
+    by_cases h : m * 2 = i
+    · have hlt : 2 ^ (m * 2) - 1 < 2 ^ i := by
+        rw [← h]
+        exact Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos
+      rw [decide_eq_true h, Nat.testBit_lt_two_pow hlt]
+      rfl
+    · rw [decide_eq_false h]
+      rfl
   have hC : ((1 + 1) ^ (m * (1 + 1)) + 1 ^ (m * 1) * 1 ^ (m * 1) - 1) / (1 ^ (m * 1) * 1 ^ (m * 1))
       = 2 ^ (m * 2) := by
     rw [Nat.one_pow, Nat.one_mul, Nat.add_sub_cancel, Nat.div_one]
@@ -65,7 +77,7 @@ theorem computableEntropyCeil_fair (m : ℕ) : computableEntropyCeil 1 1 m = m *
           1 ^ (m * 1) - 1) / (1 ^ (m * 1) * 1 ^ (m * 1)))
       else Nat.log2 (((1 + 1) ^ (m * (1 + 1)) + 1 ^ (m * 1) * 1 ^ (m * 1) - 1) /
         (1 ^ (m * 1) * 1 ^ (m * 1))) + 1) = m * 2
-  rw [hC, ite_eq_right (Nat.pos_iff_ne_zero.1 (Nat.two_pow_pos _)), hP, ite_eq_left rfl, Nat.log2_two_pow]
+  rw [hC, ite_eq_right (Nat.pos_iff_ne_zero.1 (Nat.two_pow_pos _)), hP, ite_eq_left rfl, log2_two_pow']
 
 /-- **EXCHANGE.** The integer hook `sourceToEntropyNat` on the source recovered from a program
 counts its choices: `sample_size_num_choices = complexity · 2`, where `sourceCodingForward` reads

@@ -10,7 +10,7 @@ Mirrors a JavaScript prototype, an encoding script, which round-trips
 boolean CNF is the same mathematical object as a specific polynomial system
 over `EntropyRat`-coefficient `PolynomialRat` syntax trees.
 
-Closure target: `{propext, Quot.sound}` — the same bar as the three P=NP chains.
+Closure target: `{propext, Quot.sound}` — the same bar as the P=NP chains.
 No `Classical.choice`, no `noncomputable`, no `native_decide`, no `sorry`.
 
 Tagged ID2 (Von Neumann — Statistical AI computer): this adds the
@@ -81,7 +81,7 @@ concern; it is *not* used in this file's bijection.
 ## Main results
 
 * `Literal.neg_neg`                — `Literal.neg ∘ Literal.neg = id` (the involution).
-* `atomEntropyRat_neg_eq_inv`      — `atomEntropyRat (Literal.neg lit) = EntropyRat.inv (atomEntropyRat lit)`.
+* `atomEntropyRat_neg_num`, `atomEntropyRat_neg_den`, `atomEntropyRat_neg_sign` — the atom of a negated literal, by its projections.
 * `atomEntropyRat_not_involution`  — applying `Literal.neg` twice round-trips the atom.
 * `clausePoly_cons`                — `clausePoly (lit :: rest) = (X − atom lit) * clausePoly rest`.
 * `clausePoly_concat`              — `clausePoly (c₁ ++ c₂) = ∏(X − atom_i)·clausePoly c₂`.
@@ -125,17 +125,11 @@ def Literal.neg {k : ℕ} (lit : Literal k) : Literal k :=
   cases lit with
   | mk idx pol => cases pol <;> rfl
 
-@[simp] lemma Literal.particle_idx_neg {k : ℕ} (lit : Literal k) :
-    (Literal.neg lit).particle_idx = lit.particle_idx := rfl
-
-@[simp] lemma Literal.polarity_neg {k : ℕ} (lit : Literal k) :
-    (Literal.neg lit).polarity = !lit.polarity := rfl
-
 /-! ## Atom allocation
 
 The choice-free prime allocator (`nthPrimeC` / `nthOddPrimeC`) and its
-positivity / monotonicity lemmas live in `Complexity/CNF/Prime.lean`
-alongside the choice-tainted `primeIndexedAtom`. Translation 1 is a direct
+positivity / monotonicity lemmas live in `Complexity/CNF/Prime.lean`.
+Translation 1 is a direct
 consumer of those lemmas; no further sidecar infrastructure is needed here.
 -/
 
@@ -291,9 +285,6 @@ They make the OR↔`*` and ¬↔`inv` correspondences explicit at the kernel
 level. The bijection capstone is then a routine induction.
 -/
 
-@[simp] theorem clausePoly_nil {k : ℕ} :
-    clausePoly ([] : Clause k) = PolynomialRat.const EntropyRat.one := rfl
-
 @[simp] theorem clausePoly_cons {k : ℕ} (lit : Literal k) (rest : Clause k) :
     clausePoly (lit :: rest) =
       PolynomialRat.mul (linearFactor (atomEntropyRat lit)) (clausePoly rest) := rfl
@@ -392,17 +383,6 @@ def sequenceOption {α : Type*} : List (Option α) → Option (List α) :=
     match ox, acc with
     | some x, some xs => some (x :: xs)
     | _, _ => none) (some [])
-
-@[simp] lemma sequenceOption_nil {α : Type*} :
-    sequenceOption ([] : List (Option α)) = some [] := rfl
-
-@[simp] lemma sequenceOption_cons_some_some {α : Type*} (x : α) (xs : List α)
-    (rest : List (Option α)) (hrest : sequenceOption rest = some xs) :
-    sequenceOption (some x :: rest) = some (x :: xs) := by
-  unfold sequenceOption
-  simp [List.foldr_cons]
-  unfold sequenceOption at hrest
-  rw [hrest]
 
 /-- Parse a polynomial system back into a CNF. Returns `none` if any clause
 polynomial fails to parse. -/
@@ -526,7 +506,7 @@ theorem polySystem_roundTrip {k : ℕ} (cnf : SyntacticCNF k) :
 /-! ## Packaging the round-trip as an `Equiv`
 
 Translation 2 needs the bijection in `Equiv` form so it can compose with
-`polynomialRatEquivEntropyNat` (and thence with `entropyNatEquivNat`). The
+`polynomialRatEquivImageNat` (and thence with `entropyNatEquivNat`). The
 shape below is the *subtype-image* shape: `cnfPolyEquiv k` is an equivalence
 between `SyntacticCNF k` and the image of `cnfToPolySystem` inside
 `List PolynomialRat`. Both directions are computable; closure stays at
@@ -561,15 +541,6 @@ def cnfPolyEquiv (k : ℕ) : SyntacticCNF k ≃ Translation1Image k where
     show cnfToPolySystem ((polySystemToCnf k P).getD []) = P
     rw [← hcnf, polySystem_roundTrip cnf]
     rfl
-
-/-- Surface lemma: the forward map is `cnfToPolySystem`. -/
-@[simp] theorem cnfPolyEquiv_apply {k : ℕ} (cnf : SyntacticCNF k) :
-    (cnfPolyEquiv k cnf).val = cnfToPolySystem cnf := rfl
-
-/-- Surface lemma: the inverse map applied to an image element returns
-its `polySystemToCnf` decoding. -/
-theorem cnfPolyEquiv_symm_apply {k : ℕ} (P : Translation1Image k) :
-    (cnfPolyEquiv k).symm P = (polySystemToCnf k P.val).getD [] := rfl
 
 /-! ## Concrete fixtures from the JS reference
 

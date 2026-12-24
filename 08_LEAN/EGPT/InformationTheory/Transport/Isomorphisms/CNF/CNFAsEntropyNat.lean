@@ -14,6 +14,12 @@ public import InformationTheory.Complexity.UTM
 
 This file holds the readings of `InformationTheory.Isomorphisms.CNF.CNFAsEntropyNat` in the UTM's entropy walk (stated over Mathlib's reals): the declarations of that
 file that depend on `Classical.choice`, moved here unchanged. The core file is free of choice.
+
+## Declarations
+
+* `cnf_sat_iff_walkEntropy_zero` — Prop-level connector:
+  the existing `ndmEntropyWalk_determines_sat` decides SAT on
+  encoded inputs.
 -/
 
 @[expose] public section

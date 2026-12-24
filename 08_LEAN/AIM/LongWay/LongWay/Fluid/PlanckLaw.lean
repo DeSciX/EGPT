@@ -74,10 +74,6 @@ def arrangements (N M : ℕ) : List RandomWalkPath := Records.swarm (N + M) M
 theorem count_listing (N M : ℕ) : (arrangements N M).length = (N + M).choose M := by
   rw [arrangements, Records.swarm, length_keep, Records.records_choose]
 
-theorem mem_arrangements_iff (N M : ℕ) (p : List Bool) :
-    p ∈ arrangements N M ↔ p.length = N + M ∧ numOnes p = M :=
-  Records.mem_swarm_iff _ _ _
-
 /-- the same count in `Nat.multichoose`: any number of units per box -/
 theorem count_multichoose (N M : ℕ) : (arrangements N M).length = (N + 1).multichoose M := by
   rw [count_listing, Nat.multichoose_eq,
@@ -94,9 +90,6 @@ def factP (n : ℕ) : PNat := ⟨n.factorial, Nat.factorial_pos n⟩
 
 /-- the whole number `n + 1`, positive -/
 def pn (n : ℕ) : PNat := ⟨n + 1, Nat.succ_pos n⟩
-
-theorem count_val (N M : ℕ) : ((count N M : PNat) : ℕ) = (arrangements N M).length :=
-  (count_listing N M).symm
 
 /-- the count with the orders of the boxes and of the units put back is the full order -/
 theorem factorial_split (N : ℕ) :
@@ -344,9 +337,6 @@ theorem normSq_swap12 (t : Mode) : normSq (swap12 t) = normSq t := by
 theorem normSq_rotate (t : Mode) : normSq (rotate t) = normSq t := by
   show t.2.1 * t.2.1 + t.2.2 * t.2.2 + t.1 * t.1 = t.1 * t.1 + t.2.1 * t.2.1 + t.2.2 * t.2.2
   rw [Nat.add_comm _ (t.1 * t.1), Nat.add_assoc]
-
-theorem swap12_swap12 (t : Mode) : swap12 (swap12 t) = t := rfl
-theorem rotate_three (t : Mode) : rotate (rotate (rotate t)) = t := rfl
 
 theorem cavity_swap12 (L : ℕ) (t : Mode) (h : t ∈ cavity L) : swap12 t ∈ cavity L := by
   obtain ⟨a, b, c⟩ := t
