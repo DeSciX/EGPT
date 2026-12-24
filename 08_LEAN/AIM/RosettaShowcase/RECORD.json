@@ -21,8 +21,8 @@
   "leanCommit": "d770886",
   "commit": "d770886",
   "kernelCheck": {
-    "commit": "142f495",
-    "date": "2026-12-15T19:42Z",
+    "commit": "523fb2e1",
+    "date": "2026-12-24T03:56Z",
     "script": "sh tools/kernel_check.sh",
     "shadow": "RosettaWeb",
     "lean": {
@@ -62,21 +62,21 @@
     "exports": [
       {
         "file": "kernel/rosetta_whole.ndjson",
-        "bytes": 10865113,
-        "sha256": "86bbb92aa849c6026d7e27408635900b8cb906bf3fafbef4afa10cecc669e3e5",
+        "bytes": 10995783,
+        "sha256": "e92e7a556ffcfe15c487f62e25d6f92c0e69850c948e6e47d89cfe274c0641cd",
         "name": "whole",
         "selection": "every constant defined in a module under Rosetta, with its closure",
-        "declarationsChecked": 3712,
+        "declarationsChecked": 3747,
         "axioms": [
           "propext",
           "Quot.sound"
         ],
-        "nativeMs": 307.4
+        "nativeMs": 317.9
       },
       {
         "file": "kernel/rosetta_oneLaw.ndjson",
-        "bytes": 8694720,
-        "sha256": "f3ed35b4505395c00cf57a2dde11cfa3a91d7da19d8731543452b0fcbee73b61",
+        "bytes": 8694732,
+        "sha256": "2c712d44724e69eb2dbdfc94a405683155d131dcf89a4590722c1d57cc3d3031",
         "name": "oneLaw",
         "selection": "Rosetta.Source.implementation, with its closure",
         "declarationsChecked": 2629,
@@ -84,13 +84,13 @@
           "propext",
           "Quot.sound"
         ],
-        "nativeMs": 230.8
+        "nativeMs": 238.5
       }
     ],
     "control": {
       "file": "kernel/rosetta_oneLaw_falsified.ndjson",
-      "bytes": 8694720,
-      "sha256": "ac0b2f9d011f97d8c593ad32a065721f3d341abb360830e1aa58e7463dcb2f5f",
+      "bytes": 8694732,
+      "sha256": "1ffb61c1e509b92a7ec2ea3f341510d19f7530e5f3d613ac992adbc99c38abb3",
       "from": "kernel/rosetta_oneLaw.ndjson",
       "kind": "swap",
       "target": "Rosetta.Entropy.multichooseRow_log2",

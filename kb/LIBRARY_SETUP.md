@@ -153,6 +153,8 @@ Giving open source an economic model and rewarding creators.
   - Get 10X From the Data Center You Have: `14_COURANT_GROUP/Get_10X/index.html` (HTML)
   - The Idle Cashiers: `14_COURANT_GROUP/Idle_Cashiers/index.html` (HTML)
   - Dedicated Lanes: `14_COURANT_GROUP/Dedicated_Lanes/index.html` (HTML)
+  - FRQTL and the Data Center Opportunity: `14_COURANT_GROUP/FRQTL_Data_Center_Deck/deck/index.html` (HTML)
+  - The DeSciX IP-IPO: `14_COURANT_GROUP/DeSciX_IP_IPO/deck/index.html` (HTML)
   - report: `14_COURANT_GROUP/Swarm_Pays/report.pdf` (PDF)
 - Reading lists: Make money
 - Folders: The token economy (`15_GAME_THEORY/`); Courant Group (`14_COURANT_GROUP/`)

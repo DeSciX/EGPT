@@ -15,6 +15,8 @@ its business plan, which is the plan of record.
 | [Get_10X/](Get_10X/README.md) | "Get 10X From the Data Center You Have", a self-contained page (19 November 2026, v2 preview) |
 | [Idle_Cashiers/](Idle_Cashiers/README.md) | "The Idle Cashiers", a self-contained page (18 November 2026) |
 | [Dedicated_Lanes/](Dedicated_Lanes/README.md) | "Dedicated Lanes", a self-contained page (18 November 2026) |
+| [FRQTL_Data_Center_Deck/](FRQTL_Data_Center_Deck/README.md) | "FRQTL and the Data Center Opportunity", a 14-slide deck (12 November 2026) for the data-center audience: the market, the problem, what FRQTL does to a data center, a market and a phone fleet, and why its figures are hypotheses |
+| [DeSciX_IP_IPO/](DeSciX_IP_IPO/README.md) | "The DeSciX IP-IPO", a 23-slide deck (November 2026): DeSciX and the IP-IPO with EGPT as the prototype, contributing against investing, how the IP-IPO works, the launch, and an appendix comparing the DeSciX path with SpaceX, OpenAI and Anthropic; the public copy omits the speaker notes |
 | [Swarm_Pays/](Swarm_Pays/README.md) | "How the swarm pays the people who power it", a 4-page document (18 November 2026) |
 
 Related parts of the collection: the FRQTL patent, [../11_PATENT/README.md](../11_PATENT/README.md);

@@ -1,0 +1,56 @@
+{
+  "v": 4,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-04T00:25:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    },
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap"
+    }
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "market",
+    "ladder",
+    "mirror",
+    "problem",
+    "idea",
+    "capacity",
+    "levers",
+    "marketcase",
+    "phones",
+    "knowhow",
+    "hypotheses",
+    "licence",
+    "next"
+  ],
+  "sections": {
+    "s1": {
+      "description": "A real quantum computer on your phone, and the market it is pointed at",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "The problem: AI decode uses a fifth of each machine, and the Travelling Mailman model of why",
+      "start": "problem"
+    },
+    "s3": {
+      "description": "What FRQTL does to a data center, a market and a phone fleet, and why the figures are hypotheses",
+      "start": "capacity"
+    },
+    "s4": {
+      "before": null,
+      "description": "Where the know-how comes from, what a licence buys, and the next step",
+      "start": "licence"
+    }
+  },
+  "title": "FRQTL and the Data Center Opportunity"
+}

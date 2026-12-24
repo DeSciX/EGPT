@@ -48,6 +48,23 @@ rule applies, you are not done: correct and regrade. If you cannot reach 85, han
 step 3: say plainly that the work is not handed in, give the score, each deduction, and what
 stops the correction. Never hand back work scored under 85 as if it were a hand-in.
 
+**The instructor's review, before every hand-back.** Answer the ten instructor's checks of
+`Lean/AIM/RosettaAgents/rosetta-grader.md` on your own diff, one line each with a `file::declaration`:
+one owner per object; one definition per inherited property; existing equivalences used;
+inherited identities inherited; a formatter's input taken from the source; the whole budget
+preserved, with both inverse laws; inherited properties consumed at the final interface;
+constructive proof apart from traditional consumption; nothing assumed. Write the required type
+and the existing source member that supplies it side by side before you write a declaration.
+Try a projection, `rfl`, an inverse law and a rewrite by an existing theorem first. When a
+rewrite does not go through, print the two types and say whether they differ in representation,
+owner, hypothesis or conclusion. Say which of the three outcomes you hand in: an object's
+transport, an equivalence of propositions, or a completed proof. A name in a dependency trace is
+not a use, and a constant typed to make a value come out is an independent input. A hand-in
+scores 0, as the grader's file states the rule by layer, unless: a client's result is obtained
+by one of the three endings (identity, there and back, inheritance) on the law's own object at
+its own budget; an addition to the foundation has the author's approval of that declaration
+beforehand and is called by a member's proof.
+
 The hand-in carries your own final grade in the grader's form: the score, the table by part, each
 deduction with `file::declaration` and the quoted evidence, and each claim about the framework
 with its reference and what you ran. Your grade is a claim like any other: a separate grader

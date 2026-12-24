@@ -409,14 +409,14 @@ assumed.
 
 | Theorem | File |
 |---|---|
-| `literalAtom`, `literalAtom_prime` | [Decomposition.lean](../InformationTheory/Complexity/Decomposition.lean) |
+| `literalAtom`, `literalAtom_prime` | [CNF/Prime.lean](../InformationTheory/Complexity/CNF/Prime.lean) |
 | `assignmentCompositePrime` | [Decomposition.lean](../InformationTheory/Complexity/Decomposition.lean) |
 | `cnfSharesFactor_iff_zero_conditional_cnf_entropy` | [Decomposition.lean](../InformationTheory/Complexity/Decomposition.lean) |
-| `unsat_detected_by_prime_structure` | [Decomposition.lean](../InformationTheory/Complexity/Decomposition.lean) |
+| `unsat_detected_by_prime_structure` | [Archive/Complexity/Decomposition.lean](../../Archive/Complexity/Decomposition.lean) |
 | `assignmentFree_iff_sat` (three-way SAT equivalence) | [Decomposition.lean](../InformationTheory/Complexity/Decomposition.lean) |
 | `walk_visits_every_clause` | [PPNP.lean](../InformationTheory/Complexity/PPNP.lean) |
 | `walk_residual_clause_count_zero` | [PPNP.lean](../InformationTheory/Complexity/PPNP.lean) |
-| `complete_information_extraction` | [PPNP.lean](../InformationTheory/Complexity/PPNP.lean) |
+| `complete_information_extraction` | [Transport/Complexity/PPNP.lean](../InformationTheory/Transport/Complexity/PPNP.lean) |
 | `walk_construction_iff_verifier_exists` | [PPNP.lean](../InformationTheory/Complexity/PPNP.lean) |
 | `P_eq_NP_info` (P = NP) | [PPNP.lean](../InformationTheory/Complexity/PPNP.lean) |
 | `P_eq_NP` (verifier-only Iff.rfl form) | [SetRFL.lean](../InformationTheory/Complexity/SetRFL.lean) |

@@ -1,0 +1,15 @@
+<section id="levers" data-transition="fade" style="background:#F6F4EE;color:#1B2A3A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">If one thing changes</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">Each lever is a separate engineering decision, and your silicon decides which ones move</h2>
+<table style="font-size:28px;color:#1B2A3A;border:1px solid #D9D4C7">
+<tr style="background:#1B2A3A"><th style="width:46%;color:#F6F4EE;text-align:left">Change one thing</th><th style="width:30%;color:#F6F4EE;text-align:left">Who has it</th><th style="width:24%;color:#F6F4EE;text-align:right">Tokens from one server</th></tr>
+<tr><td>A tighter recipe for the weights</td><td>Everyone</td><td style="text-align:right">10.1×</td></tr>
+<tr style="background:#FFFFFF"><td>Decode on the matrix tiles instead of the vector units</td><td>Intel AMX, NVIDIA, Apple</td><td style="text-align:right">16.5×</td></tr>
+<tr><td>Four times wider memory road</td><td>HBM parts, Xeon Max</td><td style="text-align:right">8.2×</td></tr>
+<tr style="background:#FFFFFF"><td>More cores on the same road</td><td>Xeon 6980P</td><td style="text-align:right">12.8×</td></tr>
+<tr><td>Half the work on phones</td><td>Any consumer fleet</td><td style="text-align:right">10.6×</td></tr>
+<tr style="background:#FFFFFF"><td>Sixteen requests per pass</td><td>Any batched service</td><td style="text-align:right">27.4×</td></tr>
+</table>
+<p style="font-size:27px;line-height:1.35;color:#4A5568">Each is measured against today’s 1×. Year one targets 5× to 10×; the rest is the roadmap.</p>
+<aside>From the Travelling Mailman levers table, each applied to the plan "roads and gas together" against today's 3.05k tokens a second: delivery algorithm at 10 ops per delivery, 30.9k (+10.1×); the delivery algorithm on the tiles in FAT/FFT form, 50.2k (+16.5×); city road ×4 (an HBM part), 25.0k (+8.2×); 128 cores (Xeon 6980P), 39.1k (+12.8×); half the letters picked up by the client, 32.2k (+10.6×); batch ×16, 83.5k (+27.4×). A looser recipe at 100 ops per delivery drops to 6.36k (+2.1×), which is why the length of the short code is the hypothesis that matters most. The playbook's per-stack first decisions: Intel AMX tiles, Apple unified memory, NVIDIA execution resources, mixed OEM fleets, media FPGAs, hyperscaler routing.</aside>
+</section>

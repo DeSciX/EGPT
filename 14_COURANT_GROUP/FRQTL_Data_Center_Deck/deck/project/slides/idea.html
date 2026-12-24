@@ -1,0 +1,18 @@
+<section id="idea" data-transition="fade" style="background:#F6F4EE;color:#1B2A3A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">The idea · the Travelling Mailman</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">Two properties of the math that ordinary intuition forgets</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;padding:40px;border:1px solid #D9D4C7;border-radius:16px">
+<p style="font-size:24px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">AIM · Address Is the Map</p>
+<h3 style="font-size:40px;font-weight:600;line-height:1.15">A memory read and a calculation are the same currency</h3>
+<p style="font-size:27px;line-height:1.4;color:#4A5568">Reaching a number costs what it costs to compute the path to it. So when memory is the full lane, you trade reads for arithmetic on the idle lanes.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;padding:40px;border:1px solid #D9D4C7;border-radius:16px">
+<p style="font-size:24px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">DOO · Deterministic, Out of Order</p>
+<h3 style="font-size:40px;font-weight:600;line-height:1.15">Any part of the work can run anywhere, and the bits come back the same</h3>
+<p style="font-size:27px;line-height:1.4;color:#4A5568">So a hot spot can move from memory to CPU to GPU to a phone, and the answer does not change. DOO removes the barrier; AIM prices the move.</p>
+</div>
+</div>
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:34px;line-height:1.3;color:#C8641E">A model’s weights are a table of numbers, like an image. FRQTL stores the recipe and rebuilds the numbers where they are used.</p>
+<aside>The model treats one pass of a token over a tensor as a truck-load of letters, prices every memory access and every calculation in the same units, and finds the delivery plan that keeps every lane of the machine busy at once. The weights are static, so sorting them is a one-time cost paid never per token; the recorded Qwen fixture has 7,260 unique odd parts over an 82-prime basis, and on the measured slices every distinct value reaches about one position in a thousand. The DOO calculations themselves are public: the ROSETTA example and the FAT notebooks in the egpt-frqtl app. The lossless guarantee: the same answer as the uncompressed model on every input.</aside>
+</section>

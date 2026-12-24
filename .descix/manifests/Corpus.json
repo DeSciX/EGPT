@@ -177,12 +177,9 @@
       "tier": 1,
       "doc_class": "proof",
       "doc_type": "documentation",
-      "lint_exempt": [
-        "debate-context-header"
-      ],
-      "exempt_reason": "The file opens with an @[debate_context] header: it is a published key document of the proof record, included by intent as it stands, not a debate prompt awaiting a reviewer-edited copy.",
       "syncignore": [
-        "*.pdf"
+        "*.pdf",
+        "Archive"
       ]
     },
     {
@@ -319,22 +316,6 @@
     },
     {
       "path": "08_LEAN/EGPT/restore.py",
-      "ref": "main",
-      "tier": 1,
-      "doc_class": "code",
-      "doc_type": "documentation",
-      "syncignore": []
-    },
-    {
-      "path": "08_LEAN/Archive/mathlib-submission/sync_from_mathlib.sh",
-      "ref": "main",
-      "tier": 1,
-      "doc_class": "code",
-      "doc_type": "documentation",
-      "syncignore": []
-    },
-    {
-      "path": "08_LEAN/Archive/mathlib-submission/sync_to_mathlib.sh",
       "ref": "main",
       "tier": 1,
       "doc_class": "code",
