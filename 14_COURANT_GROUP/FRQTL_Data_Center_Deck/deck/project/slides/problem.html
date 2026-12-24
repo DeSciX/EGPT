@@ -1,0 +1,15 @@
+<section id="problem" data-transition="fade" style="background:#1B2A3A;color:#F6F4EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#D98B4A;letter-spacing:2px;text-transform:uppercase">The problem</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">Four fifths of every AI server is paid for and idle</h2>
+<div style="display:flex;gap:48px;align-items:center">
+<div style="width:520px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:170px;font-weight:600;line-height:1;color:#D98B4A">19%</p><p style="font-size:30px;line-height:1.3;color:#BFD8D5">of a server’s hourly budget does work when it serves an AI model</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Memory</p><div style="flex:1;height:56px;background:#C8641E;border-radius:8px"></div><p style="width:110px;font-size:27px;text-align:right">100%</p></div>
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Cache</p><div style="flex:1;display:flex"><div style="width:1%;height:56px;background:#8A9BAB;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:110px;font-size:27px;text-align:right">1%</p></div>
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Vector units</p><div style="flex:1;display:flex"><div style="width:1%;height:56px;background:#8A9BAB;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:110px;font-size:27px;text-align:right">0%</p></div>
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Matrix tiles</p><div style="flex:1;display:flex"><div style="width:1%;height:56px;background:#8A9BAB;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:110px;font-size:27px;text-align:right">0%</p></div>
+<p style="font-size:26px;line-height:1.35;color:#BFD8D5">How busy each part of the machine is, today’s route. One lane is full. The rest wait on it.</p>
+</div>
+</div>
+<aside>From the Travelling Mailman roofline (3 November 2026, internal): one Intel Xeon 8480+ socket costs $0.65 an hour whether or not the mail moves, $0.30 for storage and $0.35 for CPU. Today's decode route delivers 3.05k tokens a second per pass over a Qwen2.5-7B tensor, uses 19% of that budget, and loses $0.529 an hour. The city road, DRAM, is at 100%; the sorting desk, mail room, building, block, tiles and vector units sit under 5% busy. Every pass over every tensor has the same shape of budget. This is the memory wall stated as money.</aside>
+</section>

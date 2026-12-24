@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FRQTL and the Data Center Opportunity</title><style>h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+body{margin:0;background:#14213D;color:#EEF2F7;font-family:Arial,sans-serif;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:top left}
+main>section{width:1920px;height:1080px;box-sizing:border-box;overflow:auto}
+main>section[hidden]{display:none}
+aside{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;display:flex;gap:20px;align-items:center;justify-content:center;background:#14213D;z-index:10}
+nav span{color:#EEF2F7;font:18px Arial}
+nav button{font:18px Arial;padding:8px 20px;background:#EEF2F7;border:0;color:#14213D;border-radius:3px}nav button:disabled{opacity:.4}
+button:focus-visible{outline:4px solid #C27A12;outline-offset:3px}
+@media print{body{overflow:visible}#stage{position:static;transform:none!important}main>section,main>section[hidden]{display:block!important;break-after:page}nav{display:none}}
+</style></head><body><main id="stage"><section id="cover" data-transition="fade" style="background:#000000;color:#F6F4EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<p style="font-size:28px;font-weight:500;color:#D98B4A;letter-spacing:2px;text-transform:uppercase">FRQTL · Courant Group · November 2026</p>
+<div style="display:flex;gap:64px;align-items:center">
+<div style="flex:1.1;display:flex;flex-direction:column;gap:28px">
+<h1 style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1.05">5× to 10× the AI from the data centers you already have, in year one</h1>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:44px;font-weight:400;line-height:1.25;color:#BFD8D5">A real quantum computer that runs on your phone, pointed at the largest capital build-out in history.</h2>
+</div>
+<div style="flex:1;border-radius:20px;overflow:hidden;background:#000000;box-shadow:0 0 110px #C8641E66"><img src="project/images/9220ea0101fe05a118d34690d1f778a0.png" alt="The Infinite Mirror running at frqtl.com: light looping through a ring of ten coloured mirrors" style="width:100%;display:block"></div>
+</div>
+<div style="display:flex;gap:64px;align-items:end">
+<p style="font-size:26px;color:#BFD8D5">frqtl.com · courantgroup.com</p>
+<div style="flex:1"></div>
+<p style="font-size:26px;color:#BFD8D5">Engineering hypotheses, not vendor benchmarks</p>
+</div>
+<aside>This is the FRQTL deck for the data-center audience: operators, hyperscalers and the chip makers themselves. It replaces the May 2026 FRQTL deck and its measured-style numbers with the AIM model: the Travelling Mailman roofline (3 November 2026) for one machine and the Capacity Expansion and Market Playbook v6 (27 October 2026) for the market. Every figure is an engineering hypothesis on measured weight statistics; the model itself stays internal and is run with buyers in paid working sessions. The 5–10× year-one target is supported by the model, by the founder's video-on-demand history, and by the Astra/Fable joint reflection in the Codex trial (pending addition to the public docs). The image is the Infinite Mirror, live at frqtl.com.</aside>
+</section>
+
+<section id="market" data-transition="fade" style="background:#F6F4EE;color:#1B2A3A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">The market</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">The biggest capital build-out in history, waiting on power</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#1B2A3A;padding:40px;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1;color:#D98B4A">$800B+</p><p style="font-size:27px;color:#BFD8D5">spent on AI data centers in 2026</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#1B2A3A;padding:40px;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1;color:#D98B4A">$1.2T</p><p style="font-size:27px;color:#BFD8D5">in 2027</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#1B2A3A;padding:40px;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1;color:#D98B4A">$180B</p><p style="font-size:27px;color:#BFD8D5">raised by Alphabet and Meta in five months to pay for it</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#1B2A3A;padding:40px;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1;color:#D98B4A">4–7 yrs</p><p style="font-size:27px;color:#BFD8D5">to get new power from the grid</p></div>
+</div>
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:34px;line-height:1.3;color:#C8641E">The question a buyer asks is not efficiency. It is capacity: how much more AI can the power I already have serve?</p>
+<aside>Sources: Goldman Sachs hyperscaler capex $800B+ in 2026 and $1.2T in 2027; Alphabet's $84.75B equity raise, June 2026, and Meta's up to about $95B, October 2026; US grid interconnect queues of 4–7 years. The playbook's framing: physical expansion takes 18 months and new grid power is unavailable inside three years, so the only capacity available this decade is the capacity already connected.</aside>
+</section>
+
+<section id="ladder" data-transition="fade" style="background:#F6F4EE;color:#1B2A3A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:104px 128px;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:26px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">Working backwards from the brain</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1.08">The brain does more AI on 10 watts than every data center on Earth does on 50 gigawatts</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:24px;background:#1B2A3A;color:#F6F4EE;padding:22px 32px;border-radius:14px"><p style="width:300px;font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:600;line-height:1;color:#D98B4A">5 billion×</p><p style="flex:1;font-size:26px;line-height:1.3;color:#BFD8D5"><b style="color:#F6F4EE">The whole opportunity.</b> Von Neumann’s 1956 blueprint: compute the way the brain is built. 10 W against 50 GW.</p></div>
+<div style="display:flex;align-items:center;gap:24px;background:#FFFFFF;padding:22px 32px;border:1px solid #D9D4C7;border-radius:14px"><p style="width:300px;font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:600;line-height:1;color:#1B2A3A">1 billion×</p><p style="flex:1;font-size:26px;line-height:1.3;color:#4A5568"><b style="color:#1B2A3A">Spatial architecture.</b> The FRQTL virtual machine behind the impossible calculations, put onto hardware under the patent.</p></div>
+<div style="display:flex;align-items:center;gap:24px;background:#FFFFFF;padding:22px 32px;border:1px solid #D9D4C7;border-radius:14px"><p style="width:300px;font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:600;line-height:1;color:#1B2A3A">1,000×</p><p style="flex:1;font-size:26px;line-height:1.3;color:#4A5568"><b style="color:#1B2A3A">A dedicated integer pipeline.</b> H.264’s twenty-year path, compressed into five.</p></div>
+<div style="display:flex;align-items:center;gap:24px;background:#FFFFFF;padding:22px 32px;border:1px solid #D9D4C7;border-radius:14px"><p style="width:300px;font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:600;line-height:1;color:#1B2A3A">40×</p><p style="flex:1;font-size:26px;line-height:1.3;color:#4A5568"><b style="color:#1B2A3A">Integer instead of floating point.</b> FAT replaces the FFT under every multiply, the same move H.264 made. Phones’ video decoders and neural engines do their share, once the chip makers open the SDK paths.</p></div>
+<div style="display:flex;align-items:center;gap:24px;background:#C8641E;color:#F6F4EE;padding:22px 32px;border-radius:14px"><p style="width:300px;font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:600;line-height:1;color:#F6F4EE">5–10×</p><p style="flex:1;font-size:26px;line-height:1.3;color:#FBE3D0"><b style="color:#F6F4EE">Year one.</b> Re-route the machines already built; shift what can be shifted to integer units today. The model, the video history and the Codex trial all support it.</p></div>
+</div>
+<aside>Work backwards. The total opportunity: all the world's data centers draw about 450 TWh a year, about 50 GW continuous; a human brain draws about 10 W and walks, talks and dreams at the same time, which all that computing cannot do for one person: 5 billion times more efficient. Von Neumann laid out the problem and the answer in The Computer and the Brain (1956): compute the way the brain is built, which is not neural networks but a statistical, integer, pulse-train architecture. Can we get 5 billion× in 12 months? No. What can be done now is what H.264 did for video, faster: ditch floating point for integer, about 40× on energy, with the FAT transform replacing the FFT under every multiplication on the chip; use the integer units as far as current GPU-style architectures allow; and leverage the video and integer cycles already on mobile devices (the AVC decoders and the neural engine on an iPhone), which needs the chip makers to open the SDK paths, the same move as H.264's dedicated encoders and decoders. 1,000× is a fully dedicated integer pipeline with the stored-program architecture optimised around it, H.264's twenty years compressed into five. 1 billion× is spatial computing: the FRQTL VM that runs the impossible calculations on the site, put onto hardware under the FRQTL patent. Year one is 5–10×: the Travelling Mailman baseline is 5.3×, 7× with phones, 10× with a tighter weight recipe; the founder's video history is 5–10× in year one; the Astra/Fable joint reflection in the Codex trial supports it (pending addition to the public docs).</aside>
+</section>
+
+<section id="mirror" data-transition="fade" style="background:#000000;color:#F6F4EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:88px 128px;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:26px;font-weight:500;color:#D98B4A;letter-spacing:2px;text-transform:uppercase">If you can compute light, you can compute anything</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.08">FRQTL: SHOW ME! A real quantum computer on your phone</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div style="display:flex;gap:20px;align-items:center;background:#111A24;padding:20px;border-radius:16px">
+<img src="project/images/e07bc0a710dc32ae54ba073c675b9af0.jpg" alt="The patent on Google Patents: Quantum Computing Fractal Compression And Decentralized Computing For Predictive Physics Simulation" style="width:300px;height:188px;object-fit:cover;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:30px;font-weight:600;line-height:1.15"><a href="https://patents.google.com/patent/US20260127327A1/en"><span style="color:#D98B4A">The patent →</span></a></h3><p style="font-size:23px;line-height:1.3;color:#BFD8D5">Quantum Computing Fractal Compression and Decentralized Computing for Predictive Physics Simulation. Open core, public SDKs, patent pending.</p></div>
+</div>
+<div style="display:flex;gap:20px;align-items:center;background:#111A24;padding:20px;border-radius:16px">
+<img src="project/images/9220ea0101fe05a118d34690d1f778a0.png" alt="STUDIO: the Infinite Mirror, light looping through a ring of ten coloured mirrors" style="width:300px;height:188px;object-fit:cover;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:30px;font-weight:600;line-height:1.15"><a href="https://egpt-frqtl.descix.net/prod/egpt-frqtl/site/app.html?preset=author"><span style="color:#D98B4A">STUDIO →</span></a></h3><p style="font-size:23px;line-height:1.3;color:#BFD8D5">Impossible quantum computations of light that “should” take 300 trillion times the age of the universe. Drag a mirror into the beam; it recomputes live.</p></div>
+</div>
+<div style="display:flex;gap:20px;align-items:center;background:#111A24;padding:20px;border-radius:16px">
+<img src="project/images/997a1a5122352da24407e36d250ad5a0.jpg" alt="FAT: the notebook environment showing the Entropy-Log Bijection" style="width:300px;height:188px;object-fit:cover;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:30px;font-weight:600;line-height:1.15"><a href="https://egpt-frqtl.descix.net/prod/egpt-frqtl/site/app.html?preset=ide"><span style="color:#D98B4A">FAT →</span></a></h3><p style="font-size:23px;line-height:1.3;color:#BFD8D5">A lossless, deterministic Mathematica-like language. Built on <a href="https://www.npmjs.com/package/@descix/egpt-math-sdk"><span style="color:#D98B4A">the egpt-math SDK</span></a>: exact real arithmetic from integers.</p></div>
+</div>
+<div style="display:flex;gap:20px;align-items:center;background:#111A24;padding:20px;border-radius:16px">
+<img src="project/images/08686f444fe675ac77cc81ced1eb6343.jpg" alt="ROSETTA: a transform chain from host floats to EGPT reals to polynomials" style="width:300px;height:188px;object-fit:cover;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:30px;font-weight:600;line-height:1.15"><a href="https://egpt-frqtl.descix.net/prod/egpt-frqtl/site/app.html?preset=codec"><span style="color:#D98B4A">ROSETTA →</span></a></h3><p style="font-size:23px;line-height:1.3;color:#BFD8D5">A lossless, reversible integer transform builder. No floating-point errors.</p></div>
+</div>
+</div>
+<p style="font-size:24px;color:#8A9BAB">All four run in the browser at <a href="https://frqtl.com"><span style="color:#D98B4A">frqtl.com</span></a>. The same 0.6 MB engine runs Maxi.</p>
+<aside>Four doors, all live. The patent: US 2026/0127327 A1, filed 6 November 2024, published 7 May 2026, status pending; the core is open under the community licence and the SDKs are public (@descix/frqtl-web, @descix/frqtl-node, @descix/egpt-math-sdk). STUDIO: the authoring preset; demo the Infinite Mirror live (Continue through the explainers, pick the Hand tool, drag a mirror into the beam); the site's own figures: 100 photons would take 300 trillion times the age of the universe; solving the light in a five-metre room fully would take Frontier about three billion years. FAT, the Faster Abadir Transform: the notebook environment where the FRQTL frame-and-quantum language and the transform approach meet, built on EGPT Math, whose reals are constructively bijective to the standard reals. ROSETTA: the formalisation of the "as" operator per Rota's barrier of meaning; a chain of lossless, reversible integer transforms (host floats to EGPT reals to polynomials to FFT and back), so Strassen and the rest can run on integer units with no floating-point error. The app links resolve on the egpt-frqtl.descix.net host; frqtl.com itself redirects there.</aside>
+</section>
+
+<section id="problem" data-transition="fade" style="background:#1B2A3A;color:#F6F4EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#D98B4A;letter-spacing:2px;text-transform:uppercase">The problem</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">Four fifths of every AI server is paid for and idle</h2>
+<div style="display:flex;gap:48px;align-items:center">
+<div style="width:520px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:170px;font-weight:600;line-height:1;color:#D98B4A">19%</p><p style="font-size:30px;line-height:1.3;color:#BFD8D5">of a server’s hourly budget does work when it serves an AI model</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Memory</p><div style="flex:1;height:56px;background:#C8641E;border-radius:8px"></div><p style="width:110px;font-size:27px;text-align:right">100%</p></div>
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Cache</p><div style="flex:1;display:flex"><div style="width:1%;height:56px;background:#8A9BAB;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:110px;font-size:27px;text-align:right">1%</p></div>
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Vector units</p><div style="flex:1;display:flex"><div style="width:1%;height:56px;background:#8A9BAB;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:110px;font-size:27px;text-align:right">0%</p></div>
+<div style="display:flex;align-items:center;gap:20px"><p style="width:260px;font-size:27px;color:#BFD8D5">Matrix tiles</p><div style="flex:1;display:flex"><div style="width:1%;height:56px;background:#8A9BAB;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:110px;font-size:27px;text-align:right">0%</p></div>
+<p style="font-size:26px;line-height:1.35;color:#BFD8D5">How busy each part of the machine is, today’s route. One lane is full. The rest wait on it.</p>
+</div>
+</div>
+<aside>From the Travelling Mailman roofline (3 November 2026, internal): one Intel Xeon 8480+ socket costs $0.65 an hour whether or not the mail moves, $0.30 for storage and $0.35 for CPU. Today's decode route delivers 3.05k tokens a second per pass over a Qwen2.5-7B tensor, uses 19% of that budget, and loses $0.529 an hour. The city road, DRAM, is at 100%; the sorting desk, mail room, building, block, tiles and vector units sit under 5% busy. Every pass over every tensor has the same shape of budget. This is the memory wall stated as money.</aside>
+</section>
+
+<section id="idea" data-transition="fade" style="background:#F6F4EE;color:#1B2A3A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">The idea · the Travelling Mailman</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">Two properties of the math that ordinary intuition forgets</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;padding:40px;border:1px solid #D9D4C7;border-radius:16px">
+<p style="font-size:24px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">AIM · Address Is the Map</p>
+<h3 style="font-size:40px;font-weight:600;line-height:1.15">A memory read and a calculation are the same currency</h3>
+<p style="font-size:27px;line-height:1.4;color:#4A5568">Reaching a number costs what it costs to compute the path to it. So when memory is the full lane, you trade reads for arithmetic on the idle lanes.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;padding:40px;border:1px solid #D9D4C7;border-radius:16px">
+<p style="font-size:24px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">DOO · Deterministic, Out of Order</p>
+<h3 style="font-size:40px;font-weight:600;line-height:1.15">Any part of the work can run anywhere, and the bits come back the same</h3>
+<p style="font-size:27px;line-height:1.4;color:#4A5568">So a hot spot can move from memory to CPU to GPU to a phone, and the answer does not change. DOO removes the barrier; AIM prices the move.</p>
+</div>
+</div>
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:34px;line-height:1.3;color:#C8641E">A model’s weights are a table of numbers, like an image. FRQTL stores the recipe and rebuilds the numbers where they are used.</p>
+<aside>The model treats one pass of a token over a tensor as a truck-load of letters, prices every memory access and every calculation in the same units, and finds the delivery plan that keeps every lane of the machine busy at once. The weights are static, so sorting them is a one-time cost paid never per token; the recorded Qwen fixture has 7,260 unique odd parts over an 82-prime basis, and on the measured slices every distinct value reaches about one position in a thousand. The DOO calculations themselves are public: the ROSETTA example and the FAT notebooks in the egpt-frqtl app. The lossless guarantee: the same answer as the uncompressed model on every input.</aside>
+</section>
+
+<section id="capacity" data-transition="fade" style="background:#1B2A3A;color:#F6F4EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:36px">
+<p style="font-size:26px;font-weight:500;color:#D98B4A;letter-spacing:2px;text-transform:uppercase">The same machine, re-routed</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">Don’t build five times the data centers. Get five times the AI from the ones you have.</h2>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:24px"><p style="width:560px;font-size:27px;color:#BFD8D5">Today’s route</p><div style="flex:1;display:flex"><div style="width:6%;height:60px;background:#8A9BAB;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:140px;font-family:'Source Serif 4', Georgia, serif;font-size:40px;font-weight:600;text-align:right">1×</p></div>
+<div style="display:flex;align-items:center;gap:24px"><p style="width:560px;font-size:27px;color:#BFD8D5">Re-routed, servers only</p><div style="flex:1;display:flex"><div style="width:32%;height:60px;background:#C8641E;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:140px;font-family:'Source Serif 4', Georgia, serif;font-size:40px;font-weight:600;text-align:right;color:#D98B4A">5.3×</p></div>
+<div style="display:flex;align-items:center;gap:24px"><p style="width:560px;font-size:27px;color:#BFD8D5">Plus phones doing a quarter of the work</p><div style="flex:1;display:flex"><div style="width:42%;height:60px;background:#C8641E;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:140px;font-family:'Source Serif 4', Georgia, serif;font-size:40px;font-weight:600;text-align:right;color:#D98B4A">7.0×</p></div>
+<div style="display:flex;align-items:center;gap:24px"><p style="width:560px;font-size:27px;color:#BFD8D5">Best possible on today’s parts</p><div style="flex:1;display:flex"><div style="width:57%;height:60px;background:#D98B4A;border-radius:8px"></div><div style="flex:1"></div></div><p style="width:140px;font-family:'Source Serif 4', Georgia, serif;font-size:40px;font-weight:600;text-align:right;color:#D98B4A">9.4×</p></div>
+<div style="display:flex;align-items:center;gap:24px"><p style="width:560px;font-size:27px;color:#BFD8D5">With the matrix tiles doing the decoding</p><div style="flex:1;display:flex"><div style="width:100%;height:60px;background:#FBE3D0;border-radius:8px"></div></div><p style="width:140px;font-family:'Source Serif 4', Georgia, serif;font-size:40px;font-weight:600;text-align:right;color:#FBE3D0">16.5×</p></div>
+</div>
+<p style="font-size:27px;line-height:1.35;color:#BFD8D5">Tokens per second from one server, same silicon, same power. No new building. No new grid connection.</p>
+<aside>Travelling Mailman roofline, 3 November 2026, one Xeon 8480+ socket, Qwen2.5-7B measured slices scaled to 7B. Today's route: 3.05k tokens a second per pass, 19% of budget, $0.059 per million tokens. The plan "roads and gas together", cloud only: 16.0k (+5.3×), 36% of budget, $0.011 per million, fullest lane the vector units. With the fleet picking up 25% of the letters (the 423 rarest houses, limited by a phone's 4 GB for a 16 GB model): 21.4k (+7.0×), compounding the plan (+5.3×) and the pick-up (+1.3×); the device does its share in 134 ms per token and holds 4.0 of its 4 GB. Best possible with maximum mobile off-load: 28.6k (+9.4×), $0.0063 per million. The delivery algorithm on the tiles in FAT/FFT matrix form: 50.2k (+16.5×), 46% of budget. The mobile lever alone, cloud untouched: +1.4×, bit for bit the same answer by DOO.</aside>
+</section>
+
+<section id="levers" data-transition="fade" style="background:#F6F4EE;color:#1B2A3A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">If one thing changes</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">Each lever is a separate engineering decision, and your silicon decides which ones move</h2>
+<table style="font-size:28px;color:#1B2A3A;border:1px solid #D9D4C7">
+<tr style="background:#1B2A3A"><th style="width:46%;color:#F6F4EE;text-align:left">Change one thing</th><th style="width:30%;color:#F6F4EE;text-align:left">Who has it</th><th style="width:24%;color:#F6F4EE;text-align:right">Tokens from one server</th></tr>
+<tr><td>A tighter recipe for the weights</td><td>Everyone</td><td style="text-align:right">10.1×</td></tr>
+<tr style="background:#FFFFFF"><td>Decode on the matrix tiles instead of the vector units</td><td>Intel AMX, NVIDIA, Apple</td><td style="text-align:right">16.5×</td></tr>
+<tr><td>Four times wider memory road</td><td>HBM parts, Xeon Max</td><td style="text-align:right">8.2×</td></tr>
+<tr style="background:#FFFFFF"><td>More cores on the same road</td><td>Xeon 6980P</td><td style="text-align:right">12.8×</td></tr>
+<tr><td>Half the work on phones</td><td>Any consumer fleet</td><td style="text-align:right">10.6×</td></tr>
+<tr style="background:#FFFFFF"><td>Sixteen requests per pass</td><td>Any batched service</td><td style="text-align:right">27.4×</td></tr>
+</table>
+<p style="font-size:27px;line-height:1.35;color:#4A5568">Each is measured against today’s 1×. Year one targets 5× to 10×; the rest is the roadmap.</p>
+<aside>From the Travelling Mailman levers table, each applied to the plan "roads and gas together" against today's 3.05k tokens a second: delivery algorithm at 10 ops per delivery, 30.9k (+10.1×); the delivery algorithm on the tiles in FAT/FFT form, 50.2k (+16.5×); city road ×4 (an HBM part), 25.0k (+8.2×); 128 cores (Xeon 6980P), 39.1k (+12.8×); half the letters picked up by the client, 32.2k (+10.6×); batch ×16, 83.5k (+27.4×). A looser recipe at 100 ops per delivery drops to 6.36k (+2.1×), which is why the length of the short code is the hypothesis that matters most. The playbook's per-stack first decisions: Intel AMX tiles, Apple unified memory, NVIDIA execution resources, mixed OEM fleets, media FPGAs, hyperscaler routing.</aside>
+</section>
+
+<section id="marketcase" data-transition="fade" style="background:#1B2A3A;color:#F6F4EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#D98B4A;letter-spacing:2px;text-transform:uppercase">Across the market · baseline 5.3×</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">What 5.3× means for the fleet already built</h2>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#24374A;padding:40px;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1;color:#D98B4A">$4.2T</p><p style="font-size:27px;line-height:1.3;color:#BFD8D5">of new data centers the 2026 fleet would otherwise need to serve the same AI, at 5.3× the $800B already built</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#24374A;padding:40px;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1;color:#D98B4A">265 MW</p><p style="font-size:27px;line-height:1.3;color:#BFD8D5">of conventional capacity that one 50 MW facility serves, re-routed. No new grid connection.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#24374A;padding:40px;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1;color:#D98B4A">$180B</p><p style="font-size:27px;line-height:1.3;color:#BFD8D5">a year of added output across today’s AI inference load, at $1 per million outputs</p></div>
+</div>
+<p style="font-size:27px;line-height:1.35;color:#BFD8D5">With phones doing a quarter of the work the driver is 7×: $5.6T of build avoided, 350 MW per facility, $260B a year. Every number follows from the 5.3× baseline. In a working session we rerun them with your inputs.</p>
+<aside>Driver: the AIM interactive model's baseline plan, "roads and gas together", 5.3× the tokens from the same silicon (Travelling Mailman roofline, 3 November 2026); 7.0× with the fleet picking up 25% of the work. This slide replaces the spreadsheet model's central case (+51% servers only, +141% with clients, $49B a year), which is out of date. Build avoided: 5.3× the AI from the $800B+ 2026 hyperscaler fleet is what 4.3 more fleets would otherwise serve, about $4.2T of capex and 4.3× the power; at 7×, $5.6T. Per facility: a 50 MW site re-routed serves what 265 MW serves today (350 MW at 7×). Dollar output: the playbook's basis is IEA 485 TWh of 2025 data-center electricity with a 20/40/60% inference share, priced at $1 per million outputs, where its +116% case was worth $49B a year, implying about $42B a year of base inference output in scope; at 4.3× added output that is about $180B a year (about $260B at 7×). These are derived by scaling the playbook's basis by the AIM baseline, not read from the workbook, and they are engineering hypotheses. The interactive model stays internal; buyers see their own numbers in a paid working session. The next slide's phone-fleet size still cites the playbook's mobile basis.</aside>
+</section>
+
+<section id="phones" data-transition="fade" style="background:#F6F4EE;color:#1B2A3A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#C8641E;letter-spacing:2px;text-transform:uppercase">The fleet you did not have to buy</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:68px;font-weight:600;line-height:1.08">The phone is the set-top box, and it is already installed</h2>
+<div style="display:flex;gap:48px;align-items:center">
+<div style="width:560px;display:flex;flex-direction:column;gap:12px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:170px;font-weight:600;line-height:1;color:#C8641E">4.8B</p><p style="font-size:30px;line-height:1.3;color:#4A5568">people with a mobile internet device in their pocket</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:32px;border:1px solid #D9D4C7;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1">25%</p><p style="font-size:26px;color:#4A5568">of a 16 GB model’s work a 4 GB phone can take off the server today, same bits back</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:32px;border:1px solid #D9D4C7;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1">+1.4×</p><p style="font-size:26px;color:#4A5568">from the phones alone, with the servers untouched, using cycles that would otherwise play video</p></div>
+<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:32px;border:1px solid #D9D4C7;border-radius:16px"><p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1">5.3× → 7×</p><p style="font-size:26px;color:#4A5568">the two levers compound. Nothing to buy, nothing to install.</p></div>
+</div>
+</div>
+<aside>The video-on-demand analogy: the operator never bought the set-top box or sent the installer; the device was already in the home. The multipliers are the AIM model's: the mobile lever alone, cloud untouched and a sub-part moved to the client, 4.14k tokens a second against 3.05k (+1.4×), bit for bit the same answer; with the re-routed plan the fleet pick-up compounds, 5.3× becoming 7.0× (the plan +5.3× times the pick-up +1.3×). The device does its 25% in 134 ms per token and holds 4.0 of its 4 GB. The fleet size is the playbook's basis: 4.8 billion mobile internet users on their own device; the 1.25 billion smartphones shipped in 2025 are the renewal flow, not the installed stock. In the Travelling Mailman model the phone takes the rarest weights first, the ones that cost the server's memory road the most, and the server keeps the common ones; the two levers compound. What an Apple Metal phone can handle in time is the next roofline to build.</aside>
+</section>
+
+<section id="knowhow" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; padding:112px 128px; background:#f6f4ee">
+  <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#c8641e">Where the know-how comes from</p>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:68px; font-weight:600; line-height:1.08; color:#1b2a3a">The Founder did this once before with video.</h2>
+  <div style="display:flex; flex-direction:row; gap:48px; align-items:center">
+    <div style="width:560px; display:flex; flex-direction:column; gap:12px">
+      <p style="font-family:'Source Serif 4', Georgia, serif; font-size:170px; font-weight:600; line-height:1; color:#c8641e">40%</p>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; line-height:1.3; color:#4a5568">of video-on-demand streams in the early 2000's ran through Concurrent Computer Systems platform at a time when video delivery capacity faced the same issues as AI currently does. At the time, Essam Abadir, FRQTL and Courant Group's founder, was an system architect and associate IP counsel for Concurrent and his job was invent and patent ways to get much more capacity from existing COTS hardware and physical data centers already built.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px; flex:1">
+      <div style="display:flex; flex-direction:column; gap:8px; padding:32px; background:#ffffff; border:1px solid #d9d4c7; border-radius:16px">
+        <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:34px; font-weight:600; color:#1b2a3a">2003 · Video</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.35; color:#4a5568">5–10× more streams from the same data-center hardware. The set-top box did its share.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; padding:32px; background:#ffffff; border:1px solid #d9d4c7; border-radius:16px">
+        <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:34px; font-weight:600; color:#1b2a3a">2026 · AI</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.35; color:#4a5568">5–7× more tokens from the same servers. The phone does its share.</p>
+      </div>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:27px; line-height:1.35; color:#4a5568">Courant Group licenses the planning know-how, applied to AI through FRQTL.</p>
+    </div>
+  </div>
+  <aside>The founder did this system planning during the early-2000s video-on-demand build-out at Concurrent Computer Systems, as systems architect and associate IP counsel, where Concurrent handled over 40% of nationwide streams and expanded storage and streaming capacity by software on arrays already deployed. Courant Group, LLC was incorporated on 2 November 2002 and is the licensor of FRQTL and Maxi. The licence conveys that know-how, applied to AI inference through FRQTL: the capacity model to plan with, not a benchmark.</aside>
+</section>
+
+<section id="hypotheses" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; padding:112px 128px; background:#c8641e">
+  <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#fbe3d0">Why hypotheses, not benchmarks</p>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:80px; font-weight:600; line-height:1.08; color:#f6f4ee">The Lesson of Video: throughput accounting is thermodynamics across the entire stack. One measured number on one box would mislead every other calculation.</h2>
+  <div style="display:flex; flex-direction:row; gap:32px">
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:36px; background:#a94f12; border-radius:16px">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:36px; font-weight:600; color:#f6f4ee">The timing crystal</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:27px; line-height:1.35; color:#fbe3d0">sets how many steps a second the whole route can take.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:36px; background:#a94f12; border-radius:16px">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:36px; font-weight:600; color:#f6f4ee">How hot the chip runs</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:27px; line-height:1.35; color:#fbe3d0">Affects the accuracy of the timing crystal and changes where the capacity constraint is (CPU, storage bus, network, etc.)</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; flex:1; padding:36px; background:#a94f12; border-radius:16px">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:36px; font-weight:600; color:#f6f4ee">Shared or copied memory</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:27px; line-height:1.35; color:#fbe3d0">between CPU and GPU moves the answer by orders of magnitude.</p>
+    </div>
+  </div>
+  <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; line-height:1.35; color:#fbe3d0">So every input stays a hypothesis until it is measured on your stack, and a working session names the first measurement. The buyers are often Apple, NVIDIA and Intel themselves.</p>
+  <aside>As in video, every factor is tied to the stack. In a paid working session the buyer's own cores, memory ladder, batch, short-code length and client share go into the model and they read their own answer; the model itself stays internal. The licence conveys the method and the model to plan with, which is what a vendor who owns the silicon actually needs. The May 2026 FRQTL deck's measured-style figures are retired for this reason.</aside>
+</section>
+
+<section id="licence" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; padding:112px 128px; background:#1b2a3a">
+  <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#d98b4a">The licence</p>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:68px; font-weight:600; line-height:1.08; color:#f6f4ee">What you get, and what it costs</h2>
+  <div style="display:flex; flex-direction:row; gap:32px">
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:40px; background:#24374a; border-radius:16px">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:36px; font-weight:600; color:#d98b4a">You get</h3>
+      <ul style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.5; color:#bfd8d5">
+        <li>The capacity model, with your inputs</li>
+        <li>Custom builds for your silicon</li>
+        <li>The Rust source libraries</li>
+        <li>STUDIO and Rosetta</li>
+        <li>The right to ship</li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:40px; background:#24374a; border-radius:16px">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:36px; font-weight:600; color:#d98b4a">It costs</h3>
+      <ul style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.5; color:#bfd8d5">
+        <li>Priced in EGPT tokens, not dollars</li>
+        <li>10M EGPT for the first licence, 100M for the tenth</li>
+        <li>Five-year term, negotiated individually</li>
+        <li>US export controls apply</li>
+        <li>Half of year-one fees buy tokens back on the market</li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; padding:40px; background:#24374a; border-radius:16px">
+      <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:36px; font-weight:600; color:#d98b4a">Why not copy it</h3>
+      <ul style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.5; color:#bfd8d5">
+        <li>The core is open inside the community</li>
+        <li>Patent Pending: commercial use without a licence infringes</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:27px; line-height:1.35; color:#bfd8d5">Request at courantgroup.com. The form checks your wallet for the EGPT the licence needs.</p>
+  <aside>Enterprise licences are priced in EGPT: 10 million for the first of ten, rising to 100 million for the last, five-year initial term, negotiated individually, subject to US export controls on the licensee's domicile and on where the technology goes. Custom-build, product-integration and reseller licences sit alongside. Courant Group pays an ongoing royalty fraction of its licence revenue as public buybacks of community tokens, 50% in the first year. The core is open under the DeSciX Community License and Membership Agreement, which permits use inside the community and makes outside commercial use without a licence copyright and patent infringement, with 50% Proximal Revenue disgorgement and a 10% off-platform royalty. The patent: US 2026/0127327 A1, filed 6 November 2024, published 7 May 2026. The SDK is public: @descix/frqtl-web and @descix/frqtl-node.</aside>
+</section>
+
+<section id="next" data-transition="fade" style="background:#C8641E;color:#F6F4EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<p style="font-size:26px;font-weight:500;color:#FBE3D0;letter-spacing:2px;text-transform:uppercase">Next</p>
+<div style="display:flex;flex-direction:column;gap:28px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:96px;font-weight:600;line-height:1.05">Ask for a working session.</h2>
+<p style="font-size:34px;line-height:1.35;color:#FBE3D0">Bring your cores, your memory, your batch, your fleet. We run the numbers together and you read your own answer. Then a build for your silicon.</p>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#A94F12;padding:32px;border-radius:16px"><h3 style="font-size:32px;font-weight:600">Try it</h3><p style="font-size:26px;line-height:1.35;color:#FBE3D0">frqtl.com runs the engine in your browser today.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#A94F12;padding:32px;border-radius:16px"><h3 style="font-size:32px;font-weight:600">Build on it</h3><p style="font-size:26px;line-height:1.35;color:#FBE3D0">Public SDKs for web and Node. The math is open and checkable.</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#A94F12;padding:32px;border-radius:16px"><h3 style="font-size:32px;font-weight:600">License it</h3><p style="font-size:26px;line-height:1.35;color:#FBE3D0">courantgroup.com. Priced in EGPT; the form checks your wallet.</p></div>
+</div>
+<aside>The ask of a data-center buyer is one working session with the model: their socket's lanes and budget, their model size, their batch and their client fleet, and the first measurement the model names for their stack. The model and workbook stay internal and are run with the buyer in the session.</aside>
+</section>
+</main><nav aria-label="Slide navigation"><button id="previous" type="button">Previous</button><span id="position" aria-live="polite"></span><button id="next" type="button">Next</button></nav><script>(function(){
+ 'use strict';
+ const byId=id=>document.getElementById(id);
+ const sections=[...document.querySelectorAll('main > section')];
+ let current=0;
+ function resize(){
+  const scale=Math.min(innerWidth/1920,(innerHeight-64)/1080);
+  byId('stage').style.transform='scale('+Math.max(.1,scale)+')';
+ }
+ function go(index){
+  current=Math.max(0,Math.min(sections.length-1,index));
+  sections.forEach((s,i)=>{s.hidden=i!==current;s.setAttribute('aria-hidden',String(i!==current));});
+  byId('position').textContent=(current+1)+' / '+sections.length;
+  byId('previous').disabled=current===0;byId('next').disabled=current===sections.length-1;
+  history.replaceState(null,'','#'+sections[current].id);resize();
+ }
+ const at=()=>Math.max(0,sections.findIndex(s=>s.id===location.hash.slice(1)));
+ byId('previous').onclick=()=>go(current-1);byId('next').onclick=()=>go(current+1);
+ addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(current+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1);}
+ });
+ addEventListener('resize',resize);
+ addEventListener('hashchange',()=>go(at()));
+ go(at());
+})();
+</script></body></html>

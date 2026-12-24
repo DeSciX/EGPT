@@ -1,0 +1,68 @@
+{
+  "v": 4,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-02T21:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    },
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap"
+    }
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "prototype",
+    "ipos",
+    "problems",
+    "pertoken",
+    "contribute",
+    "cmp-wealth",
+    "individual",
+    "distribution",
+    "not",
+    "tokens",
+    "map",
+    "gates",
+    "float",
+    "investing",
+    "partnering",
+    "launch",
+    "flywheel",
+    "next",
+    "cmp-cover",
+    "cmp-timeline",
+    "cmp-funding",
+    "cmp-founder"
+  ],
+  "sections": {
+    "s1": {
+      "description": "DeSciX and the IP-IPO, EGPT as the prototype, the AI IPO valuations, the two markets, and what one token would be worth",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Contributing vs investing: who gets the wealth in a Nasdaq IPO and in an IP-IPO, and how the everyday person gets in",
+      "start": "contribute"
+    },
+    "s3": {
+      "description": "How the IP-IPO works: what it is not, the tokens, the Nasdaq equivalence, the gates and the earned float",
+      "start": "not"
+    },
+    "s4": {
+      "description": "Launch: partners, the flywheel and the one next step",
+      "start": "launch"
+    },
+    "s5": {
+      "description": "Appendix: the DeSciX path against SpaceX, OpenAI and Anthropic, and the founder's lead-up",
+      "start": "cmp-cover"
+    }
+  },
+  "title": "The DeSciX IP-IPO"
+}

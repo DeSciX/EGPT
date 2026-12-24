@@ -53,12 +53,17 @@ no outside correspondence; an outside tie must actually connect the requested de
 
 ## Choose the correct proof ending
 
-1. **Definitional identity:** use `rfl` when unfolding both definitions produces the same
+The three endings are stated once, in `Lean/AIM/RosettaAgents/rosetta-grader.md`, "Zero for a result
+obtained by none of the three endings, a claim not at the law's own object and budget, or an
+addition to the foundation without prior approval", clause (1), with
+what each must be applied to (clause (2)). The list below says how each is written.
+
+1. **Identity (a):** use `rfl` when unfolding both definitions produces the same
    construction. Model: `NapierSame.oneObject`. Do not redefine the target merely to force `rfl`.
-2. **Round trip:** use `Equiv.apply_symm_apply` or `Equiv.symm_apply_apply`. Both actual maps
+2. **There and back (b):** use `Equiv.apply_symm_apply` or `Equiv.symm_apply_apply`. Both actual maps
    must occur in the composition. Model: `NapierSame.foldedThenUnfolded` and
    `NapierSame.unfoldedThenFolded`.
-3. **Inherited property:** call `RosettaStone.holds` at the actual stone or
+3. **Inheritance (c):** call `RosettaStone.holds` at the actual stone or
    `Source.Law.membersHold` for a list of members. Use `type_of%` where the interface calls
    for the call's own statement. Model: `WholeNumberRH.riemannHypothesisWN_proved`.
 
@@ -77,7 +82,7 @@ completion from an illustration. A needed core change is a concrete proposal to 
 
 ## Validation and hand-back
 
-Work only in the assigned worktree and sample namespace; keep deck/JS demonstrations outside
+Work only in the assigned sample namespace; keep deck/JS demonstrations outside
 Lean samples. No `sorry`, custom axioms, kernel bypass, per-count factorization, independent
 simulation or bounded testing as proof. Do not modify the core unless expressly assigned.
 Run the applicable package build and acceptance controls serially under the Lean lock. Record
